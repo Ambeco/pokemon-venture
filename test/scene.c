@@ -1437,7 +1437,7 @@ TEST("Scene: Lilycove's rival scenes on yes fight the Lilycove rival, say he is 
     {
         LoadTestMap();
         FlagClear(FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE);
-        ResetCountyChapterStages(LILYCOVE_COUNTY);
+        JumpToCountyMainSlot(LILYCOVE_COUNTY, 0); // Rival 5 is an ordered chapter
         StepYesNoRivalScene(sceneIds[i], TRUE, &numBattles);
         EXPECT_EQ(numBattles, 1);
         EXPECT(!FlagGet(FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE));
@@ -1507,11 +1507,11 @@ TEST("Scene: Rival 2's Route 104 and Rustboro scenes on yes fight the Rustboro t
     for (i = 0; i < ARRAY_COUNT(sceneIds); i++)
     {
         LoadTestMap();
-        ResetCountyChapterStages(RUSTBORO_COUNTY);
+        JumpToCountyMainSlot(RUSTBORO_COUNTY, 2); // Rival 2 is an ordered chapter
         StepYesNoRivalScene(sceneIds[i], TRUE, &numBattles);
         EXPECT_EQ(numBattles, 1);
         EXPECT_EQ(GetCountySlotStage(RUSTBORO_COUNTY, 2), 1);
-        EXPECT_EQ(GetCountySlotStage(RUSTBORO_COUNTY, 0), 0);
+        EXPECT_EQ(GetCountySlotStage(RUSTBORO_COUNTY, 0), 1); // the Cutter is an ordered chapter of an earlier slot, so it reads done
         EXPECT_EQ(GetCountySlotStage(RUSTBORO_COUNTY, 1), 0);
         EXPECT_EQ(GetScene(sceneIds[i])->stageVar, SCENE_STAGE(RUSTBORO_COUNTY, 2));
     }

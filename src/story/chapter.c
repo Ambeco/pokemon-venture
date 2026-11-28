@@ -967,11 +967,16 @@ bool32 IsCountySlotAvailable(u32 countyId, u32 slot)
     u32 numHosts;
     const struct ChapterHost *hosts = GetChapterHosts(&numHosts);
     const struct ChapterDesc *desc = GetCountyChapter(countyId, slot);
+    const struct ChapterHost *stored = FindEmeraldStoredHost(countyId, slot);
 
     assertf(desc != NULL, "county %d hosts no chapter in slot %d", countyId, slot)
     {
         return FALSE;
     }
+
+    // An ordered chapter is written only while its own main-story slot is current, so it is not available before then.
+    if (stored != NULL && IsChapterHostOrdered(stored) && GetMainStoryIndex() < GetMainStoryIndexOfSlot(countyId, stored->mainSlot))
+        return FALSE;
     return IsChainPredecessorComplete(hosts, numHosts, countyId, slot, GetMainStoryIndex()) && IsChapterAvailable(desc, countyId, hosts, numHosts);
 }
 

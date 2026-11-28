@@ -312,6 +312,7 @@ TEST("CountyPlan: Slot capacity is per subplot: more subplots than the slot's ma
 
 TEST("CountyPlan: A main-story slot is done when all its on-chain entries are, in any order, and a proxy is done with its subplot")
 {
+    JumpToCountyMainSlot(MAUVILLE, 2); // Rock Smash is an ordered chapter
     EXPECT(!IsCountyMainSlotDone(MAUVILLE, 2));
     SetCountySlotStage(MAUVILLE, 2, 1);
     EXPECT(IsCountyChainEntryDone(MAUVILLE, 2));
@@ -324,6 +325,7 @@ TEST("CountyPlan: A main-story slot is done when all its on-chain entries are, i
 
 TEST("CountyPlan: Rock Smash alone does not finish Mauville's slot 2 while Rydel's Cycles is open")
 {
+    JumpToCountyMainSlot(MAUVILLE, 2);
     SetCountySlotStage(MAUVILLE, 0, 1);
     EXPECT(!IsCountyMainSlotDone(MAUVILLE, 2));
 }
@@ -332,13 +334,13 @@ TEST("CountyPlan: Finishing a county's current main-story slot through SetCounty
 {
     u32 current = GetCountyHeader(MAUVILLE)->storyIdx * COUNTY_MAIN_SLOTS + 2;
 
-    VarSet(VAR_MAIN_STORY_INDEX, current);
+    JumpToCountyMainSlot(MAUVILLE, 2);
     FlagSet(FLAG_BADGE03_GET);
     SetCountySlotStage(MAUVILLE, 2, 1);
     EXPECT_EQ(VarGet(VAR_MAIN_STORY_INDEX), current);
     SetCountySlotStage(MAUVILLE, 0, 1);
     EXPECT_EQ(VarGet(VAR_MAIN_STORY_INDEX), current + 1);
-    SetCountySlotStage(MAUVILLE, 0, 1);
+    SetCountySlotStage(MAUVILLE, 2, 1);
     EXPECT_EQ(VarGet(VAR_MAIN_STORY_INDEX), current + 1);
 }
 
@@ -348,8 +350,7 @@ TEST("CountyPlan: Finishing a main-story slot that is not current, or an off-cha
 
     VarSet(VAR_MAIN_STORY_INDEX, later);
     FlagSet(FLAG_BADGE03_GET);
-    SetCountySlotStage(MAUVILLE, 2, 1);
-    SetCountySlotStage(MAUVILLE, 0, 1);
+    SetCountySlotStage(MAUVILLE, 2, 1); // Rock Smash (slot 0) is ordered, so writing it out of its slot is refused
     EXPECT_EQ(VarGet(VAR_MAIN_STORY_INDEX), later);
     EXPECT_EQ(GetCountyChapterMainSlot(MAUVILLE, 1), CHAPTER_MAIN_SLOT_OFF_CHAIN);
     SetCountySlotStage(MAUVILLE, 1, 1);

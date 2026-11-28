@@ -30,7 +30,7 @@ static void Apply(const struct Step *step)
         VarSet(step->var, step->value);
 }
 
-// Vanilla Emerald order. Gets that the game lets the player skip (Good Rod, Wailmer Pail, Cut, ...)
+// Vanilla Emerald order. Gets that the game lets the player skip (Good Rod, Wailmer Pail, ...) and the design keeps reported
 // are never set, so reaching the end also proves a skipped get does not freeze the index.
 static const struct Step sWalkthrough[] =
 {
@@ -40,12 +40,15 @@ static const struct Step sWalkthrough[] =
     SETV(VAR_PETALBURG_CITY_STATE, 3, 8),
     SETV(VAR_PETALBURG_WOODS_STATE, 1, 12),
     SETF(FLAG_BADGE01_GET, 12),
+    SETF(FLAG_RECEIVED_HM_CUT, 12),
     SETV(VAR_RUSTBORO_CITY_STATE, 2, 14),
+    SETF(FLAG_DEFEATED_RIVAL_RUSTBORO, 14),
     SETF(FLAG_RECOVERED_DEVON_GOODS, 15),
     SETF(FLAG_RETURNED_DEVON_GOODS, 16),
     SETF(FLAG_BADGE02_GET, 18),
     SETF(FLAG_DELIVERED_STEVEN_LETTER, 24),
     SETV(VAR_ROUTE110_STATE, 1, 30),
+    SETF(FLAG_RECEIVED_HM_ROCK_SMASH, 30),
     SETF(FLAG_BADGE03_GET, 44),
     SETF(FLAG_BADGE04_GET, 45),
     SETF(FLAG_BADGE05_GET, 45),
@@ -53,7 +56,8 @@ static const struct Step sWalkthrough[] =
     SETV(VAR_ROUTE119_STATE, 1, 54),
     SETF(FLAG_BADGE06_GET, 56),
     SETF(FLAG_RECEIVED_RED_OR_BLUE_ORB, 57),
-    SETF(FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, 61),
+    SETF(FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT, 60),
+    SETF(FLAG_MET_RIVAL_LILYCOVE, 61),
     SETV(VAR_SLATEPORT_HARBOR_STATE, 2, 62),
     SETF(FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, 68),
     SETF(FLAG_BADGE07_GET, 68),
@@ -74,12 +78,12 @@ static const struct Step sWalkthrough[] =
 // not move the index.
 static const u16 sReportedFlags[] =
 {
-    FLAG_RECEIVED_WAILMER_PAIL, FLAG_RECEIVED_HM_CUT, FLAG_RECEIVED_POKENAV,
-    FLAG_DEFEATED_RIVAL_RUSTBORO, FLAG_RECEIVED_HM_FLASH, FLAG_RECEIVED_OLD_ROD, FLAG_DOCK_REJECTED_DEVON_GOODS,
-    FLAG_DELIVERED_DEVON_GOODS, FLAG_DEFEATED_WALLY_MAUVILLE, FLAG_RECEIVED_HM_ROCK_SMASH, FLAG_RECEIVED_COIN_CASE,
+    FLAG_RECEIVED_WAILMER_PAIL, FLAG_RECEIVED_POKENAV,
+    FLAG_RECEIVED_HM_FLASH, FLAG_RECEIVED_OLD_ROD, FLAG_DOCK_REJECTED_DEVON_GOODS,
+    FLAG_DELIVERED_DEVON_GOODS, FLAG_DEFEATED_WALLY_MAUVILLE, FLAG_RECEIVED_COIN_CASE,
     FLAG_RECEIVED_BIKE, FLAG_RECEIVED_HM_STRENGTH, FLAG_MET_ARCHIE_METEOR_FALLS,
     FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, FLAG_RECEIVED_GO_GOGGLES, FLAG_RECEIVED_DEVON_SCOPE, FLAG_RECEIVED_HM_FLY,
-    FLAG_RECEIVED_CASTFORM, FLAG_RECEIVED_GOOD_ROD, FLAG_MET_RIVAL_LILYCOVE, FLAG_RECEIVED_POKEBLOCK_CASE,
+    FLAG_RECEIVED_CASTFORM, FLAG_RECEIVED_GOOD_ROD, FLAG_RECEIVED_POKEBLOCK_CASE,
     FLAG_RECEIVED_SUPER_ROD,
 };
 
@@ -202,12 +206,12 @@ TEST("RegionPlotStage: Strength before Badge 3 leaves the index at the Rock Smas
     EXPECT_EQ(GetMainStoryIndex(), 30);
 }
 
-TEST("RegionPlotStage: RB2 is reported at either venue and never blocks")
+TEST("RegionPlotStage: RB2 blocks and is done at either venue")
 {
     struct PlotListStage stage = GetPlotListStage(14);
 
     EXPECT_EQ(stage.numGets, 3); // RB2, Devon Goods recovered, PokeNav
-    EXPECT_EQ(stage.blockingMask, 0x2);
+    EXPECT_EQ(stage.blockingMask, 0x3);
     EXPECT_EQ(stage.doneMask & 1, 0);
     FlagSet(FLAG_DEFEATED_RIVAL_ROUTE_104);
     EXPECT_EQ(GetPlotListStage(14).doneMask & 1, 1);

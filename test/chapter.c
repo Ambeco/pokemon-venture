@@ -599,10 +599,10 @@ TEST("Chapter: Rustboro's Cutter chapter is stored, role-anchored and needs only
 
 TEST("Chapter: The Cutter chapter keeps its stage in Rustboro's slice and not Lilycove's")
 {
+    JumpToCountyMainSlot(RUSTBORO, 0); // the Cutter is an ordered chapter
     EXPECT_EQ(GetCountySlotStage(RUSTBORO, 0), 0);
     SetCountySlotStage(RUSTBORO, 0, 1);
     EXPECT_EQ(GetCountySlotStage(RUSTBORO, 0), 1);
-    EXPECT_EQ(VarGet(GetChapterMaskVar(RUSTBORO, 0)), 1);
     EXPECT_EQ(GetCountySlotStage(LILYCOVE, 0), 0);
 }
 
@@ -615,6 +615,7 @@ TEST("Chapter: The Cutter hints follow the stage and expand the house reference"
     ASSUME(before != NULL);
     ExpandHintTemplate(out, before, RUSTBORO, &desc->stages[1].anchor);
     EXPECT_EQ(StringCompareN(out, COMPOUND_STRING("People say the man near the house"), 33), 0);
+    JumpToCountyMainSlot(RUSTBORO, 0);
     EXPECT(GetCountySlotHint(RUSTBORO, 0, CHAPTER_FAR, 0) == desc->hints[0].far.texts[0]);
     SetCountySlotStage(RUSTBORO, 0, 1);
     EXPECT(GetCountySlotHint(RUSTBORO, 0, CHAPTER_FAR, 0) == desc->hints[1].far.texts[0]);
@@ -796,9 +797,10 @@ TEST("Chapter: Mauville's Rock Smash chapter is stored, house-anchored, produces
     EXPECT_EQ(desc->numStages, 2);
     EXPECT_EQ(GetChapterNeededRoles(desc), BUILDING_HOUSE);
     EXPECT_EQ(desc->producedKey.type, CHAPTER_KEY_NONE);
+    JumpToCountyMainSlot(MAUVILLE, 2); // Rock Smash is an ordered chapter
     EXPECT_EQ(GetCountySlotStage(MAUVILLE, 0), 0);
     SetCountySlotStage(MAUVILLE, 0, 1);
-    EXPECT_EQ(VarGet(GetChapterMaskVar(MAUVILLE, 0)), 1);
+    EXPECT_EQ(GetCountySlotStage(MAUVILLE, 0), 1);
     EXPECT_EQ(GetCountySlotStage(MOSSDEEP, 0), 0);
 }
 
@@ -1218,13 +1220,14 @@ TEST("Chapter: A host-pool key resolves against the host, so a moved chapter mov
 
 TEST("Chapter: A key is produced once the producer reaches its production stage, not before")
 {
-    // Mauville slot 0 is hosted, so its mask exists (stages are stored through the real host table's mask).
-    // The mask is as wide as the hosted chapter's stages need, so the producing stage is 1 to fit any hosted chapter.
+    // Mauville slot 0 is hosted, so its stage is stored through the real host table (an ordered chapter of main slot 2).
+    // The producing stage is 1 to fit any hosted chapter.
     struct ChapterDesc desc = sGatedDesc;
     struct ChapterHost hosts[] = {{MAUVILLE, 0, &desc}};
     u32 key = GetCountyMcGuffinId(MAUVILLE, 1);
 
     desc.producedKeyStage = 1;
+    JumpToCountyMainSlot(MAUVILLE, 2);
     EXPECT(!IsMcGuffinProducedBy(hosts, 1, key));
     SetChapterStage(MAUVILLE, 0, &desc, 1);
     EXPECT(IsMcGuffinProducedBy(hosts, 1, key));
@@ -1235,6 +1238,7 @@ TEST("Chapter: A consumer waits for a producer in another host")
 {
     struct ChapterHost hosts[] = {{MAUVILLE, 0, &sItemProducerDesc}, {RUSTBORO, 1, &sCrossConsumerDesc}};
 
+    JumpToCountyMainSlot(MAUVILLE, 2);
     EXPECT(!IsChapterAvailable(&sCrossConsumerDesc, RUSTBORO, hosts, 2));
     SetChapterStage(MAUVILLE, 0, &sItemProducerDesc, 1);
     EXPECT(IsChapterAvailable(&sCrossConsumerDesc, RUSTBORO, hosts, 2));
@@ -1820,6 +1824,14 @@ TEST("Chapter: An ordered chapter reads 0 before its slot, its var 0 stage while
     EXPECT_EQ(GetCountySlotStage(ROUTE110_COUNTY, 0), 0);
     VarSet(VAR_MAIN_STORY_INDEX, slot + 1);
     EXPECT_EQ(GetCountySlotStage(ROUTE110_COUNTY, 0), GetCountyChapter(ROUTE110_COUNTY, 0)->numStages - 1);
+}
+
+TEST("Chapter: An ordered chapter's slot is unavailable before its main-story slot, and available from it")
+{
+    EXPECT_EQ(GetMainStoryIndex(), 0); // empty and reported-only steps would pass on their own, so start at the beginning
+    EXPECT(!IsCountySlotAvailable(WEATHER, 1));
+    JumpToCountyMainSlot(WEATHER, 2);
+    EXPECT(IsCountySlotAvailable(WEATHER, 1));
 }
 
 TEST("Chapter: Finishing the ordered chapter keeps it done, leaves the parallel ones in their own mask and advances the story with them")

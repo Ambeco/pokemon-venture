@@ -805,19 +805,19 @@ static const struct ChapterHost sEmeraldChapterHosts[] =
     {COUNTY_ID(1, 2), 0, &sRivalDexChapter, 0, COUNTY_MASK_BITS_PER_VAR, .parallel = TRUE}, // Oldale, county-story-index 1
     {COUNTY_ID(1, 3), 0, &sMovingInChapter, 0, COUNTY_MASK_BITS_PER_VAR, .parallel = TRUE}, // Littleroot, county-story-index 0
     {COUNTY_ID(1, 3), 1, &sSaveBirchChapter, 0, COUNTY_MASK_BITS_PER_VAR, .parallel = TRUE}, // Littleroot, county-story-index 0
-    {COUNTY_ID(0, 1), 0, &sRustboroCutterChapter, .parallel = TRUE}, // Rustboro, county-story-index 3
+    {COUNTY_ID(0, 1), 0, &sRustboroCutterChapter, 0}, // Rustboro, county-story-index 3; step 0 with gym 1
     {COUNTY_ID(0, 1), 1, &sRustboroFossilChapter, .parallel = TRUE}, // Rustboro, county-story-index 3
-    {COUNTY_ID(0, 1), 2, &sRival2Chapter, .parallel = TRUE}, // Rival 2, met on Route 104 or in Rustboro
+    {COUNTY_ID(0, 1), 2, &sRival2Chapter, 2}, // Rival 2, met on Route 104 or in Rustboro
     {COUNTY_ID(4, 0), 0, &sLilycoveMuseumChapter, .parallel = TRUE}, // Lilycove, county-story-index 15
     {COUNTY_ID(4, 0), 1, &sLilycoveCaseChapter, .parallel = TRUE}, // Lilycove, county-story-index 15
-    {COUNTY_ID(4, 0), 2, &sRival5Chapter, .parallel = TRUE}, // Lilycove's rival
+    {COUNTY_ID(4, 0), 2, &sRival5Chapter, 0}, // Lilycove's rival
     {COUNTY_ID(5, 1), 0, &sMossdeepSuperRodChapter, .parallel = TRUE}, // Mossdeep
     {COUNTY_ID(0, 3), 0, &sDewfordOldRodChapter, .parallel = TRUE}, // Dewford, county-story-index 4
     {COUNTY_ID(3, 0), 0, &sGoodRodChapter, .parallel = TRUE}, // Weather Institute county: Route 118's fisherman
     {COUNTY_ID(3, 0), 1, &sRival4Chapter, 2}, // Route 119, main-story step 2 (index 50)
     {COUNTY_ID(2, 2), 0, &sRival3Chapter}, // Route 110
     {COUNTY_ID(2, 2), 1, &sItemfinderChapter, .parallel = TRUE},
-    {COUNTY_ID(2, 1), 0, &sMauvilleRockSmashChapter, .parallel = TRUE}, // Mauville, county-story-index 7
+    {COUNTY_ID(2, 1), 0, &sMauvilleRockSmashChapter, 2}, // Mauville, county-story-index 7; step 2 with gym 3
     {COUNTY_ID(2, 1), 1, &sMauvilleCoinCaseChapter, .parallel = TRUE},
     {COUNTY_ID(2, 1), 2, &sMauvilleBikeChapter, .parallel = TRUE},
     {COUNTY_ID(2, 1), CHAPTER_SLOT_STATELESS, &sMauvilleBikeProxyChapter},
