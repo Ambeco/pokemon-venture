@@ -521,7 +521,11 @@ static void SetOrderedChapterStage(u32 countyId, const struct ChapterHost *host,
     u16 position;
 
     GetMainStoryIndex(); // catch up first: the reset on advance is what makes this chapter current
-    assertf(VarGet(VAR_MAIN_STORY_INDEX) == GetMainStoryIndexOfSlot(countyId, host->mainSlot), "county %d slot %d is an ordered chapter of main-story slot %d, which is not the current one; did you mean to advance the story first, or to make the chapter parallel?", countyId, host->slot, host->mainSlot)
+    // An early visit (a trigger fired before the story reached the slot) is dropped on purpose: the script's own flag or
+    // var still advances the index through the plot-get predicates, and a passed slot reads as finished.
+    if (VarGet(VAR_MAIN_STORY_INDEX) < GetMainStoryIndexOfSlot(countyId, host->mainSlot))
+        return;
+    assertf(VarGet(VAR_MAIN_STORY_INDEX) == GetMainStoryIndexOfSlot(countyId, host->mainSlot), "county %d slot %d is an ordered chapter of main-story slot %d, which has already passed; did you mean to make the chapter parallel?", countyId, host->slot, host->mainSlot)
     {
         return;
     }

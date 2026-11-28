@@ -1826,6 +1826,36 @@ TEST("Chapter: An ordered chapter reads 0 before its slot, its var 0 stage while
     EXPECT_EQ(GetCountySlotStage(ROUTE110_COUNTY, 0), GetCountyChapter(ROUTE110_COUNTY, 0)->numStages - 1);
 }
 
+TEST("Chapter: Every ordered Emerald chapter drops a write made before its main-story slot, and takes it once the slot is current")
+{
+    static const struct { u32 county; u32 chapterSlot; u32 mainSlot; } ordered[] =
+    {
+        {RUSTBORO, 0, 0},       // Cut
+        {RUSTBORO, 2, 2},       // Rival 2
+        {LILYCOVE, 2, 0},       // Rival 5
+        {WEATHER, 1, 2},        // Rival 4
+        {ROUTE110_COUNTY, 0, 0}, // Rival 3
+        {MAUVILLE, 0, 2},       // Rock Smash
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(ordered); i++)
+    {
+        u32 county = ordered[i].county, chapterSlot = ordered[i].chapterSlot;
+        u32 last = GetCountyChapter(county, chapterSlot)->numStages - 1;
+
+        VarSet(VAR_MAIN_STORY_INDEX, 0);
+        ASSUME(GetMainStoryIndexOfSlot(county, ordered[i].mainSlot) > 0);
+        EXPECT(!IsCountySlotAvailable(county, chapterSlot));
+        SetCountySlotStage(county, chapterSlot, last);
+        EXPECT_EQ(GetCountySlotStage(county, chapterSlot), 0);
+        EXPECT_EQ(VarGet(VAR_MAIN_STORY_INDEX), 0);
+        JumpToCountyMainSlot(county, ordered[i].mainSlot);
+        SetCountySlotStage(county, chapterSlot, last);
+        EXPECT_EQ(GetCountySlotStage(county, chapterSlot), last);
+    }
+}
+
 TEST("Chapter: An ordered chapter's slot is unavailable before its main-story slot, and available from it")
 {
     EXPECT_EQ(GetMainStoryIndex(), 0); // empty and reported-only steps would pass on their own, so start at the beginning

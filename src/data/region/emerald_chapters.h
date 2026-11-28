@@ -796,8 +796,8 @@ static const struct ChapterDesc sEliteFourChapter =
 };
 PLOT_GET_HINTED_CHAPTER(sChampionChapter, Champion, PLOT_KIND_SCRIPTED, PLOT_SCRIPTED_CHAMPION, 0, LEAGUE_ANCHOR, STORY_PRED_FLAG, FLAG_SYS_GAME_CLEAR, 0);
 
-// Stored chapters are ordered unless marked parallel. Only Rival 3 qualifies so far: it is on the chain with a blocking
-// get that flips at its last stage. The others are parallel because they are off-chain or whole-var tutorial chapters,
+// Stored chapters are ordered unless marked parallel. Rivals 2 to 5, Cut and Rock Smash qualify: each is on the chain
+// with a blocking get that flips at its last stage. The others are parallel because they are off-chain or whole-var tutorial chapters,
 // or because their get is reported-only or flips before their last stage, so the slot could advance past them unfinished
 // (a passed slot reads as finished). An ordered host's static mainSlot must equal its planned slot (0 here).
 static const struct ChapterHost sEmeraldChapterHosts[] =
