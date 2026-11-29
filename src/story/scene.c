@@ -4,6 +4,7 @@
 #include "list_menu.h"
 #include "malloc.h"
 #include "scene.h"
+#include "scene_internal.h"
 #include "chapter.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -55,7 +56,7 @@ void SceneSetStage(u16 stageVar, u32 value)
 
 static EWRAM_DATA u8 sWalkDirs[SCENE_MAX_PATH] = {0}; // one walker's path at a time
 static EWRAM_DATA u8 sWalkScript[SCENE_MAX_ACTORS][SCENE_MAX_PATH + 3] = {0};
-static EWRAM_DATA u8 sFaceScript[SCENE_MAX_ACTORS][2] = {0};
+EWRAM_DATA u8 sFaceScript[SCENE_MAX_ACTORS][2] = {0};
 static EWRAM_DATA u8 sJumpScript[SCENE_MAX_ACTORS][5] = {0};
 struct SceneFrame
 {
@@ -75,11 +76,11 @@ static EWRAM_DATA bool8 sArrivalPending = FALSE;
 static EWRAM_DATA bool8 sNextAnchorSet = FALSE; // a trigger chose the anchor for the scene it is about to start
 static EWRAM_DATA s16 sNextAnchorX = 0, sNextAnchorY = 0;
 static EWRAM_DATA u8 sNextAnchorWarp = 0;
-static EWRAM_DATA bool8 sAnchorSet = FALSE;
-static EWRAM_DATA s16 sAnchorX = 0, sAnchorY = 0; // the running scene's anchor door, in object (MAP_OFFSET) coordinates
-static EWRAM_DATA u8 sAnchorWarp = 0;
+EWRAM_DATA bool8 sAnchorSet = FALSE;
+EWRAM_DATA s16 sAnchorX = 0, sAnchorY = 0;
+EWRAM_DATA u8 sAnchorWarp = 0;
 
-static const char *const sStepKindNames[SCENE_STEP_KIND_COUNT] =
+const char *const sStepKindNames[SCENE_STEP_KIND_COUNT] =
 {
     [SCENE_STEP_LOCK_PLAYER] = "lock_player",
     [SCENE_STEP_UNLOCK_PLAYER] = "unlock_player",
