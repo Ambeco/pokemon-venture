@@ -1,7 +1,7 @@
 #ifndef GUARD_SCENE_INTERNAL_H
 #define GUARD_SCENE_INTERNAL_H
 
-// Scene runner state shared between src/story/scene*.c; private to those files, never include it elsewhere.
+// Scene runner state and movement starters shared between src/story/scene*.c; private to those files, never include it elsewhere.
 
 #include "scene.h"
 
@@ -10,5 +10,21 @@ extern s16 sAnchorX, sAnchorY; // the running scene's anchor door, in object (MA
 extern u8 sAnchorWarp;
 extern u8 sFaceScript[SCENE_MAX_ACTORS][2];
 extern const char *const sStepKindNames[SCENE_STEP_KIND_COUNT];
+
+static inline s32 AbsDiff(s32 a, s32 b)
+{
+    return a > b ? a - b : b - a;
+}
+
+// The movement starters in scene_move.c, called by the interpreter in scene.c and by each other.
+u8 GetActorLocalId(const struct Scene *scene, u32 slot);
+struct ObjectEvent *GetActorObject(const struct Scene *scene, u32 slot);
+void GetTargetTile(const struct Scene *scene, const struct SceneTarget *target, s16 *x, s16 *y);
+bool32 StartWalks(const struct Scene *scene, const struct SceneStep *step, u32 stepIndex);
+bool32 StartChaseLoop(const struct Scene *scene, const struct SceneStep *step, u32 stepIndex);
+bool32 StartFace(const struct Scene *scene, const struct SceneStep *step);
+void StartJump(const struct Scene *scene, const struct SceneStep *step);
+void StartHop(const struct Scene *scene, const struct SceneStep *step);
+void PlaceActor(const struct Scene *scene, const struct SceneStep *step);
 
 #endif // GUARD_SCENE_INTERNAL_H

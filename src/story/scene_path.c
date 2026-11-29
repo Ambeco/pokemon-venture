@@ -2,6 +2,7 @@
 #include "assertf.h"
 #include "event_object_movement.h"
 #include "scene.h"
+#include "scene_internal.h"
 #include "constants/event_object_movement.h"
 
 #define WINDOW_WIDTH (2 * SCENE_WINDOW_HALF_WIDTH + 1)
@@ -115,11 +116,6 @@ void SceneRingDirs(const struct SceneRing *ring, u32 startIndex, u32 count, u8 *
         SceneRingTile(ring, startIndex + i + 1, &toX, &toY);
         dirs[i] = SceneDirectionToward(fromX, fromY, toX, toY);
     }
-}
-
-static s32 AbsDiff(s32 a, s32 b)
-{
-    return a > b ? a - b : b - a;
 }
 
 bool32 SceneFindRing(s16 centerX, s16 centerY, u32 searchRadius, s16 avoidX, s16 avoidY, u32 avoidRadius, SceneTileScore score, void *context, struct SceneRing *out)

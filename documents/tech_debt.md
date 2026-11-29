@@ -2,11 +2,7 @@
 
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
-- `src/story/scene.c` (~815 lines) still holds the step interpreter, stage vars, the scene table (`SceneFindTriggerAt` and `SceneTryStartTrigger` stay: they need the `data/scenes.h` table and the interpreter's `sNextAnchor*`/`sArrivalPending` statics). `AbsDiff` is duplicated static in `scene.c` and `scene_path.c` (no shared helper exists in `include/`).
-  - Next real split is the movement starters (`CanWalkerStep` through `PlaceActor`, ~280 lines: walks, chase loop, face, jump, hop, place) into `scene_move.c`
-  - Then move `sWalkDirs`, `sWalkScript`, `sJumpScript` and the starters verbatim to `scene_move.c`, export `GetActorLocalId`, `GetActorObject`, `GetTargetTile` and the `Start*`/`PlaceActor` functions via `scene_internal.h` (already declares the shared `sAnchor*`, `sFaceScript` and `sStepKindNames`); run `Scene`, `Chapter`, `Region` and link the ROM
-  - Then give `AbsDiff` one home (`scene_internal.h` static inline, or a shared geometry helper) once `StartChaseLoop` and `scene_path.c` both include it
-  - Leaves `scene.c` as interpreter (`RunStep`, branches, ask/give/battle/custom) plus table glue at about 450 lines: delete this item then
+- `src/story/scene.c` (~516 lines) is now the step interpreter (`RunStep`, branches, ask/give/battle/custom), stage accessors and the scene table glue (`SceneFindTriggerAt`, `SceneTryStartTrigger`, `SceneNotifyMapLoaded`); further splitting (the ask/give/battle/custom handlers, ~150 lines) would have to expose `sFrames`/`sPendingStep` and is probably not worth it: delete this item at the next review unless `scene.c` grows.
 - Scenes bind actors by raw local ids per `struct Scene`, door facing is hardcoded "south", and the trigger table is hand-written; ids are bare u8/u16 with no types.
 - County var slices: `GetCountyVarSlice(county)` swaps Littleroot/Oldale with slices 0/1, so "county id" and "slice" silently differ; legacy var block cannot shrink from the middle.
 - `IdentityRng` and salts take bare numbers (`include/constants/identity_salts.h`); easy to pass the wrong kind of id.
