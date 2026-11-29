@@ -12,16 +12,13 @@ PacifidlogTown_OnResume:
 	end
 
 PacifidlogTown_EventScript_NinjaBoy::
-	msgbox PacifidlogTown_Text_NeatHousesOnWater, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PacifidlogTown_EventScript_Girl::
-	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PacifidlogTown_EventScript_Fisherman::
-	msgbox PacifidlogTown_Text_SkyPillarTooScary, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PacifidlogTown_EventScript_TownSign::
 	msgbox PacifidlogTown_Text_TownSign, MSGBOX_SIGN

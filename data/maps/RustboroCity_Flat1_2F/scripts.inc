@@ -68,8 +68,7 @@ RustboroCity_Flat1_2F_EventScript_WaldasDadFaceWalda::
 	return
 
 RustboroCity_Flat1_2F_EventScript_WaldasMom::
-	msgbox RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 RustboroCity_Flat1_2F_EventScript_PokeDoll::
 	msgbox RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll, MSGBOX_SIGN

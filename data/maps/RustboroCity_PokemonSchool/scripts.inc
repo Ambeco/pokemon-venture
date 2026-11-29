@@ -51,24 +51,19 @@ RustboroCity_PokemonSchool_EventScript_ExitTopicSelect::
 	end
 
 RustboroCity_PokemonSchool_EventScript_GameboyKid1::
-	msgbox RustboroCity_PokemonSchool_Text_TradingRightNow, MSGBOX_NPC
-	end
+	generic_npc_talk 4096 @ school
 
 RustboroCity_PokemonSchool_EventScript_GameboyKid2::
-	msgbox RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot, MSGBOX_NPC
-	end
+	generic_npc_talk 4096 @ school
 
 RustboroCity_PokemonSchool_EventScript_RichBoy::
-	msgbox RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems, MSGBOX_NPC
-	end
+	generic_npc_talk 4096 @ school
 
 RustboroCity_PokemonSchool_EventScript_Lass::
-	msgbox RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself, MSGBOX_NPC
-	end
+	generic_npc_talk 4096 @ school
 
 RustboroCity_PokemonSchool_EventScript_SchoolKidM::
-	msgbox RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry, MSGBOX_NPC
-	end
+	generic_npc_talk 4096 @ school
 
 RustboroCity_PokemonSchool_EventScript_StudentNotebook::
 	msgbox RustboroCity_PokemonSchool_Text_StudentsNotes, MSGBOX_SIGN

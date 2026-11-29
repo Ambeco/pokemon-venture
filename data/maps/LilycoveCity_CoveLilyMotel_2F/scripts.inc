@@ -31,24 +31,19 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma::
 	end
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_Programmer::
-	msgbox LilycoveCity_CoveLilyMotel_2F_Text_ImTheProgrammer, MSGBOX_NPC
-	end
+	generic_npc_talk 128 @ motel
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_GraphicArtist::
-	msgbox LilycoveCity_CoveLilyMotel_2F_Text_ImTheGraphicArtist, MSGBOX_NPC
-	end
+	generic_npc_talk 128 @ motel
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_FatMan::
-	msgbox LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute, MSGBOX_NPC
-	end
+	generic_npc_talk 128 @ motel
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_Woman::
-	msgbox LilycoveCity_CoveLilyMotel_2F_Text_SeaBreezeTicklesHeart, MSGBOX_NPC
-	end
+	generic_npc_talk 128 @ motel
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_GameBoyKid::
-	msgbox LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy, MSGBOX_NPC
-	end
+	generic_npc_talk 128 @ motel
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_Scott::
 	lock

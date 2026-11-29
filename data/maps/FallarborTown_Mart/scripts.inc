@@ -28,12 +28,10 @@ FallarborTown_Mart_Pokemart:
 	pokemartlistend
 
 FallarborTown_Mart_EventScript_Woman::
-	msgbox FallarborTown_Mart_Text_DecidingSkittyEvolve, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 FallarborTown_Mart_EventScript_PokefanM::
-	msgbox FallarborTown_Mart_Text_SellNuggetIFound, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 FallarborTown_Mart_EventScript_Skitty::
 	lock

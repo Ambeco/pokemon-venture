@@ -17,16 +17,13 @@ LavaridgeTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 LavaridgeTown_PokemonCenter_1F_EventScript_Youngster::
-	msgbox LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 LavaridgeTown_PokemonCenter_1F_EventScript_Woman::
-	msgbox LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether:
 	.string "I think POKéMON get closer to their\n"

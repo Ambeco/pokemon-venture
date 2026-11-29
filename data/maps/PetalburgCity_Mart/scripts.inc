@@ -51,16 +51,13 @@ PetalburgCity_Mart_Pokemart_Expanded:
 	pokemartlistend
 
 PetalburgCity_Mart_EventScript_Woman::
-	msgbox PetalburgCity_Mart_Text_WeakWillGrowStronger, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 PetalburgCity_Mart_EventScript_Boy::
-	msgbox PetalburgCity_Mart_Text_RepelIsUseful, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 PetalburgCity_Mart_EventScript_Man::
-	msgbox PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 PetalburgCity_Mart_Text_WeakWillGrowStronger:
 	.string "Even if a POKéMON is weak now,\n"

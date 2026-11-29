@@ -2,12 +2,10 @@ PacifidlogTown_House4_MapScripts::
 	.byte 0
 
 PacifidlogTown_House4_EventScript_LittleGirl::
-	msgbox PacifidlogTown_House4_Text_SkyPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 PacifidlogTown_House4_EventScript_Woman::
-	msgbox PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 PacifidlogTown_House4_EventScript_Boy::
 	lock

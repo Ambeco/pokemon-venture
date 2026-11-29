@@ -53,16 +53,13 @@ RustboroCity_Mart_Pokemart_Expanded:
 	pokemartlistend
 
 RustboroCity_Mart_EventScript_PokefanF::
-	msgbox RustboroCity_Mart_Text_BuyingHealsInCaseOfShroomish, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 RustboroCity_Mart_EventScript_Boy::
-	msgbox RustboroCity_Mart_Text_ShouldBuySuperPotionsInstead, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 RustboroCity_Mart_EventScript_BugCatcher::
-	msgbox RustboroCity_Mart_Text_GettingEscapeRopeJustInCase, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 RustboroCity_Mart_Text_BuyingHealsInCaseOfShroomish:
 	.string "I'm buying some PARLYZ HEALS and\n"

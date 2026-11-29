@@ -206,28 +206,23 @@ LavaridgeTown_EventScript_EnteredHotSprings::
 	end
 
 LavaridgeTown_EventScript_ExpertM::
-	msgbox LavaridgeTown_Text_HotSpringsNeverRunDry, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LavaridgeTown_EventScript_OldMan::
 	msgbox LavaridgeTown_Text_PokemonNippedBackside, MSGBOX_SIGN
 	end
 
 LavaridgeTown_EventScript_Twin::
-	msgbox LavaridgeTown_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LavaridgeTown_EventScript_HotSpringsOldWoman1::
-	msgbox LavaridgeTown_Text_IfPokemonInHotSprings, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LavaridgeTown_EventScript_HotSpringsOldWoman2::
-	msgbox LavaridgeTown_Text_HotSpringsClaims, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LavaridgeTown_EventScript_ExpertF::
-	msgbox LavaridgeTown_Text_OhYouLikeHotSprings, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LavaridgeTown_EventScript_EggWoman::
 	lock

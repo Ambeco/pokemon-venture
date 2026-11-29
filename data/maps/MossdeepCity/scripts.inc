@@ -37,20 +37,16 @@ MossdeepCity_EventScript_SailorMagmaGone::
 	end
 
 MossdeepCity_EventScript_NinjaBoy::
-	msgbox MossdeepCity_Text_WailmerWatching, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 MossdeepCity_EventScript_ExpertM::
-	msgbox MossdeepCity_Text_LifeNeedsSeaToLive, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 MossdeepCity_EventScript_Girl::
-	msgbox MossdeepCity_Text_NiceIfWorldCoveredByFlowers, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 MossdeepCity_EventScript_Woman::
-	msgbox MossdeepCity_Text_SpecialSpaceCenterRock, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 MossdeepCity_EventScript_WhiteRock::
 	msgbox MossdeepCity_Text_ItsAWhiteRock, MSGBOX_SIGN
@@ -245,8 +241,7 @@ MossdeepCity_EventScript_DeclineKingsRock::
 	end
 
 MossdeepCity_EventScript_BlackBelt::
-	msgbox MossdeepCity_Text_SootopolisNewGymLeader, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 MossdeepCity_EventScript_Scott::
 	lock

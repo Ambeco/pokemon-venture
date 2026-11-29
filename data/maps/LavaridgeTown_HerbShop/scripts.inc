@@ -20,8 +20,7 @@ LavaridgeTown_HerbShop_Pokemart:
 	pokemartlistend
 
 LavaridgeTown_HerbShop_EventScript_ExpertM::
-	msgbox LavaridgeTown_HerbShop_Text_HerbalMedicineWorksButMonWillDislike, MSGBOX_NPC
-	end
+	generic_npc_talk 256 @ herb_shop
 
 LavaridgeTown_HerbShop_EventScript_OldMan::
 	lock

@@ -16,16 +16,13 @@ PacifidlogTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 PacifidlogTown_PokemonCenter_1F_EventScript_Girl::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 PacifidlogTown_PokemonCenter_1F_EventScript_Woman::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 PacifidlogTown_PokemonCenter_1F_EventScript_OldMan::
-	msgbox PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard:
 	.string "What color is your TRAINER CARD?\n"

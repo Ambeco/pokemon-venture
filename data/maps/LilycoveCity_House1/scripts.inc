@@ -2,8 +2,7 @@ LilycoveCity_House1_MapScripts::
 	.byte 0
 
 LilycoveCity_House1_EventScript_ExpertM::
-	msgbox LilycoveCity_House1_Text_PokemonPartnersNotTools, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 LilycoveCity_House1_EventScript_Kecleon::
 	lock

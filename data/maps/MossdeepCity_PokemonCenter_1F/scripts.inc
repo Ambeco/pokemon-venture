@@ -16,12 +16,10 @@ MossdeepCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MossdeepCity_PokemonCenter_1F_EventScript_Girl::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable:
 	.string "The GYM LEADERS in this town are\n"

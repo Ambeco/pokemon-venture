@@ -19,8 +19,7 @@ MauvilleCity_PokemonCenter_2F_EventScript_RecordCorner::
 	end
 
 MauvilleCity_PokemonCenter_2F_EventScript_Youngster::
-	msgbox MauvilleCity_PokemonCenter_2F_Text_Youngster, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MauvilleCity_PokemonCenter_2F_Text_Youngster:
 	.string "Did you know that you can link battle\n"

@@ -17,12 +17,10 @@ VerdanturfTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM::
-	msgbox VerdanturfTown_PokemonCenter_1F_Text_VisitForBattleTent, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon:
 	.string "You can't consider yourself a real\n"

@@ -17,12 +17,10 @@ PetalburgCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 PetalburgCity_PokemonCenter_1F_EventScript_FatMan::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 PetalburgCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 PetalburgCity_PokemonCenter_1F_EventScript_Woman::
 	lock

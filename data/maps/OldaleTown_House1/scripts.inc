@@ -2,8 +2,7 @@ OldaleTown_House1_MapScripts::
 	.byte 0
 
 OldaleTown_House1_EventScript_Woman::
-	msgbox OldaleTown_House1_Text_LeftPokemonGoesOutFirst, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 OldaleTown_House1_Text_LeftPokemonGoesOutFirst:
 	.string "When a POKéMON battle starts, the one\n"

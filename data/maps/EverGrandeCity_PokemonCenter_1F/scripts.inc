@@ -22,12 +22,10 @@ EverGrandeCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 EverGrandeCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox EverGrandeCity_PokemonCenter_1F_Text_LeagueAfterVictoryRoad, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM::
-	msgbox EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 EverGrandeCity_PokemonCenter_1F_EventScript_Scott::
 	lock

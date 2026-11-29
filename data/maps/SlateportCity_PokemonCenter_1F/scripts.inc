@@ -17,12 +17,10 @@ SlateportCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SlateportCity_PokemonCenter_1F_EventScript_Sailor::
-	msgbox SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 SlateportCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon:
 	.string "Want a tip for battling?\p"

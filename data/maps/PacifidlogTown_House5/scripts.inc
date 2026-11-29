@@ -16,8 +16,7 @@ PacifidlogTown_House5_EventScript_MirageIslandPresent::
 	end
 
 PacifidlogTown_House5_EventScript_Gentleman::
-	msgbox PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 PacifidlogTown_House5_Text_CantSeeMirageIslandToday:
 	.string "I can't see MIRAGE ISLAND today…$"

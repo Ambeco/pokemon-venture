@@ -27,16 +27,13 @@ VerdanturfTown_Mart_Pokemart:
 	pokemartlistend
 
 VerdanturfTown_Mart_EventScript_Boy::
-	msgbox VerdanturfTown_Mart_Text_XSpecialIsCrucial, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 VerdanturfTown_Mart_EventScript_ExpertF::
-	msgbox VerdanturfTown_Mart_Text_NoStrategyGuidesForBattleTent, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 VerdanturfTown_Mart_EventScript_Lass::
-	msgbox VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 VerdanturfTown_Mart_Text_XSpecialIsCrucial:
 	.string "For any POKéMON match, X SPECIAL\n"

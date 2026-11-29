@@ -323,24 +323,19 @@ SlateportCity_EventScript_ManiacSternInterview::
 	end
 
 SlateportCity_EventScript_Woman2::
-	msgbox SlateportCity_Text_CantChangeTradeMonName, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_Sailor1::
-	msgbox SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_Sailor2::
-	msgbox SlateportCity_Text_SinkOldBoats, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_PokefanF::
-	msgbox SlateportCity_Text_BuyTooMuch, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_Man2::
-	msgbox SlateportCity_Text_BattleTentBuiltRecently, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_AquaGrunt1::
 	lock
@@ -700,8 +695,7 @@ SlateportCity_EventScript_Gabby::
 	end
 
 SlateportCity_EventScript_Man3::
-	msgbox SlateportCity_Text_WonderIfLighthouseStartlesPokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_BerryPowderClerk::
 	lock

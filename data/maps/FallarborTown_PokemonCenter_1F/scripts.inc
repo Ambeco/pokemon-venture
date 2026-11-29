@@ -17,12 +17,10 @@ FallarborTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FallarborTown_PokemonCenter_1F_EventScript_Girl::
-	msgbox FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 FallarborTown_PokemonCenter_1F_EventScript_ExpertM::
-	msgbox FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 FallarborTown_PokemonCenter_1F_EventScript_Lanette::
 	lock

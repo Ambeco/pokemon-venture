@@ -2,8 +2,7 @@ RustboroCity_Flat2_1F_MapScripts::
 	.byte 0
 
 RustboroCity_Flat2_1F_EventScript_OldWoman::
-	msgbox RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 RustboroCity_Flat2_1F_EventScript_Skitty::
 	lock

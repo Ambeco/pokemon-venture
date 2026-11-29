@@ -26,16 +26,13 @@ FortreeCity_Mart_Pokemart:
 	pokemartlistend
 
 FortreeCity_Mart_EventScript_Woman::
-	msgbox FortreeCity_Mart_Text_SuperRepelBetter, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 FortreeCity_Mart_EventScript_Girl::
-	msgbox FortreeCity_Mart_Text_StockUpOnItems, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 FortreeCity_Mart_EventScript_Boy::
-	msgbox FortreeCity_Mart_Text_RareCandyMakesMonGrow, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 FortreeCity_Mart_Text_SuperRepelBetter:
 	.string "SUPER REPEL lasts a long time,\n"

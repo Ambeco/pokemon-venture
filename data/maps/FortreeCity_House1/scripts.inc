@@ -27,8 +27,7 @@ FortreeCity_House1_EventScript_TradeCompleted::
 	end
 
 FortreeCity_House1_EventScript_ExpertF::
-	msgbox FortreeCity_House1_Text_TradingMemoriesWithOthers, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 FortreeCity_House1_EventScript_Zigzagoon::
 	lock

@@ -2,8 +2,7 @@ LavaridgeTown_House_MapScripts::
 	.byte 0
 
 LavaridgeTown_House_EventScript_OldMan::
-	msgbox LavaridgeTown_House_Text_WifeWarmingEggInHotSprings, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 LavaridgeTown_House_EventScript_Zigzagoon::
 	lock

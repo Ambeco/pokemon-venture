@@ -25,16 +25,13 @@ MossdeepCity_Mart_Pokemart:
 	pokemartlistend
 
 MossdeepCity_Mart_EventScript_Woman::
-	msgbox MossdeepCity_Mart_Text_ReviveIsFantastic, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 MossdeepCity_Mart_EventScript_Boy::
-	msgbox MossdeepCity_Mart_Text_MaxRepelLastsLongest, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 MossdeepCity_Mart_EventScript_Sailor::
-	msgbox MossdeepCity_Mart_Text_NetAndDiveBallsRare, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 MossdeepCity_Mart_Text_ReviveIsFantastic:
 	.string "REVIVE is fantastic!\p"

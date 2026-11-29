@@ -17,12 +17,10 @@ DewfordTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 DewfordTown_PokemonCenter_1F_EventScript_PokefanF::
-	msgbox DewfordTown_PokemonCenter_1F_Text_StoneCavern, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 DewfordTown_PokemonCenter_1F_EventScript_Man::
-	msgbox DewfordTown_PokemonCenter_1F_Text_FaintedMonCanUseHM, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 DewfordTown_PokemonCenter_1F_Text_StoneCavern:
 	.string "There's a stone cavern at the edge\n"

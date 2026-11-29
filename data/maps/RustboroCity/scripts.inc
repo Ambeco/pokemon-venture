@@ -141,11 +141,7 @@ RustboroCity_EventScript_FatManSawGrunt::
 	end
 
 RustboroCity_EventScript_DevonEmployee2::
-	lock
-	faceplayer
-	msgbox RustboroCity_Text_YoureNewAroundHere, MSGBOX_DEFAULT
-	release
-	end
+	generic_npc_talk 0 @ outdoors
 
 RustboroCity_EventScript_Woman::
 	chapter_hinter 0, 0, 0
@@ -241,11 +237,7 @@ RustboroCity_EventScript_LittleGirl::
 	end
 
 RustboroCity_EventScript_Man2::
-	lock
-	faceplayer
-	msgbox RustboroCity_Text_TradePokemonGrowFast, MSGBOX_DEFAULT
-	release
-	end
+	generic_npc_talk 0 @ outdoors
 
 RustboroCity_EventScript_StolenGoodsTrigger0::
 	lockall
@@ -983,8 +975,7 @@ RustboroCity_Movement_RivalApproachPlayer7:
 	step_end
 
 RustboroCity_EventScript_Boy1::
-	msgbox RustboroCity_Text_YouCanHave2On2Battle, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 RustboroCity_Text_WeShortenItToDevon:
 	.string "The DEVON CORPORATION…\n"

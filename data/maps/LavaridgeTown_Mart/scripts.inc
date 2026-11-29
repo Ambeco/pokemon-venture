@@ -25,12 +25,10 @@ LavaridgeTown_Mart_Pokemart:
 	pokemartlistend
 
 LavaridgeTown_Mart_EventScript_ExpertM::
-	msgbox LavaridgeTown_Mart_Text_XSpeedFirstStrike, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 LavaridgeTown_Mart_EventScript_OldWoman::
-	msgbox LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 LavaridgeTown_Mart_Text_XSpeedFirstStrike:
 	.string "Use X SPEED to add to a POKéMON's\n"

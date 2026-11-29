@@ -16,8 +16,7 @@ SootopolisCity_House3_EventScript_HaveFans::
 	end
 
 SootopolisCity_House3_EventScript_Girl::
-	msgbox SootopolisCity_House3_Text_TrainerFanClubWasWild, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 SootopolisCity_House3_Text_JuanHasManyFansDoYou:
 	.string "You're a POKéMON TRAINER, aren't you?\p"

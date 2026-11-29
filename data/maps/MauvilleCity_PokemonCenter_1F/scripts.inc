@@ -22,16 +22,13 @@ MauvilleCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_Woman1::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MauvilleCity_PokemonCenter_1F_EventScript_Woman2::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MauvilleCity_PokemonCenter_1F_EventScript_Youngster::
-	msgbox MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings:
 	.string "That man over there, he says weird\n"

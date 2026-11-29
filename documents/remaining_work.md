@@ -156,7 +156,8 @@
   - City and island sign slogans (17) go into the city table as themes.
   - Building-role talk (fan club, name rater, school, bike shop, museum, ...) and generic NPC and sign texts need classifying by role and theme, which is this milestone's pool design.
   - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
-- Replace fixed `msgbox` scripts in `data/maps/*/scripts.inc` with `generic_npc_talk role` (design_city_npcs.md, "NPC dialogue"), via a conversion tool rather than by hand. The tool must work out each NPC's building role, and keep NPCs that carry story state (flags, items, battles) as they are.
+- Arc-hint coverage (`tools/misc/convert_generic_npc_talk.py --check`): Dewford, Fallarbor and Oldale lack local-id residue 0 mod 4, Sootopolis lacks 0 and 3, Ever Grande lacks 0 and 1, Littleroot lacks 0-2. Convert more NPCs there by hand (flag-checking ones), or add plain NPCs; then add `--check` to `make check`.
+- Extend the conversion tool to the unknown-role maps it reports (Game Corner, museum, battle tent, Devon Corp, harbor, department store, named houses) once their roles exist; its role mapping is by map-name suffix.
 - Routes: hint NPCs there; at map load for generated maps, bind hinters and make sure a map has at least four NPCs using the generic talk.
 - Done when: every arc state is hinted from every city (true for the planner's data once the msgbox conversion covers every city's NPCs), and a seed sweep finds no city without a hint.
 

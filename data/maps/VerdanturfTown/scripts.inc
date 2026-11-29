@@ -25,12 +25,10 @@ VerdanturfTown_EventScript_TwinTunnelOpen::
 	end
 
 VerdanturfTown_EventScript_Man::
-	msgbox VerdanturfTown_Text_AirCleanHere, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 VerdanturfTown_EventScript_Camper::
-	msgbox VerdanturfTown_Text_MakeBattleTentDebut, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 VerdanturfTown_EventScript_Boy::
 	lock

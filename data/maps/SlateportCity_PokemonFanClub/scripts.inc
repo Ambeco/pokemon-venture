@@ -215,12 +215,10 @@ SlateportCity_PokemonFanClub_EventScript_ReceivedSootheBell::
 	end
 
 SlateportCity_PokemonFanClub_EventScript_Man::
-	msgbox SlateportCity_PokemonFanClub_Text_PokemonDontLikeFainting, MSGBOX_NPC
-	end
+	generic_npc_talk 2048 @ fan_club
 
 SlateportCity_PokemonFanClub_EventScript_Twin::
-	msgbox SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein, MSGBOX_NPC
-	end
+	generic_npc_talk 2048 @ fan_club
 
 SlateportCity_PokemonFanClub_EventScript_Skitty::
 	lock

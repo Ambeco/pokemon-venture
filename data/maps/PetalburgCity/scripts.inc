@@ -90,8 +90,7 @@ PetalburgCity_EventScript_Boy::
 	end
 
 PetalburgCity_EventScript_WallysMom::
-	msgbox PetalburgCity_Text_WhereIsWally, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PetalburgCity_Movement_WalkToWallyHousePlayer:
 	delay_8
@@ -226,8 +225,7 @@ PetalburgCity_EventScript_CitySign::
 	end
 
 PetalburgCity_EventScript_Gentleman::
-	msgbox PetalburgCity_Text_FullPartyExplanation, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PetalburgCity_EventScript_WallyHouseSign::
 	msgbox PetalburgCity_Text_WallyHouseSign, MSGBOX_SIGN
@@ -694,8 +692,7 @@ PetalburgCity_Movement_PlayerWatchScottExit3:
 	step_end
 
 PetalburgCity_EventScript_GymBoy::
-	msgbox PetalburgCity_Text_AreYouRookieTrainer, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 PetalburgCity_Text_WhereIsWally:
 	.string "Where has our WALLY gone?\p"

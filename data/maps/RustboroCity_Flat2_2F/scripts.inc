@@ -2,8 +2,7 @@ RustboroCity_Flat2_2F_MapScripts::
 	.byte 0
 
 RustboroCity_Flat2_2F_EventScript_OldMan::
-	msgbox RustboroCity_Flat2_2F_Text_DevonWasTinyInOldDays, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 RustboroCity_Flat2_2F_EventScript_NinjaBoy::
 	lock

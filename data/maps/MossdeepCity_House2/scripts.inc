@@ -2,12 +2,10 @@ MossdeepCity_House2_MapScripts::
 	.byte 0
 
 MossdeepCity_House2_EventScript_Man::
-	msgbox MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 MossdeepCity_House2_EventScript_Twin::
-	msgbox MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 MossdeepCity_House2_EventScript_Wingull::
 	lock

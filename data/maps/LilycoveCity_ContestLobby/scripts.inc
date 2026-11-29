@@ -466,28 +466,22 @@ LilycoveCity_ContestLobby_Movement_ReceptionistFacePlayer:
 	step_end
 
 LilycoveCity_ContestLobby_EventScript_BlackBelt::
-	msgbox LilycoveCity_ContestLobby_Text_MasterRankHereICome, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_Girl::
-	msgbox LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_Artist::
-	msgbox LilycoveCity_ContestLobby_Text_ContestFeastForEyes, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_FatMan::
-	msgbox LilycoveCity_ContestLobby_Text_ToughContestIsExtreme, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_Fisherman::
-	msgbox LilycoveCity_ContestLobby_Text_LavishedCareOnMon, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_NinjaBoy::
-	msgbox LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_ContestWinner1::
 	lockall
@@ -532,12 +526,10 @@ LilycoveCity_ContestLobby_EventScript_ContestWinner6::
 	end
 
 LilycoveCity_ContestLobby_EventScript_Blender3Boy::
-	msgbox BerryBlender_Text_LetsGetBlendingAlready, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_Blender3Girl::
-	msgbox BerryBlender_Text_WhatKindOfPokeblockWillIGet, MSGBOX_NPC
-	end
+	generic_npc_talk 32768 @ contest_hall
 
 LilycoveCity_ContestLobby_EventScript_BerryBlenderSpeedRecords::
 	lockall

@@ -30,8 +30,7 @@ OldaleTown_EventScript_TownSign::
 	end
 
 OldaleTown_EventScript_Girl::
-	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 OldaleTown_EventScript_MartEmployee::
 	lock

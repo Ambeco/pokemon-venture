@@ -19,8 +19,7 @@ MossdeepCity_PokemonCenter_2F_EventScript_RecordCorner::
 	end
 
 MossdeepCity_PokemonCenter_2F_EventScript_Woman5::
-	msgbox MossdeepCity_PokemonCenter_2F_Text_Woman5, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 MossdeepCity_PokemonCenter_2F_Text_Woman5:
 	.string "If I win a whole lot of link battles\n"

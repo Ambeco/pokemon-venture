@@ -138,12 +138,10 @@ LittlerootTown_EventScript_SetRivalBirchPosForDexUpgradeFemale::
 	end
 
 LittlerootTown_EventScript_FatMan::
-	msgbox LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LittlerootTown_EventScript_Boy::
-	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LittlerootTown_EventScript_Twin::
 	lock

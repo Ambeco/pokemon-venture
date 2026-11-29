@@ -18,8 +18,7 @@ MossdeepCity_House1_EventScript_NeutralNature::
 	end
 
 MossdeepCity_House1_EventScript_Woman::
-	msgbox MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 MossdeepCity_House1_Text_HmmYourPokemon:
 	.string "Hmm!\n"

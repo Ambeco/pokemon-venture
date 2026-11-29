@@ -12,8 +12,7 @@ FortreeCity_OnResume:
 	end
 
 FortreeCity_EventScript_Man::
-	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FortreeCity_EventScript_Woman::
 	lock
@@ -29,20 +28,16 @@ FortreeCity_EventScript_WomanGymAccessible::
 	end
 
 FortreeCity_EventScript_Girl::
-	msgbox FortreeCity_Text_TreesGrowByDrinkingRainwater, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FortreeCity_EventScript_OldMan::
-	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FortreeCity_EventScript_Boy::
-	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FortreeCity_EventScript_GameboyKid::
-	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FortreeCity_EventScript_CitySign::
 	msgbox FortreeCity_Text_CitySign, MSGBOX_SIGN

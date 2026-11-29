@@ -22,12 +22,10 @@ FallarborTown_EventScript_ExpertMNormal::
 	end
 
 FallarborTown_EventScript_Girl::
-	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FallarborTown_EventScript_Gentleman::
-	msgbox FallarborTown_Text_HaveYouChallengedFlannery, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 FallarborTown_EventScript_Azurill::
 	lock

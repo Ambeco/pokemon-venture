@@ -28,12 +28,10 @@ MauvilleCity_Mart_Pokemart:
 	pokemartlistend
 
 MauvilleCity_Mart_EventScript_ExpertM::
-	msgbox MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 MauvilleCity_Mart_EventScript_Man::
-	msgbox MauvilleCity_Mart_Text_DecisionsDetermineBattle, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats:
 	.string "There are items that temporarily\n"

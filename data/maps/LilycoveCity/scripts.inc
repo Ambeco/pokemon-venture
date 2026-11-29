@@ -104,8 +104,7 @@ LilycoveCity_EventScript_Woman2AquaGone::
 	end
 
 LilycoveCity_EventScript_Man2::
-	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_ExpertM1::
 	msgbox LilycoveCity_Text_SeaRemainsForeverYoung, MSGBOX_SIGN
@@ -129,12 +128,10 @@ LilycoveCity_EventScript_ExpertM2AquaGone::
 	end
 
 LilycoveCity_EventScript_Sailor1::
-	msgbox LilycoveCity_Text_HeardTowerCalledSkyPillar, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_FatMan::
-	msgbox LilycoveCity_Text_SawTallTowerOnRoute131, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_Man1::
 	lockall
@@ -217,24 +214,17 @@ LilycoveCity_EventScript_MetWailmerTrainer::
 	end
 
 LilycoveCity_EventScript_AquaGrunt1::
-	msgbox LilycoveCity_Text_MovedLootIntoHideoutToday, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_AquaGrunt2::
-	msgbox LilycoveCity_Text_ChanceToDoBigThings, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_AquaGrunt3::
-	msgbox LilycoveCity_Text_DontGoNearCaveInCove, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
 LilycoveCity_EventScript_AquaGrunt4::
-	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
-	end
+	generic_npc_talk 0 @ outdoors
 
-@ The question, the fight and the "going back to Littleroot" talk are the scenes LilycoveRival* (src/data/scenes.h);
-@ FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE picks the first or the repeated question. A decline leaves the stage at 0 and
-@ the rival standing; a win is told from a decline by the trainer flag.
 LilycoveCity_EventScript_Rival::
 	lock
 	faceplayer

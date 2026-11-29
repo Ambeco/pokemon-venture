@@ -17,16 +17,13 @@ RustboroCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 RustboroCity_PokemonCenter_1F_EventScript_Man::
-	msgbox RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 RustboroCity_PokemonCenter_1F_EventScript_Boy::
-	msgbox RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 RustboroCity_PokemonCenter_1F_EventScript_Girl::
-	msgbox RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities:
 	.string "My POKéMON has a NAIVE nature, and my\n"

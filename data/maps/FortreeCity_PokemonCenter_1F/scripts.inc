@@ -16,16 +16,13 @@ FortreeCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Gentleman::
-	msgbox FortreeCity_PokemonCenter_1F_Text_GoToSafariZone, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 FortreeCity_PokemonCenter_1F_EventScript_Man::
-	msgbox FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 FortreeCity_PokemonCenter_1F_EventScript_Boy::
-	msgbox FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav, MSGBOX_NPC
-	end
+	generic_npc_talk 1 @ pokemon_center
 
 FortreeCity_PokemonCenter_1F_Text_GoToSafariZone:
 	.string "Listen, kid, are you working\n"

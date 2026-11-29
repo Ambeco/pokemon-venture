@@ -27,8 +27,7 @@ PacifidlogTown_House3_EventScript_TradeCompleted::
 	end
 
 PacifidlogTown_House3_EventScript_Girl::
-	msgbox PacifidlogTown_House3_Text_IsThatAPokedex, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 PacifidlogTown_House3_Text_WillingToTradeIt:
 	.string "Check out this {STR_VAR_2}!\p"

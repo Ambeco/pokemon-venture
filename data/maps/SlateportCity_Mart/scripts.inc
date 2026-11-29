@@ -31,12 +31,10 @@ SlateportCity_Mart_Pokemart:
 	pokemartlistend
 
 SlateportCity_Mart_EventScript_BlackBelt::
-	msgbox SlateportCity_Mart_Text_SomeItemsOnlyAtMart, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 SlateportCity_Mart_EventScript_Man::
-	msgbox SlateportCity_Mart_Text_GreatBallIsBetter, MSGBOX_NPC
-	end
+	generic_npc_talk 2 @ mart
 
 SlateportCity_Mart_Text_SomeItemsOnlyAtMart:
 	.string "The MARKET does have some interesting\n"

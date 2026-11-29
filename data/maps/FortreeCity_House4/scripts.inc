@@ -2,8 +2,7 @@ FortreeCity_House4_MapScripts::
 	.byte 0
 
 FortreeCity_House4_EventScript_Woman::
-	msgbox FortreeCity_House4_Text_BringsWorldCloserTogether, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 FortreeCity_House4_EventScript_Boy::
 	lockall

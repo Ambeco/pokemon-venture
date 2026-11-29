@@ -2,12 +2,10 @@ DewfordTown_House1_MapScripts::
 	.byte 0
 
 DewfordTown_House1_EventScript_Man::
-	msgbox DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 DewfordTown_House1_EventScript_Woman::
-	msgbox DewfordTown_House1_Text_LifeGoesSlowlyOnIsland, MSGBOX_NPC
-	end
+	generic_npc_talk 16384 @ house
 
 DewfordTown_House1_EventScript_Zigzagoon::
 	lock
