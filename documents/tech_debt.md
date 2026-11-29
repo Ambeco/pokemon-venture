@@ -3,7 +3,6 @@
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
 - `src/story/scene.c` (~815 lines) still holds the step interpreter, stage vars, the scene table (`SceneFindTriggerAt` and `SceneTryStartTrigger` stay: they need the `data/scenes.h` table and the interpreter's `sNextAnchor*`/`sArrivalPending` statics). `AbsDiff` is duplicated static in `scene.c` and `scene_path.c` (no shared helper exists in `include/`).
-  - Stage vars are not worth a file: `SceneGetStage`/`SceneSetStage` are 14 lines and the `SCENE_*_BEAT_VAR` macros are only used by `data/scenes.h`, so move the macros into `data/scenes.h` (or a `scene_stages.h` it includes) and leave the two accessors
   - Next real split is the movement starters (`CanWalkerStep` through `PlaceActor`, ~280 lines: walks, chase loop, face, jump, hop, place) into `scene_move.c`
   - Before that move, add `src/story/scene_internal.h` declaring the shared state they touch: `sAnchorSet/X/Y/Warp` (also written by `BeginScene`, read by `WarpThroughAnchor`), `sFaceScript` (also used by `RunStep` face_original) and `sStepKindNames` (also used by `RunStep`); make them non-static in `scene.c` as a separate tiny commit
   - Then move `sWalkDirs`, `sWalkScript`, `sJumpScript` and the starters verbatim to `scene_move.c`, export `GetActorLocalId`, `GetActorObject`, `GetTargetTile` and the `Start*`/`PlaceActor` functions via `scene_internal.h`; run `Scene`, `Chapter`, `Region` and link the ROM

@@ -36,19 +36,6 @@
 
 extern const u8 Scene_EventScript_RunTriggered[];
 
-// The stored chapter (county, slot) each scene's stage lives in; test/chapter.c checks a host exists there.
-#define SCENE_MOSSDEEP_SUPER_ROD_BEAT_VAR SCENE_STAGE(COUNTY_ID(5, 1), 0)
-#define SCENE_DEWFORD_OLD_ROD_BEAT_VAR SCENE_STAGE(COUNTY_ID(0, 3), 0)
-#define SCENE_ROUTE118_GOOD_ROD_BEAT_VAR SCENE_STAGE(COUNTY_ID(3, 0), 0) // the Weather Institute county
-#define SCENE_ROUTE110_RIVAL_BEAT_VAR SCENE_STAGE(COUNTY_ID(2, 2), 0)
-#define SCENE_ROUTE110_ITEMFINDER_BEAT_VAR SCENE_STAGE(COUNTY_ID(2, 2), 1)
-#define SCENE_ROUTE119_RIVAL_BEAT_VAR SCENE_STAGE(COUNTY_ID(3, 0), 1)
-#define SCENE_LILYCOVE_RIVAL_BEAT_VAR SCENE_STAGE(COUNTY_ID(4, 0), 2)
-#define SCENE_RUSTBORO_RIVAL_BEAT_VAR SCENE_STAGE(COUNTY_ID(0, 1), 2) // Route 104 and Rustboro both write it
-#define SCENE_MOVING_IN_BEAT_VAR SCENE_STAGE(COUNTY_ID(1, 3), 0) // Littleroot
-#define SCENE_SAVE_BIRCH_BEAT_VAR SCENE_STAGE(COUNTY_ID(1, 3), 1)
-#define SCENE_RIVAL_DEX_BEAT_VAR SCENE_STAGE(COUNTY_ID(1, 2), 0) // Oldale
-
 u32 SceneGetStage(u16 stageVar)
 {
     if (stageVar & SCENE_STAGE_CHAPTER_FLAG)
