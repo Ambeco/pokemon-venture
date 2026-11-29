@@ -1837,8 +1837,12 @@ TEST("Chapter: Every ordered Emerald chapter drops a write made before its main-
         {ROUTE110_COUNTY, 0, 0}, // Rival 3
         {MAUVILLE, 0, 2},       // Rock Smash
     };
-    u32 i;
+    u32 i, numHosts, numOrdered = 0;
+    const struct ChapterHost *hosts = GetChapterHosts(&numHosts);
 
+    for (i = 0; i < numHosts; i++)
+        numOrdered += IsChapterHostOrdered(&hosts[i]);
+    EXPECT_EQ(numOrdered, ARRAY_COUNT(ordered)); // a new ordered host needs a row here
     for (i = 0; i < ARRAY_COUNT(ordered); i++)
     {
         u32 county = ordered[i].county, chapterSlot = ordered[i].chapterSlot;
