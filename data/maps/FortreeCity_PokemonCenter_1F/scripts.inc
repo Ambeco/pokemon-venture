@@ -16,7 +16,8 @@ FortreeCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Gentleman::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Man::
 	generic_npc_talk 1 @ pokemon_center

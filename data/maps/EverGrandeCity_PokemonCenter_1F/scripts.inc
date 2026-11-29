@@ -22,7 +22,8 @@ EverGrandeCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 EverGrandeCity_PokemonCenter_1F_EventScript_Woman::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM::
 	generic_npc_talk 1 @ pokemon_center

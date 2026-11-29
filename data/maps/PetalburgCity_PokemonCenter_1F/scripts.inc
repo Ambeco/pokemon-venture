@@ -17,7 +17,8 @@ PetalburgCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 PetalburgCity_PokemonCenter_1F_EventScript_FatMan::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 PetalburgCity_PokemonCenter_1F_EventScript_Youngster::
 	generic_npc_talk 1 @ pokemon_center

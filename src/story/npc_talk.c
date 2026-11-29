@@ -167,25 +167,6 @@ const u8 *GetNpcGymTypeTip(u32 type)
     return type < NUMBER_OF_MON_TYPES ? sGymTypeTips[type] : NULL;
 }
 
-bool32 IsArcHinterNpc(u32 county, u32 localId)
-{
-    // Offsetting by a hash of the county spreads which ids hint, while any NPC_TALK_PERIOD consecutive ids
-    // always hold exactly one.
-    return (localId + IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, county)) % NPC_TALK_PERIOD == 0;
-}
-
-// First main-story-index at or after `index` with something to do, or HINTER_NO_BEAT.
-static u32 GetCurrentBeat(u32 index)
-{
-    u32 host;
-
-    if (index >= NUM_MAIN_INDICES)
-        return HINTER_NO_BEAT;
-    if (GetMainBeatHost(index, &host))
-        return index;
-    return GetNextMainBeat(index);
-}
-
 // TRUE iff the county hosts a beat and the main-story-index is past all of them.
 static bool32 IsCountyDoneWithArc(u32 county, u32 mainIndex)
 {
@@ -261,7 +242,7 @@ static void WriteGymTalk(u8 *dst, u32 county, u32 pick)
 
 u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainIndex)
 {
-    u32 h, beat;
+    u32 h;
 
     assertf(DoesCountyHaveCity(county), "county %d has no city, so no NPC there has generic talk; did you mean a city's county?", county)
     {
@@ -269,12 +250,6 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
         return NPC_TALK_THEME;
     }
     h = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, county | (localId << 8) | (mainIndex << 16));
-    beat = GetCurrentBeat(mainIndex);
-    if (IsArcHinterNpc(county, localId) && beat != HINTER_NO_BEAT && mainIndex < MAIN_STORY_INDEX_POSTGAME)
-    {
-        WritePokemonCenterNews(dst, beat, county);
-        return NPC_TALK_ARC;
-    }
     if (h % 3 == 0 && IsCountyDoneWithArc(county, mainIndex)) // the cheap test first: this scans the main plot
     {
         WriteExpanded(dst, GetNpcThanksLine(h >> 8), county);

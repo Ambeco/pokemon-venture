@@ -22,7 +22,8 @@ MauvilleCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_Woman1::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 MauvilleCity_PokemonCenter_1F_EventScript_Woman2::
 	generic_npc_talk 1 @ pokemon_center

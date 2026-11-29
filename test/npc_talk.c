@@ -146,72 +146,12 @@ TEST("NpcTalk: Every gym city's gym talk, in all three shapes, fits the message 
         found = 0;
         for (localId = 0; localId < 40 && found < 6; localId++)
         {
-            if (IsArcHinterNpc(county, localId) || WriteGenericNpcTalk(sText, county, BUILDING_GYM, localId, 0) != NPC_TALK_GYM)
+            if (WriteGenericNpcTalk(sText, county, BUILDING_GYM, localId, 0) != NPC_TALK_GYM)
                 continue;
             found++;
             EXPECT_LE(GetWidestLineWidth(sText), 208);
         }
         EXPECT_GE(found, 1);
-    }
-}
-
-TEST("NpcTalk: Exactly one of every four consecutive local ids is an arc hinter in every city")
-{
-    u32 county, start, i, hinters;
-
-    for (county = 0; county < NUM_COUNTIES; county++)
-    {
-        if (!DoesCountyHaveCity(county))
-            continue;
-        for (start = 0; start < 12; start++)
-        {
-            hinters = 0;
-            for (i = 0; i < NPC_TALK_PERIOD; i++)
-                hinters += IsArcHinterNpc(county, start + i);
-            EXPECT_EQ(hinters, 1);
-        }
-    }
-}
-
-// The done-when of Milestone 1, for what exists so far: from every city, every main-story-index with a beat
-// ahead is hinted by an NPC there.
-TEST("NpcTalk: Every city hints at the current beat of every main-story-index, through its arc hinter")
-{
-    static EWRAM_DATA u8 sText[300];
-    static EWRAM_DATA u8 sNews[300];
-    u32 county, localId, index, host;
-
-    for (county = 0; county < NUM_COUNTIES; county++)
-    {
-        if (!DoesCountyHaveCity(county))
-            continue;
-        for (localId = 0; localId < NPC_TALK_PERIOD && !IsArcHinterNpc(county, localId); localId++)
-            ;
-        ASSUME(localId < NPC_TALK_PERIOD);
-        for (index = 0; index < MAIN_STORY_INDEX_POSTGAME; index++)
-        {
-            u32 beat = GetMainBeatHost(index, &host) ? index : GetNextMainBeat(index);
-
-            if (beat == HINTER_NO_BEAT)
-                continue;
-            EXPECT_EQ(WriteGenericNpcTalk(sText, county, 0, localId, index), NPC_TALK_ARC);
-            WritePokemonCenterNews(sNews, beat, county);
-            EXPECT_EQ(StringCompare(sText, sNews), 0);
-        }
-    }
-}
-
-TEST("NpcTalk: After the arc the arc hinter says no arc hint")
-{
-    static EWRAM_DATA u8 sText[300];
-    u32 county, localId;
-
-    for (county = 0; county < NUM_COUNTIES; county++)
-    {
-        if (!DoesCountyHaveCity(county))
-            continue;
-        for (localId = 0; localId < NPC_TALK_PERIOD; localId++)
-            EXPECT_NE(WriteGenericNpcTalk(sText, county, 0, localId, MAIN_STORY_INDEX_POSTGAME), NPC_TALK_ARC);
     }
 }
 
@@ -230,14 +170,12 @@ TEST("NpcTalk: An NPC says the same thing every time while the main-story-index 
     }
 }
 
-TEST("NpcTalk: Over the course of the arc a non-hinting NPC says more than one thing")
+TEST("NpcTalk: Over the course of the arc an NPC says more than one thing")
 {
     static EWRAM_DATA u8 sFirst[300];
     static EWRAM_DATA u8 sText[300];
-    u32 localId, index, different = FALSE;
+    u32 localId = 1, index, different = FALSE;
 
-    for (localId = 0; IsArcHinterNpc(LILYCOVE, localId); localId++)
-        ;
     WriteGenericNpcTalk(sFirst, LILYCOVE, 0, localId, 0);
     for (index = 1; index < MAIN_STORY_INDEX_POSTGAME; index++)
     {
@@ -270,7 +208,7 @@ TEST("NpcTalk: A gym NPC names the leader's type and gives that type's tip")
 
     for (localId = 0; localId < 40; localId++)
     {
-        if (IsArcHinterNpc(RUSTBORO, localId) || WriteGenericNpcTalk(sText, RUSTBORO, BUILDING_GYM, localId, 0) != NPC_TALK_GYM)
+        if (WriteGenericNpcTalk(sText, RUSTBORO, BUILDING_GYM, localId, 0) != NPC_TALK_GYM)
             continue;
         found++;
         EXPECT(ContainsString(sText, gTypesInfo[type].name));

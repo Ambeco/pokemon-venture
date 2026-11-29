@@ -139,7 +139,7 @@
   - Decide who places far hinters for chapters hosted in other counties.
 - Place the hinters of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail) once NPCs are bound for those cities; their e2e tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
 - Pokémon Center news object (design_city_npcs.md, "City planning"):
-  - Place the news NPC in Pokémon Centers: `ShowPokemonCenterNews` is bound by hand only to Lilycove's Pokémon Center Boy, via `Common_EventScript_PokemonCenterNews`, and not yet checked in-game; bind it in the other Emerald centers and for generated maps.
+  - Place the news NPC in generated Pokémon Centers (Emerald's are bound by hand, one NPC each); check the news in-game once.
   - Mark ported chapters that give a main-plot get with `producesMainGet` and `mainGet` as they are ported.
   - Give a county details to hint at for a step-3 unlock that is no blocker (the Letter), so the news in that county is more than a vague line.
   - Write more generic news lines: `sGenericNews` has only 2, since Emerald has almost no standalone news text.
@@ -156,9 +156,8 @@
   - City and island sign slogans (17) go into the city table as themes.
   - Building-role talk (fan club, name rater, school, bike shop, museum, ...) and generic NPC and sign texts need classifying by role and theme, which is this milestone's pool design.
   - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
-- Arc-hint coverage (`tools/misc/convert_generic_npc_talk.py --check`): Dewford, Fallarbor and Oldale lack local-id residue 0 mod 4, Sootopolis lacks 0 and 3, Ever Grande lacks 0 and 1, Littleroot lacks 0-2. Convert more NPCs there by hand (flag-checking ones), or add plain NPCs; then add `--check` to `make check`.
 - Extend the conversion tool to the unknown-role maps it reports (Game Corner, museum, battle tent, Devon Corp, harbor, department store, named houses) once their roles exist; its role mapping is by map-name suffix.
-- Routes: hint NPCs there; at map load for generated maps, bind hinters and make sure a map has at least four NPCs using the generic talk.
+- Routes: hint NPCs there; at map load for generated maps, bind hinters.
 - Done when: every arc state is hinted from every city (true for the planner's data once the msgbox conversion covers every city's NPCs), and a seed sweep finds no city without a hint.
 
 ### Milestone 2: Chapters shuffled randomly

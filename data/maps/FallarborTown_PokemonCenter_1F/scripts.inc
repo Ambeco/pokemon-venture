@@ -17,7 +17,8 @@ FallarborTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FallarborTown_PokemonCenter_1F_EventScript_Girl::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 FallarborTown_PokemonCenter_1F_EventScript_ExpertM::
 	generic_npc_talk 1 @ pokemon_center

@@ -16,17 +16,7 @@ SootopolisCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_Gentleman::
-	lock
-	faceplayer
-	goto_if_ge VAR_SKY_PILLAR_STATE, 2, SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries
-	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries
-	msgbox SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_PokemonCenter_1F_EventScript_GentlemanNoLegendaries::
-	msgbox SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn, MSGBOX_DEFAULT
-	release
+	goto Common_EventScript_PokemonCenterNews
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_Woman::

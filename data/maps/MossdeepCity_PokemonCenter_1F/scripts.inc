@@ -16,7 +16,8 @@ MossdeepCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Woman::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Girl::
 	generic_npc_talk 1 @ pokemon_center

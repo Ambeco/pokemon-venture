@@ -17,7 +17,8 @@ VerdanturfTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM::
 	generic_npc_talk 1 @ pokemon_center

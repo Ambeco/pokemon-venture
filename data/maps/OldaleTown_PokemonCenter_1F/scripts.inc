@@ -17,7 +17,8 @@ OldaleTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Boy::
 	generic_npc_talk 1 @ pokemon_center

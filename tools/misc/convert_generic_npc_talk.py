@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Converts plain-talk NPC scripts in city maps to `generic_npc_talk role` (design_city_npcs.md, "NPC dialogue").
 
-Default mode prints a report (converted, skipped with the reason, and the arc-hint coverage per city) and
-changes nothing; --apply rewrites data/maps/*/scripts.inc; --check exits 1 when a city has no NPC for some
-residue of NPC_TALK_PERIOD (the static form of "every city hints every arc state"). Only maps whose
+Default mode prints a report (converted, skipped with the reason, and cities whose Pokemon Center has no news
+NPC) and changes nothing; --apply rewrites data/maps/*/scripts.inc; --check exits 1 when a city's Pokemon
+Center 1F binds no `Common_EventScript_PokemonCenterNews` NPC. Only maps whose
 region_map_section is a county's city are touched, and only NPCs whose script is one of the two whitelisted
 shapes (lock/faceplayer/msgbox/release/end, or a bare MSGBOX_NPC) and whose label is referenced only by its
 object event. Anything else, such as flag checks, movement, items and battles, keeps its script.
@@ -15,7 +15,6 @@ import os
 import re
 import sys
 
-NPC_TALK_PERIOD = 4
 ROLE_BITS = {
     'pokemon_center': 1 << 0, 'mart': 1 << 1, 'gym': 1 << 2, 'league': 1 << 3, 'herb_shop': 1 << 8,
     'hall': 1 << 10, 'fan_club': 1 << 11, 'school': 1 << 12, 'service': 1 << 13, 'house': 1 << 14,
@@ -103,7 +102,7 @@ def main():
     root = repo_root()
     secs = city_mapsecs(root)
     blob = reference_counts(root)
-    cities = {}
+    news = {}
     converted, skipped, unknown_maps = [], [], []
     for mp in sorted(glob.glob(os.path.join(root, 'data/maps/*/map.json'))):
         map_name = os.path.basename(os.path.dirname(mp))
@@ -114,7 +113,9 @@ def main():
         if sec not in secs:
             continue
         city = map_name.split('_')[0]
-        cov = cities.setdefault(city, {'residues': set(), 'count': 0})
+        if map_name == f'{city}_PokemonCenter_1F':
+            sp1 = os.path.join(os.path.dirname(mp), 'scripts.inc')
+            news[city] = 'Common_EventScript_PokemonCenterNews' in open(sp1, encoding='utf-8').read()
         if args.maps and map_name not in args.maps:
             continue
         role = role_of(map_name, city)
@@ -137,9 +138,6 @@ def main():
                 continue
             cmds = body_commands(lines, labels[label])
             if cmds and cmds[0].startswith('generic_npc_talk'):
-                if obj.get('flag', '0') in ('0', 0):
-                    cov['residues'].add((idx + 1) % NPC_TALK_PERIOD)
-                    cov['count'] += 1
                 continue
             if not matches_shape(cmds):
                 skipped.append((where, 'not a plain-talk shape'))
@@ -148,9 +146,6 @@ def main():
                 skipped.append((where, 'label referenced elsewhere'))
                 continue
             edits.append((label, idx + 1, obj))
-            if obj.get('flag', '0') in ('0', 0):
-                cov['residues'].add((idx + 1) % NPC_TALK_PERIOD)
-                cov['count'] += 1
             converted.append((where, role))
         if args.apply and edits:
             for label, _, _ in sorted(edits, key=lambda e: -labels[e[0]][0]):
@@ -158,17 +153,16 @@ def main():
                 lines[a + 1:b] = [f'\tgeneric_npc_talk {ROLE_BITS[role]} @ {role}', '']
                 labels = split_labels(lines)
             open(sp, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
-    print(f'converted {len(converted)}, skipped {len(skipped)}')
-    for where, why in skipped:
-        print(f'  skip {where}: {why}')
-    for m in unknown_maps:
-        print(f'  unknown map role (add its suffix to SUFFIX_ROLES, or leave it): {m}')
-    bad = 0
-    for city, cov in sorted(cities.items()):
-        missing = sorted(set(range(NPC_TALK_PERIOD)) - cov['residues'])
-        print(f'{city}: {cov["count"]} always-present converted NPCs, missing local-id residues mod {NPC_TALK_PERIOD}: {missing}')
-        bad += bool(missing)
-    if args.check and bad:
+    if not args.check:
+        print(f'converted {len(converted)}, skipped {len(skipped)}')
+        for where, why in skipped:
+            print(f'  skip {where}: {why}')
+        for m in unknown_maps:
+            print(f'  unknown map role (add its suffix to SUFFIX_ROLES, or leave it): {m}')
+    unbound = [c for c, has in sorted(news.items()) if not has]
+    for city in unbound:
+        print(f'{city}: its Pokemon Center has no news NPC; did you mean `goto Common_EventScript_PokemonCenterNews` in one NPC script of {city}_PokemonCenter_1F?')
+    if args.check and unbound:
         sys.exit(1)
 
 

@@ -17,7 +17,8 @@ SlateportCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SlateportCity_PokemonCenter_1F_EventScript_Sailor::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 SlateportCity_PokemonCenter_1F_EventScript_Woman::
 	generic_npc_talk 1 @ pokemon_center

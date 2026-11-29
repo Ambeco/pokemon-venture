@@ -17,7 +17,8 @@ DewfordTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 DewfordTown_PokemonCenter_1F_EventScript_PokefanF::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 DewfordTown_PokemonCenter_1F_EventScript_Man::
 	generic_npc_talk 1 @ pokemon_center

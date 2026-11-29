@@ -22,7 +22,8 @@ PacifidlogTown_PokemonCenter_1F_EventScript_Woman::
 	generic_npc_talk 1 @ pokemon_center
 
 PacifidlogTown_PokemonCenter_1F_EventScript_OldMan::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard:
 	.string "What color is your TRAINER CARD?\n"

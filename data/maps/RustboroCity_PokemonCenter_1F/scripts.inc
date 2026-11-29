@@ -17,7 +17,8 @@ RustboroCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 RustboroCity_PokemonCenter_1F_EventScript_Man::
-	generic_npc_talk 1 @ pokemon_center
+	goto Common_EventScript_PokemonCenterNews
+	end
 
 RustboroCity_PokemonCenter_1F_EventScript_Boy::
 	generic_npc_talk 1 @ pokemon_center
