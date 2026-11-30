@@ -140,7 +140,6 @@
 - Place the hinters of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail) once NPCs are bound for those cities; their e2e tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
 - Pokémon Center news object (design_city_npcs.md, "City planning"):
   - Place the news NPC in generated Pokémon Centers (Emerald's are bound by hand, one NPC each); check the news in-game once.
-  - Give the other Pokémon Centers' news NPCs the newspaper overlay too (`OBJ_EVENT_GFX_NEWSPAPER`; see notes.md for the same-tile recipe): face the NPC south, and use the same sprite sideways or up variants if a seated NPC needs them.
   - Mark ported chapters that give a main-plot get with `producesMainGet` and `mainGet` as they are ported.
   - Give a county details to hint at for a step-3 unlock that is no blocker (the Letter), so the news in that county is more than a vague line.
   - Write more generic news lines: `sGenericNews` has only 2, since Emerald has almost no standalone news text.

@@ -32,13 +32,28 @@ Common_EventScript_GenericNpcTalk::
 @ Pokémon Center news NPC (design_city_npcs.md, "City planning"): the NPC's own script is
 @     goto Common_EventScript_PokemonCenterNews
 @ ShowPokemonCenterNews always has a text (generic lines are its fallback), so the NPC needs no text of its own.
+@ The reader hides behind a newspaper (an overlay object on its tile), so it turns toward the player only from the
+@ sides, and turns back afterwards.
 Common_EventScript_PokemonCenterNews::
 	lock
+	switch VAR_FACING
+	case DIR_EAST, Common_EventScript_PokemonCenterNews_FacePlayer
+	case DIR_WEST, Common_EventScript_PokemonCenterNews_FacePlayer
+	goto Common_EventScript_PokemonCenterNews_Read
+	end
+
+Common_EventScript_PokemonCenterNews_FacePlayer::
 	faceplayer
+	goto Common_EventScript_PokemonCenterNews_Read
+	end
+
+Common_EventScript_PokemonCenterNews_Read::
 	special ShowPokemonCenterNews
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
 	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
 	release
 	end
