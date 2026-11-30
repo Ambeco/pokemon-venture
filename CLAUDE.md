@@ -16,7 +16,7 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 
 - Repo lives in WSL. From Windows, git needs `git -c safe.directory=*`; builds and tests are best run inside WSL (`wsl -d Ubuntu -- bash -lc "cd ~/decomps/pokemon-venture && make check -j"`).
 - `make check TESTS=` takes one name-prefix pattern (`TESTS='A B'` finds nothing); include the colon for names like `RegionDump: Foo`.
-- Test builds have little IWRAM: put large static test buffers in EWRAM (`static EWRAM_DATA char buf[...]`), or the link fails with "IWRAM overflowed".
+- Test builds have little IWRAM: put large static test buffers in EWRAM (`static EWRAM_DATA char buf[...]`), or the link fails with "IWRAM overflowed". EWRAM has only a few hundred bytes spare: share file-scope buffers between tests ("region `EWRAM' overflowed"). In a failed build log, `grep -aE 'error:|overflowed'` finds the cause among the `cc1` lines.
 - Test files can't use initialized `.data` (the test linker script discards it): use `EWRAM_DATA` for shared test globals. `Test_MgbaPrintf` has no width flags (`%08x` prints `8x`).
 - Full `make check -j4` takes over 10 minutes: when running it in the background, set its timeout to an hour.
 - `make check TESTS='Region'` runs just the region tests (about 45, a few minutes).
@@ -28,7 +28,7 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 - Windows Python needs `encoding='utf-8'` to read repo files: edit e2e expected-text JSON with the Edit tool.
 - Scheduled review runs: review from the `reviewed through <hash>` of the last bullet under `documents/notes.md` "Scheduled review runs", passing the range to the code-review skill (a clean tree has no "current diff").
 - A headless `make check` that ends with no result lines (or "Killed") means a new test hangs in the ROM (suspect `waitfanfare` or a menu wait): remove or isolate it, and cover that flow with an e2e test.
-- Each `make check -j4` leaves empty `/tmp/.tmp??????` dirs in WSL (one per runner): `rmdir` the ones your run created.
+- Each `make check -j4` leaves empty `/tmp/.tmp??????` dirs in WSL (one per runner). `touch` a marker file before the run, then `find /tmp -maxdepth 1 -name '.tmp??????' -type d -empty -newer <marker> -delete`.
 - `make e2e` runs `test/e2e` (needs a built ROM; falls back to `powershell.exe` for Node). Not part of `make check`.
 - The Grep tool silently matches nothing for brace globs like `{A,B}/scripts.inc` on this path: use `**/scripts.inc` or one path per call.
 - After the ROM (`pokeemerald.gba`, from `make`) is rebuilt and the tests pass, copy it over `C:/Users/mooin/Dropbox/roms/GBA/pokemon-venture.gba` (the user plays from there; it is outside the repo, so mention the copy in the closing message).
