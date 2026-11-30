@@ -20,6 +20,7 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 - Test files can't use initialized `.data` (the test linker script discards it): use `EWRAM_DATA` for shared test globals. `Test_MgbaPrintf` has no width flags (`%08x` prints `8x`).
 - Full `make check -j4` takes over 10 minutes: when running it in the background, set its timeout to an hour.
 - `make check TESTS='Region'` runs just the region tests (about 45, a few minutes); `TESTS='Scene'` the scene runner's (about 64).
+- A failed `assertf` ends a test as INVALID (`include/util/assertf.h`) and no test expects that: don't write negative tests for assert paths.
 - Builds warn `"VAR_..." redefined` from `include/constants/vars.h` (it redefines `vars_frlg.h` names; tech_debt.md): pre-existing, not your change.
 - Touching `include/constants/vars.h` rebuilds nearly everything (20+ minutes): run the full `make check` once instead of several targeted runs after it.
 - `data/maps/*/events.inc` is generated and gitignored: edit `map.json` only.
