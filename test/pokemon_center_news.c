@@ -25,6 +25,10 @@
 extern const u8 LilycoveCity_PokemonCenter_1F_EventScript_Boy[];
 extern const u8 LilycoveCity_EventScript_Man3[];
 extern const u8 LilycoveCity_EventScript_RichBoy[];
+extern const u8 DewfordTown_EventScript_Woman[];
+extern const u8 MauvilleCity_EventScript_Woman[];
+extern const u8 MauvilleCity_EventScript_Maniac[];
+extern const u8 SlateportCity_EventScript_Woman2[];
 extern const u8 RustboroCity_EventScript_Woman[];
 extern const u8 RustboroCity_EventScript_Twin[];
 extern const u8 RustboroCity_CuttersHouse_EventScript_Cutter[];
@@ -143,6 +147,26 @@ TEST("PokemonCenterNews: Rustboro's first city hinter says the planner's hint fo
 TEST("PokemonCenterNews: Rustboro's second city hinter says the planner's hint for its slot, beat and selector")
 {
     ExpectHinterSpeaksIn(RUSTBORO, MAP_GROUP(MAP_RUSTBORO_CITY), MAP_NUM(MAP_RUSTBORO_CITY), RustboroCity_EventScript_Twin, 1, 21, 46);
+}
+
+TEST("PokemonCenterNews: Dewford's city hinter says the planner's hint for its slot, beat and selector")
+{
+    ExpectHinterSpeaksIn(COUNTY_ID(0, 3), MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), DewfordTown_EventScript_Woman, 0, 7, 13);
+}
+
+TEST("PokemonCenterNews: Mauville's Rock Smash city hinter says the planner's hint for its slot, beat and selector")
+{
+    ExpectHinterSpeaksIn(COUNTY_ID(2, 1), MAP_GROUP(MAP_MAUVILLE_CITY), MAP_NUM(MAP_MAUVILLE_CITY), MauvilleCity_EventScript_Woman, 0, 18, 8);
+}
+
+TEST("PokemonCenterNews: Mauville's Coin Case city hinter says the planner's hint for its slot, beat and selector")
+{
+    ExpectHinterSpeaksIn(COUNTY_ID(2, 1), MAP_GROUP(MAP_MAUVILLE_CITY), MAP_NUM(MAP_MAUVILLE_CITY), MauvilleCity_EventScript_Maniac, 1, 15, 11);
+}
+
+TEST("PokemonCenterNews: Slateport's city hinter says the planner's hint for its slot, beat and selector")
+{
+    ExpectHinterSpeaksIn(COUNTY_ID(2, 3), MAP_GROUP(MAP_SLATEPORT_CITY), MAP_NUM(MAP_SLATEPORT_CITY), SlateportCity_EventScript_Woman2, 0, 15, 33);
 }
 
 // `setvar VAR_0x8004, <slot>`, `setvar VAR_0x8005, 1` then `special`, as a script sets a chapter slot to stage 1 after its reward.

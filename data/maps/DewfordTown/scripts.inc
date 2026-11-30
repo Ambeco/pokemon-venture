@@ -54,6 +54,11 @@ DewfordTown_EventScript_SailBackToPetalburg::
 	end
 
 DewfordTown_EventScript_Woman::
+	chapter_hinter 0, 0, 0
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_EventScript_WomanGeneric
+	end
+
+DewfordTown_EventScript_WomanGeneric::
 	generic_npc_talk 0 @ outdoors
 
 DewfordTown_EventScript_TownSign::

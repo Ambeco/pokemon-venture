@@ -323,6 +323,11 @@ SlateportCity_EventScript_ManiacSternInterview::
 	end
 
 SlateportCity_EventScript_Woman2::
+	chapter_hinter 0, 0, 0
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_EventScript_Woman2Generic
+	end
+
+SlateportCity_EventScript_Woman2Generic::
 	generic_npc_talk 0 @ outdoors
 
 SlateportCity_EventScript_Sailor1::

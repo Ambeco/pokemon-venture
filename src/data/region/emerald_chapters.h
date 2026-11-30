@@ -185,10 +185,11 @@ enum DewfordOldRodStage
 
 // The fisherman is an immobile NPC outdoors in Dewford (anchor role 0), and his talk runs the scene DewfordOldRod. The
 // Old Rod is a reported-only plot get, read by the adapter through FLAG_RECEIVED_OLD_ROD, which the scene still sets;
-// the chapter produces no key. No hinters are placed yet (numHinters 0): nothing binds NPCs for Dewford.
+// the chapter produces no key. One hinter outdoors, which Dewford's Woman is bound as by hand.
 static const struct ChapterStage sDewfordOldRodStages[] =
 {
-    [0 ... DEWFORD_OLD_ROD_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0}},
+    [DEWFORD_OLD_ROD_NOT_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0}, .numHinters = 1},
+    [DEWFORD_OLD_ROD_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0}},
 };
 
 static const struct ChapterHint sDewfordOldRodHints[] =
@@ -311,10 +312,11 @@ enum MauvilleRockSmashStage
 
 // The Rock Smash dude is an immobile NPC of the generic house role. HM Rock Smash is a gate (it opens Rusturf, Granite
 // Cave and other locks, a planner item), so the chapter produces no key; the script still sets FLAG_RECEIVED_HM_ROCK_SMASH,
-// which the main-plot adapter reads, and the flag that hides his Route 111 tip-giver. No hinters are placed yet (numHinters 0).
+// which the main-plot adapter reads, and the flag that hides his Route 111 tip-giver. One hinter outdoors (Mauville's Woman).
 static const struct ChapterStage sMauvilleRockSmashStages[] =
 {
-    [0 ... MAUVILLE_ROCK_SMASH_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}},
+    [MAUVILLE_ROCK_SMASH_NOT_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}, .numHinters = 1},
+    [MAUVILLE_ROCK_SMASH_GIVEN] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}},
 };
 
 static const struct ChapterHint sMauvilleRockSmashHints[] =
@@ -341,10 +343,11 @@ enum MauvilleCoinCaseStage
 
 // The woman is an immobile NPC of the generic house role; she trades the Coin Case for Harbor Mail, a shop-item key
 // produced by Slateport's Mart chapter. The script still sets FLAG_RECEIVED_COIN_CASE (a reported-only plot get read
-// by the adapter, and by the Game Corner's own checks). No hinters are placed yet (numHinters 0).
+// by the adapter, and by the Game Corner's own checks). One hinter outdoors (Mauville's Maniac).
 static const struct ChapterStage sMauvilleCoinCaseStages[] =
 {
-    [0 ... MAUVILLE_COIN_CASE_TRADED] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}},
+    [MAUVILLE_COIN_CASE_NOT_TRADED] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}, .numHinters = 1},
+    [MAUVILLE_COIN_CASE_TRADED] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_HOUSE}},
 };
 
 static const struct ChapterHint sMauvilleCoinCaseHints[] =
@@ -374,9 +377,11 @@ enum SlateportHarborMailStage
 // A shop-item chapter: the clerk is an immobile NPC of the Mart role, and Harbor Mail is a Mart item, so no scene
 // advances the stage. The clerk's script checks the bag after the shop closes and sets the stage once the player holds
 // the mail. The stage is the key: the Coin Case trade requires it (SHOP_ITEM_KEY). Any other Mart could sell the item.
+// One hinter outdoors (Slateport's Woman2).
 static const struct ChapterStage sSlateportHarborMailStages[] =
 {
-    [0 ... SLATEPORT_HARBOR_MAIL_BOUGHT] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_MART}},
+    [SLATEPORT_HARBOR_MAIL_NOT_BOUGHT] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_MART}, .numHinters = 1},
+    [SLATEPORT_HARBOR_MAIL_BOUGHT] = {.anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, BUILDING_MART}},
 };
 
 static const struct ChapterHint sSlateportHarborMailHints[] =

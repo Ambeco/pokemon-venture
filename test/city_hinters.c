@@ -69,6 +69,65 @@ TEST("CityHinters: Rustboro's hinter NPCs are bound with the slot, beat and sele
     EXPECT_EQ(out[1].selector, 1);
 }
 
+static u32 CountChapterHinters(const struct HinterPlacement *out, u32 count)
+{
+    u32 i, chapters = 0;
+
+    for (i = 0; i < count && i < MAX_COUNTY_HINTERS; i++)
+    {
+        if (out[i].kind == HINTER_CHAPTER)
+            chapters++;
+    }
+    return chapters;
+}
+
+// DewfordTown_EventScript_Woman calls `chapter_hinter 0, 0, 0`.
+TEST("CityHinters: Dewford's hinter NPC is bound with the slot, beat and selector the planner gives")
+{
+    struct HinterPlacement out[MAX_COUNTY_HINTERS];
+    u32 count = PlanCountyHinters(COUNTY_ID(0, 3), out, ARRAY_COUNT(out));
+
+    ASSUME(count >= 1);
+    EXPECT_EQ(CountChapterHinters(out, count), 1);
+    EXPECT_EQ(out[0].kind, HINTER_CHAPTER);
+    EXPECT_EQ(out[0].slot, 0);
+    EXPECT_EQ(out[0].beat, 0);
+    EXPECT_EQ(out[0].selector, 0);
+    EXPECT_EQ(out[0].distance, CHAPTER_CLOSE);
+}
+
+// MauvilleCity_EventScript_Woman calls `chapter_hinter 0, 0, 0` (Rock Smash) and _Maniac `chapter_hinter 1, 0, 1` (Coin Case).
+TEST("CityHinters: Mauville's hinter NPCs are bound with the slot, beat and selector the planner gives")
+{
+    struct HinterPlacement out[MAX_COUNTY_HINTERS];
+    u32 count = PlanCountyHinters(COUNTY_ID(2, 1), out, ARRAY_COUNT(out));
+
+    ASSUME(count >= 2);
+    EXPECT_EQ(CountChapterHinters(out, count), 2);
+    EXPECT_EQ(out[0].kind, HINTER_CHAPTER);
+    EXPECT_EQ(out[0].slot, 0);
+    EXPECT_EQ(out[0].beat, 0);
+    EXPECT_EQ(out[0].selector, 0);
+    EXPECT_EQ(out[1].kind, HINTER_CHAPTER);
+    EXPECT_EQ(out[1].slot, 1);
+    EXPECT_EQ(out[1].beat, 0);
+    EXPECT_EQ(out[1].selector, 1);
+}
+
+// SlateportCity_EventScript_Woman2 calls `chapter_hinter 0, 0, 0`.
+TEST("CityHinters: Slateport's hinter NPC is bound with the slot, beat and selector the planner gives")
+{
+    struct HinterPlacement out[MAX_COUNTY_HINTERS];
+    u32 count = PlanCountyHinters(COUNTY_ID(2, 3), out, ARRAY_COUNT(out));
+
+    ASSUME(count >= 1);
+    EXPECT_EQ(CountChapterHinters(out, count), 1);
+    EXPECT_EQ(out[0].kind, HINTER_CHAPTER);
+    EXPECT_EQ(out[0].slot, 0);
+    EXPECT_EQ(out[0].beat, 0);
+    EXPECT_EQ(out[0].selector, 0);
+}
+
 TEST("CityHinters: Every county plans within capacity, with unique selectors and valid roles")
 {
     u32 county;

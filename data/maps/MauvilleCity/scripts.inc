@@ -22,9 +22,19 @@ MauvilleCity_EventScript_Boy::
 	generic_npc_talk 0 @ outdoors
 
 MauvilleCity_EventScript_Maniac::
+	chapter_hinter 1, 0, 1
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_EventScript_ManiacGeneric
+	end
+
+MauvilleCity_EventScript_ManiacGeneric::
 	generic_npc_talk 0 @ outdoors
 
 MauvilleCity_EventScript_Woman::
+	chapter_hinter 0, 0, 0
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_EventScript_WomanGeneric
+	end
+
+MauvilleCity_EventScript_WomanGeneric::
 	generic_npc_talk 0 @ outdoors
 
 MauvilleCity_EventScript_RichBoy::

@@ -72,7 +72,8 @@
 - Main-plot descriptor follow-ups (`plot_stage.h`):
   - Add the stored accessor backend for main-line lists (the host county's chain, Milestone 3).
   - Add the full story-reference resolver with its build tool (only `{HINT_ANCHOR}` exists, via `ExpandHintTemplate`).
-  - Bind the new ports' hinter NPCs for generated maps (Lilycove's and Rustboro's are bound by hand).
+  - Bind the new ports' hinter NPCs for generated maps (Lilycove's, Rustboro's, Dewford's, Mauville's and Slateport's are bound by hand).
+  - Keep a multi-word place name on one line when breaking a hint (seen in the emulator: the Lilycove rival's news splits "LILYCOVE / CITY"; `BreakStringForFieldMessage`, `line_break.h`).
   - Check the blocking/reported-only classification in `src/data/region/emerald_plot_gets.h` (Emerald.md, "Step predicates"); it errs toward reported-only where unsure.
 
 #### Placeholders and far references
@@ -137,9 +138,10 @@
   - Bind hinters to NPCs for generated maps at map load (Emerald's Lilycove and Rustboro bind theirs by hand).
   - Give main-beat hints detail for non-gym kinds (`WriteMainBeatHint` names gym leader, type and HM, but only the first item's kind otherwise) and bind them with `ShowMainBeatHint` for generated maps.
   - Decide who places far hinters for chapters hosted in other counties.
-- Place the hinters of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail) once NPCs are bound for those cities; their e2e tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
+- Fix the e2e tests `Mauville Rock Smash` (two) and `Route 119 rival`: both chapters are ordered, so a fresh game drops the stage write (var 0x4041 and 0x402e stay 0); setting `VAR_MAIN_STORY_INDEX` (0x409f) to the slot (30, 50) did not fix it, so look at the county position var.
+- E2e gaps of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail): their tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
 - Pokémon Center news object (design_city_npcs.md, "City planning"):
-  - Place the news NPC in generated Pokémon Centers (Emerald's are bound by hand, one NPC each); check the news in-game once.
+  - Place the news NPC in generated Pokémon Centers (Emerald's are bound by hand, one NPC each); needs generated maps (Milestone 8).
   - Mark each newly ported stateful chapter that supplies a main-plot get with `producesMainGet` and `mainGet` (the tutorial chapters and HM chapters are deliberately unmarked: stateless adapters or gym chapters already supply those gets).
 
 #### City planning
