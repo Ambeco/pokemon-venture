@@ -102,6 +102,10 @@ const struct SceneTrigger *SceneFindTrigger(const struct SceneTrigger *table, u3
         {
             continue;
         }
+        assertf(trigger->doorFacing < CARDINAL_DIRECTION_COUNT, "scene trigger for scene %d has door facing %d; did you mean DIR_NONE (south), DIR_SOUTH, DIR_NORTH, DIR_WEST or DIR_EAST?", trigger->sceneId, trigger->doorFacing)
+        {
+            continue;
+        }
         door = &events->warps[trigger->doorWarp];
         if (SceneTriggerFires(trigger->kind, trigger->radius, playerX, playerY, door->x + MAP_OFFSET, door->y + MAP_OFFSET, trigger->doorFacing))
             return trigger;
