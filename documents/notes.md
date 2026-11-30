@@ -76,3 +76,4 @@ Moving files into folders broke path-keyed config in four places; after any furt
 
 - 2026-11-29 16:18: reviewed through `baa8ac7da5` (from `abd059e54d`); tech_debt.md +3 (Sootopolis dialogue, plot-beat query dependency, Fallarbor local ids), 1 stale clause cut; remaining_work.md Milestone 1 done-when reworded.
 - 2026-11-29 20:20: reviewed through `94bf82026a` (from `baa8ac7da5`); tech_debt.md +3 (newspaper overlay, main-story-index decoding, unlock news reach), 2 widened (city_hinters.c scope, newspaper local ids); remaining_work.md unchanged.
+- 2026-11-30 00:50: reviewed through `b9bb651883` (from `94bf82026a`; only the last run's cleanup/documentation commits, so no review); no doc judged too big (largest design_story.md, 45 KB); tech_debt.md door facing paid off (`472f903017`), vars_frlg line widened; remaining_work.md door-facing item reworded.
