@@ -72,10 +72,10 @@ static EWRAM_DATA bool8 sPlayerLocked = FALSE;
 static EWRAM_DATA bool8 sArrivalPending = FALSE;
 static EWRAM_DATA bool8 sNextAnchorSet = FALSE; // a trigger chose the anchor for the scene it is about to start
 static EWRAM_DATA s16 sNextAnchorX = 0, sNextAnchorY = 0;
-static EWRAM_DATA u8 sNextAnchorWarp = 0;
+static EWRAM_DATA u8 sNextAnchorWarp = 0, sNextAnchorFacing = 0;
 EWRAM_DATA bool8 sAnchorSet = FALSE;
 EWRAM_DATA s16 sAnchorX = 0, sAnchorY = 0;
-EWRAM_DATA u8 sAnchorWarp = 0;
+EWRAM_DATA u8 sAnchorWarp = 0, sAnchorFacing = 0;
 
 const char *const sStepKindNames[SCENE_STEP_KIND_COUNT] =
 {
@@ -151,6 +151,7 @@ bool8 SceneTryStartTrigger(bool32 tookStep)
         sNextAnchorX = door->x + MAP_OFFSET;
         sNextAnchorY = door->y + MAP_OFFSET;
         sNextAnchorWarp = trigger->doorWarp;
+        sNextAnchorFacing = trigger->doorFacing;
     }
     gSpecialVar_0x8004 = trigger->sceneId;
     ScriptContext_SetupScript(Scene_EventScript_RunTriggered);
@@ -191,6 +192,7 @@ static void BeginScene(const struct Scene *scene)
     sAnchorX = sNextAnchorX;
     sAnchorY = sNextAnchorY;
     sAnchorWarp = sNextAnchorWarp;
+    sAnchorFacing = sNextAnchorFacing;
     sNextAnchorSet = FALSE;
 }
 

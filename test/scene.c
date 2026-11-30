@@ -381,22 +381,37 @@ TEST("Scene: the twin stops a player who has a Pokémon, asks them to go and loo
 
 TEST("Scene: SceneTriggerFires proximity is Manhattan distance and includes the door tile and the radius edge")
 {
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 10, 10, 10, 10));
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 13, 12, 10, 10));  // 3 + 2 = 5: on the edge
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 5, 10, 10, 10));   // 5 + 0
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 13, 13, 10, 10)); // 6: outside
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 10, 4, 10, 10));
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 0, 10, 10, 10, 10));
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 0, 10, 11, 10, 10));
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 10, 10, 10, 10, DIR_NONE));
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 13, 12, 10, 10, DIR_NONE));  // 3 + 2 = 5: on the edge
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 5, 10, 10, 10, DIR_NONE));   // 5 + 0
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 13, 13, 10, 10, DIR_NONE)); // 6: outside
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 5, 10, 4, 10, 10, DIR_NONE));
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 0, 10, 10, 10, 10, DIR_NONE));
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_PROXIMITY, 0, 10, 11, 10, 10, DIR_NONE));
 }
 
 TEST("Scene: SceneTriggerFires distinguishes standing on the door from standing in front of it")
 {
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_ON_DOOR, 0, 7, 8, 7, 8));
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_ON_DOOR, 0, 7, 9, 7, 8));
-    EXPECT(SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 9, 7, 8));
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 8, 7, 8));
-    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 7, 7, 8)); // above the door is not in front
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_ON_DOOR, 0, 7, 8, 7, 8, DIR_NONE));
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_ON_DOOR, 0, 7, 9, 7, 8, DIR_NONE));
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 9, 7, 8, DIR_NONE));
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 8, 7, 8, DIR_NONE));
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 7, 7, 8, DIR_NONE)); // above the door is not in front
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 7, 7, 8, DIR_NORTH));
+    EXPECT(SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 6, 8, 7, 8, DIR_WEST));
+    EXPECT(!SceneTriggerFires(SCENE_TRIGGER_IN_FRONT_OF_DOOR, 0, 7, 9, 7, 8, DIR_WEST));
+}
+
+TEST("Scene: SceneFindTrigger takes the door's facing from the trigger")
+{
+    u32 group = MAP_GROUP(MAP_LITTLEROOT_TOWN), num = MAP_NUM(MAP_LITTLEROOT_TOWN);
+    const struct SceneTrigger trigger = {.mapGroup = group, .mapNum = num, .kind = SCENE_TRIGGER_IN_FRONT_OF_DOOR, .doorWarp = 1, .stageVar = VAR_TEMP_1, .doorFacing = DIR_WEST};
+
+    Test_LoadMapAt(group, num, 10, 12);
+    ASSUME(gMapHeader.events->warps[1].x == 5 && gMapHeader.events->warps[1].y == 8);
+    VarSet(VAR_TEMP_1, 0);
+    EXPECT(SceneFindTrigger(&trigger, 1, group, num, 4 + MAP_OFFSET, 8 + MAP_OFFSET, FALSE) == &trigger);
+    EXPECT(SceneFindTrigger(&trigger, 1, group, num, 5 + MAP_OFFSET, 9 + MAP_OFFSET, FALSE) == NULL);
 }
 
 TEST("Scene: Littleroot's arrival triggers cover the truck drop-off tiles and nothing far away")

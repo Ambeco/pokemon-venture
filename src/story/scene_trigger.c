@@ -4,7 +4,7 @@
 #include "scene.h"
 #include "constants/event_object_movement.h"
 
-bool32 SceneTriggerFires(u32 kind, u32 radius, s16 playerX, s16 playerY, s16 doorX, s16 doorY)
+bool32 SceneTriggerFires(u32 kind, u32 radius, s16 playerX, s16 playerY, s16 doorX, s16 doorY, enum Direction doorFacing)
 {
     s16 frontX, frontY;
     s32 dx = playerX - doorX, dy = playerY - doorY;
@@ -16,7 +16,7 @@ bool32 SceneTriggerFires(u32 kind, u32 radius, s16 playerX, s16 playerY, s16 doo
     case SCENE_TRIGGER_ON_DOOR:
         return dx == 0 && dy == 0;
     case SCENE_TRIGGER_IN_FRONT_OF_DOOR:
-        SceneResolveSide(doorX, doorY, DIR_SOUTH, SCENE_SIDE_FRONT, &frontX, &frontY);
+        SceneResolveSide(doorX, doorY, doorFacing, SCENE_SIDE_FRONT, &frontX, &frontY);
         return playerX == frontX && playerY == frontY;
     default:
         assertf(FALSE, "scene trigger kind %d does not exist; did you mean one of enum SceneTriggerKind?", kind)
@@ -103,7 +103,7 @@ const struct SceneTrigger *SceneFindTrigger(const struct SceneTrigger *table, u3
             continue;
         }
         door = &events->warps[trigger->doorWarp];
-        if (SceneTriggerFires(trigger->kind, trigger->radius, playerX, playerY, door->x + MAP_OFFSET, door->y + MAP_OFFSET))
+        if (SceneTriggerFires(trigger->kind, trigger->radius, playerX, playerY, door->x + MAP_OFFSET, door->y + MAP_OFFSET, trigger->doorFacing))
             return trigger;
     }
     return NULL;

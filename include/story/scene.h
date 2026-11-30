@@ -18,7 +18,7 @@
  * door, by warp index) with a trigger kind. SceneTryStartTrigger checks the table when the player takes a step and
  * once after each map load (so teleporting counts), never on a ROM coord_event, so generated maps need none. Distance
  * is Manhattan, in tiles. A triggered scene's anchor is the pseudo-actor SCENE_ACTOR_ANCHOR: SIDE_SELF is the door
- * tile and SIDE_FRONT the tile below it (a door faces south; generated maps will supply the facing). A scene that
+ * tile and SIDE_FRONT the tile the door faces (the trigger's doorFacing; left unset, south). A scene that
  * does not `advance` its stage fires again on the next check while the trigger still holds. SCENE_TRIGGER_ENTER_MAP
  * names no door: it fires on the check after a map load only, and its scene has no anchor.
  *
@@ -175,6 +175,7 @@ struct SceneTrigger
     u16 stageVar;
     u16 stageValue; // the trigger holds while SceneGetStage(stageVar) equals this
     u8 edge;        // exit only: enum Direction of the map edge (radius is the depth from it; 0 is the edge row itself)
+    u8 doorFacing;  // enum Direction the anchor door faces; DIR_NONE (unset) counts as south
 };
 
 struct Scene
@@ -270,8 +271,8 @@ void SceneRingDirs(const struct SceneRing *ring, u32 startIndex, u32 count, u8 *
 const struct Scene *GetScene(u32 sceneId);
 
 // Does a player at (playerX, playerY) set off a trigger of this kind for a door at (doorX, doorY)? Radius is in
-// tiles and only used by SCENE_TRIGGER_PROXIMITY.
-bool32 SceneTriggerFires(u32 kind, u32 radius, s16 playerX, s16 playerY, s16 doorX, s16 doorY);
+// tiles and only used by SCENE_TRIGGER_PROXIMITY; doorFacing only by SCENE_TRIGGER_IN_FRONT_OF_DOOR.
+bool32 SceneTriggerFires(u32 kind, u32 radius, s16 playerX, s16 playerY, s16 doorX, s16 doorY, enum Direction doorFacing);
 
 // Is the player `depth` tiles inside the edge `edge` of a width x height map (all in tiles, player coordinates without MAP_OFFSET)?
 bool32 SceneExitTriggerFires(enum Direction edge, u32 depth, s16 playerX, s16 playerY, s32 mapWidth, s32 mapHeight);

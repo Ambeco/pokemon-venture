@@ -122,7 +122,7 @@
     - Classify the entrance/exit border: `SCENE_TRIGGER_EXIT` takes its edge from the table, not from route locks.
     - Bind actors per map instead of by local ids in each `struct Scene`.
     - Add a stage-to-scenes field beside `actors` on `ChapterDesc` (triggers are still a hand-written table).
-    - Take the door's facing from the map instead of "south".
+    - Fill `SceneTrigger.doorFacing` from generated maps (hand-written rows leave it unset: south).
   - Add the off-screen approach (search from the end tile for an off-screen tile on the right edge, over about 10 steps, then through objects, then a teleport animation).
   - Add building features (chair, TV, center-stage) and transient-actor placement with its test.
   - Convert the rest of the Route 101 tutorial (stage 5) and the other two ported chapters' scripts.

@@ -76,7 +76,7 @@ void GetTargetTile(const struct Scene *scene, const struct SceneTarget *target, 
             *y = sAnchorY;
             return;
         }
-        SceneResolveSide(sAnchorX, sAnchorY, DIR_SOUTH, target->side, x, y);
+        SceneResolveSide(sAnchorX, sAnchorY, sAnchorFacing, target->side, x, y);
         return;
     }
     object = GetActorObject(scene, target->actor);
