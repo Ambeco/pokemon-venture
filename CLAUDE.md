@@ -28,6 +28,7 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 - Windows Python needs `encoding='utf-8'` to read repo files: edit e2e expected-text JSON with the Edit tool.
 - Scheduled review runs: review from the `reviewed through <hash>` of the last bullet under `documents/notes.md` "Scheduled review runs", passing the range to the code-review skill (a clean tree has no "current diff").
 - A headless `make check` that ends with no result lines (or "Killed") means a new test hangs in the ROM (suspect `waitfanfare` or a menu wait): remove or isolate it, and cover that flow with an e2e test.
+- Each `make check -j4` leaves empty `/tmp/.tmp??????` dirs in WSL (one per runner): `rmdir` the ones your run created.
 - `make e2e` runs `test/e2e` (needs a built ROM; falls back to `powershell.exe` for Node). Not part of `make check`.
 - The Grep tool silently matches nothing for brace globs like `{A,B}/scripts.inc` on this path: use `**/scripts.inc` or one path per call.
 - After the ROM (`pokeemerald.gba`, from `make`) is rebuilt and the tests pass, copy it over `C:/Users/mooin/Dropbox/roms/GBA/pokemon-venture.gba` (the user plays from there; it is outside the repo, so mention the copy in the closing message).

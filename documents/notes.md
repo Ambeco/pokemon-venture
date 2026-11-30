@@ -74,4 +74,4 @@ Moving files into folders broke path-keyed config in four places; after any furt
 
 ## Scheduled review runs
 
-- 2026-11-29 16:30: reviewed through `baa8ac7da5` (from `abd059e54d`); tech_debt.md +3 (Sootopolis dialogue, plot-beat query dependency, Fallarbor local ids), 1 stale clause cut; remaining_work.md Milestone 1 done-when reworded.
+- 2026-11-29 16:18: reviewed through `baa8ac7da5` (from `abd059e54d`); tech_debt.md +3 (Sootopolis dialogue, plot-beat query dependency, Fallarbor local ids), 1 stale clause cut; remaining_work.md Milestone 1 done-when reworded.
