@@ -66,8 +66,9 @@ bool32 WriteChapterNews(u8 *dst, u32 county, u32 slot);
  * The Pokémon Center news about the main-story-index's list. Away from the host county it is the far
  * main-beat hint. In the host county it is the current close hint of the chapter that produces the first
  * blocking get still undone (`producesMainGet`), else the close main-beat hint. A non-blocker step-3
- * unlock has no beat but still has block x's county: away from it the news is a vague "something
- * unfolding near <city>", in it a vague "right here" line (the county has no details to give yet). In the
+ * unlock has no beat but still has block x's county: a key unlock in a county with a city is that key
+ * kind's main-beat phrase at the city; any other (open, implicit, cityless) is a vague "something
+ * unfolding near <place>" away from the county and a vague "right here" line in it. In the
  * postgame, or with a cityless county, it is one generic line chosen by county from a small pool of
  * Emerald's TV lines. Always writes text and returns TRUE.
  */

@@ -258,6 +258,20 @@ static u8 *WriteGymDetail(u8 *dst, const struct PlotSlot *gym)
     return dst;
 }
 
+static u8 *WritePhraseHint(u8 *dst, u32 host, const struct MainBeatPhrase *phrase, u32 distance)
+{
+    struct BeatAnchor anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0};
+    u8 *start = dst;
+
+    dst = StringCopy(dst, distance == CHAPTER_CLOSE ? sCloseOpening : sFarOpening);
+    dst = StringCopy(dst, phrase->lead);
+    dst = WriteBeatAnchorReference(dst, host, &anchor);
+    dst = StringCopy(dst, phrase->tail);
+    // The phrases have no line breaks of their own, so without this the line overflows the message box.
+    BreakStringForFieldMessage(start);
+    return dst;
+}
+
 u8 *WriteMainBeatHint(u8 *dst, u32 index, u32 distance)
 {
     struct PlotSlot items[MAX_GETS_PER_LIST];
@@ -335,6 +349,9 @@ static const u8 *const sGenericNews[] =
 {
     COMPOUND_STRING("There's a POKéMON on TV!\nIt looks like it's having fun."),
     COMPOUND_STRING("There is a movie on TV.\pTwo men are dancing on a big piano\nkeyboard.\pBetter get going!"),
+    COMPOUND_STRING("There's a movie on TV.\nFour boys are walking on railroad\ltracks.\p…I better go, too."),
+    COMPOUND_STRING("There's a movie on TV.\nA girl with her hair in pigtails is\lwalking up a brick road.\p…I better go, too."),
+    COMPOUND_STRING("Hey, down in front!\nI can't see the TV!"),
 };
 
 static void WriteGenericNews(u8 *dst, u32 playerCounty)
@@ -377,6 +394,26 @@ static bool32 WriteVagueNews(u8 *dst, u32 county, u32 playerCounty)
     return TRUE;
 }
 
+// A step-3 key unlock in a county with a city says what kind of get the key is, as the main-beat hints do; any
+// other unlock (open, implicit) or a cityless county gets the vague news.
+static bool32 WriteUnlockNews(u8 *dst, u32 block, u32 playerCounty)
+{
+    u32 county = GetCountyByStoryIdx(block);
+    struct PlotUnlock unlock;
+
+    if (block <= GetEliteFourStoryIdx() && DoesCountyHaveCity(county))
+    {
+        unlock = GetPlotBlockUnlock(block);
+        if (unlock.type == PLOT_UNLOCK_KEYS && unlock.numKeys > 0 && unlock.keys[0].kind < NUM_PLOT_KINDS
+         && sMainBeatPhrases[unlock.keys[0].kind].lead != NULL)
+        {
+            WritePhraseHint(dst, county, &sMainBeatPhrases[unlock.keys[0].kind], county == playerCounty ? CHAPTER_CLOSE : CHAPTER_FAR);
+            return TRUE;
+        }
+    }
+    return WriteVagueNews(dst, county, playerCounty);
+}
+
 bool32 WritePokemonCenterNews(u8 *dst, u32 mainIndex, u32 playerCounty)
 {
     struct PlotSlot item;
@@ -390,8 +427,8 @@ bool32 WritePokemonCenterNews(u8 *dst, u32 mainIndex, u32 playerCounty)
     if (!GetMainBeatHost(mainIndex, &host))
     {
         // A step-3 unlock that is no blocker (the Letter) has no beat to describe, but block x's county is
-        // still where it happens. The county knows no details yet.
-        if ((mainIndex & 3) != 3 || !WriteVagueNews(dst, GetCountyByStoryIdx(mainIndex >> 2), playerCounty))
+        // still where it happens.
+        if ((mainIndex & 3) != 3 || !WriteUnlockNews(dst, mainIndex >> 2, playerCounty))
             WriteGenericNews(dst, playerCounty);
         return TRUE;
     }

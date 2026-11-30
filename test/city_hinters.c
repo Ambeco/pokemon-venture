@@ -11,6 +11,7 @@
 #include "data.h"
 #include "battle_main.h"
 #include "region_plot.h"
+#include "region_unlock.h"
 #include "line_break.h"
 #include "text.h"
 
@@ -342,6 +343,51 @@ TEST("CityHinters: A beat hosted in a county without a city is vague news naming
         EXPECT(sNews[0] != EOS);
         EXPECT(StringCompare(sNews, sGeneric) != 0 || GetCountySpecialLocationCount(host) == 0);
     }
+}
+
+TEST("CityHinters: A step-3 key unlock in a county with a city is concrete news, close in the county and far away")
+{
+    static EWRAM_DATA u8 sFar[300], sClose[300];
+    u32 index, host, found = 0;
+
+    for (index = 3; index < MAIN_STORY_INDEX_POSTGAME; index += 4)
+    {
+        struct PlotUnlock unlock;
+
+        if (GetMainBeatHost(index, &host) || (index >> 2) > GetEliteFourStoryIdx())
+            continue;
+        unlock = GetPlotBlockUnlock(index >> 2);
+        host = GetCountyByStoryIdx(index >> 2);
+        if (unlock.type != PLOT_UNLOCK_KEYS || !DoesCountyHaveCity(host))
+            continue;
+        WritePokemonCenterNews(sFar, index, (host + 1) % NUM_COUNTIES);
+        WritePokemonCenterNews(sClose, index, host);
+        EXPECT(sFar[0] != EOS && sClose[0] != EOS);
+        EXPECT(StringCompare(sFar, sClose) != 0);
+        EXPECT_EQ(sFar[0], CHAR_I); // "I heard ...", not the vague "There's a story about ..."
+        found++;
+    }
+    EXPECT(found > 0);
+}
+
+TEST("CityHinters: Generic news has several distinct lines across counties")
+{
+    static EWRAM_DATA u8 sA[100], sB[100];
+    u32 county, other, distinct = 0;
+
+    for (county = 1; county < NUM_COUNTIES; county++)
+    {
+        WritePokemonCenterNews(sA, MAIN_STORY_INDEX_POSTGAME, county);
+        for (other = 0; other < county; other++)
+        {
+            WritePokemonCenterNews(sB, MAIN_STORY_INDEX_POSTGAME, other);
+            if (StringCompare(sA, sB) != 0)
+                break;
+        }
+        if (other < county)
+            distinct++;
+    }
+    EXPECT(distinct > 3);
 }
 
 TEST("CityHinters: Postgame and host-less news is generic, fixed per county")
