@@ -126,20 +126,15 @@ void SceneNotifyMapLoaded(void)
     sArrivalPending = TRUE;
 }
 
-bool8 SceneTryStartTrigger(bool32 tookStep)
+const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32 count, bool32 mapJustLoaded)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     const struct SceneTrigger *trigger;
     const struct WarpEvent *door;
 
-    bool32 mapJustLoaded = sArrivalPending;
-
-    if (!tookStep && !sArrivalPending)
-        return FALSE;
-    sArrivalPending = FALSE;
-    trigger = SceneFindTriggerAt(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, player->currentCoords.x, player->currentCoords.y, mapJustLoaded);
+    trigger = SceneFindTrigger(table, count, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, player->currentCoords.x, player->currentCoords.y, mapJustLoaded);
     if (trigger == NULL)
-        return FALSE;
+        return NULL;
     if (trigger->kind == SCENE_TRIGGER_ENTER_MAP || trigger->kind == SCENE_TRIGGER_EXIT)
     {
         sNextAnchorSet = FALSE;
@@ -153,6 +148,20 @@ bool8 SceneTryStartTrigger(bool32 tookStep)
         sNextAnchorWarp = trigger->doorWarp;
         sNextAnchorFacing = trigger->doorFacing;
     }
+    return trigger;
+}
+
+bool8 SceneTryStartTrigger(bool32 tookStep)
+{
+    const struct SceneTrigger *trigger;
+    bool32 mapJustLoaded = sArrivalPending;
+
+    if (!tookStep && !sArrivalPending)
+        return FALSE;
+    sArrivalPending = FALSE;
+    trigger = SceneArmTrigger(sSceneTriggers, ARRAY_COUNT(sSceneTriggers), mapJustLoaded);
+    if (trigger == NULL)
+        return FALSE;
     gSpecialVar_0x8004 = trigger->sceneId;
     ScriptContext_SetupScript(Scene_EventScript_RunTriggered);
     return TRUE;

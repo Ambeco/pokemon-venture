@@ -839,6 +839,32 @@ static const struct SceneStep sYesNoSteps[] =
 };
 TEST_SCENE(sYesNoScene, sYesNoSteps);
 
+static const struct SceneStep sFaceAnchorFrontSteps[] = {SCENE_FACE(SCENE_ACTOR_PLAYER, SCENE_ACTOR_ANCHOR, SCENE_SIDE_FRONT)};
+TEST_SCENE(sFaceAnchorFrontScene, sFaceAnchorFrontSteps);
+
+TEST("Scene: an armed trigger's door facing reaches the next scene's anchor")
+{
+    u32 group = MAP_GROUP(MAP_LITTLEROOT_TOWN), num = MAP_NUM(MAP_LITTLEROOT_TOWN);
+    static const struct SceneTrigger west = {.mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN), .mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN), .kind = SCENE_TRIGGER_PROXIMITY, .radius = 3, .doorWarp = 1, .stageVar = VAR_TEMP_1, .doorFacing = DIR_WEST};
+    static const struct SceneTrigger unset = {.mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN), .mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN), .kind = SCENE_TRIGGER_PROXIMITY, .radius = 3, .doorWarp = 1, .stageVar = VAR_TEMP_1};
+    struct ObjectEvent *player;
+
+    // From (4, 9), the door's west front (4, 8) is north and its south front (5, 9) is east.
+    Test_LoadMapAt(group, num, 4, 9);
+    ASSUME(gMapHeader.events->warps[1].x == 5 && gMapHeader.events->warps[1].y == 8);
+    player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    ObjectEventTurn(player, DIR_SOUTH);
+    VarSet(VAR_TEMP_1, 0);
+
+    EXPECT(SceneArmTrigger(&west, 1, FALSE) == &west);
+    RunSceneWithKeys(&sFaceAnchorFrontScene, sKeysA, ARRAY_COUNT(sKeysA));
+    EXPECT_EQ((u32)player->facingDirection, DIR_NORTH);
+
+    EXPECT(SceneArmTrigger(&unset, 1, FALSE) == &unset);
+    RunSceneWithKeys(&sFaceAnchorFrontScene, sKeysA, ARRAY_COUNT(sKeysA));
+    EXPECT_EQ((u32)player->facingDirection, DIR_EAST);
+}
+
 TEST("Scene: ask_yes_no runs the yes branch on A, then carries on with the steps after it")
 {
     LoadTestMap();

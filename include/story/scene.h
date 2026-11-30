@@ -284,6 +284,9 @@ const struct SceneTrigger *SceneFindTrigger(const struct SceneTrigger *table, u3
 // SceneFindTrigger over the real trigger table (sSceneTriggers in data/scenes.h).
 const struct SceneTrigger *SceneFindTriggerAt(u32 mapGroup, u32 mapNum, s16 playerX, s16 playerY, bool32 mapJustLoaded);
 
+// SceneFindTrigger for the player on the current map; a hit's door becomes the anchor of the next scene begun.
+const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32 count, bool32 mapJustLoaded);
+
 // Called after each map load; the next SceneTryStartTrigger then checks even without a step.
 void SceneNotifyMapLoaded(void);
 
