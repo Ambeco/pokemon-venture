@@ -2,7 +2,7 @@
 
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
-- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types; `SceneArmTrigger` hands the anchor to the next scene begun through the `sNextAnchor*` globals (`scene.c`).
+- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types; `SceneArmTrigger` hands the anchor to the next scene begun through five `sNextAnchor*` globals that `BeginScene` copies one by one into five `sAnchor*` (`scene.c`; group each set as one struct).
 - County var slices: `GetCountyVarSlice(county)` swaps Littleroot/Oldale with slices 0/1, so "county id" and "slice" silently differ; legacy var block cannot shrink from the middle.
 - `IdentityRng` and salts take bare numbers (`include/constants/identity_salts.h`); easy to pass the wrong kind of id.
 - Scripts using `switch` clobber `VAR_0x8000` (broke `give`; `SceneLoadGive` now reloads it): `custom` scene scripts have an unexpected side effect, guarded only by `tools/misc/check_scene_custom.py`.
