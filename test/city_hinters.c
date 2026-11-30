@@ -370,21 +370,23 @@ TEST("CityHinters: A step-3 key unlock in a county with a city is concrete news,
     EXPECT(found > 0);
 }
 
+// Shared by the generic-news tests: the test build is short of EWRAM.
+static EWRAM_DATA u8 sGenericA[300], sGenericB[300];
+
 TEST("CityHinters: Generic news has several distinct lines across counties")
 {
-    static EWRAM_DATA u8 sA[100], sB[100];
     u32 county, other, distinct = 0;
 
-    for (county = 1; county < NUM_COUNTIES; county++)
+    for (county = 0; county < NUM_COUNTIES; county++)
     {
-        WritePokemonCenterNews(sA, MAIN_STORY_INDEX_POSTGAME, county);
+        WritePokemonCenterNews(sGenericA, MAIN_STORY_INDEX_POSTGAME, county);
         for (other = 0; other < county; other++)
         {
-            WritePokemonCenterNews(sB, MAIN_STORY_INDEX_POSTGAME, other);
-            if (StringCompare(sA, sB) != 0)
+            WritePokemonCenterNews(sGenericB, MAIN_STORY_INDEX_POSTGAME, other);
+            if (StringCompare(sGenericA, sGenericB) == 0)
                 break;
         }
-        if (other < county)
+        if (other == county) // no earlier county says this line
             distinct++;
     }
     EXPECT(distinct > 3);
@@ -392,16 +394,15 @@ TEST("CityHinters: Generic news has several distinct lines across counties")
 
 TEST("CityHinters: Postgame and host-less news is generic, fixed per county")
 {
-    static EWRAM_DATA u8 sA[300], sB[300];
     u32 county;
 
     for (county = 0; county < NUM_COUNTIES; county++)
     {
         if (!DoesCountyHaveCity(county))
             continue;
-        WritePokemonCenterNews(sA, MAIN_STORY_INDEX_POSTGAME, county);
-        WritePokemonCenterNews(sB, MAIN_STORY_INDEX_POSTGAME, county);
-        EXPECT_EQ(StringCompare(sA, sB), 0);
+        WritePokemonCenterNews(sGenericA, MAIN_STORY_INDEX_POSTGAME, county);
+        WritePokemonCenterNews(sGenericB, MAIN_STORY_INDEX_POSTGAME, county);
+        EXPECT_EQ(StringCompare(sGenericA, sGenericB), 0);
     }
 }
 

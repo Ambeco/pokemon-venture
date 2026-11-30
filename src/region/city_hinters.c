@@ -258,25 +258,21 @@ static u8 *WriteGymDetail(u8 *dst, const struct PlotSlot *gym)
     return dst;
 }
 
-static u8 *WritePhraseHint(u8 *dst, u32 host, const struct MainBeatPhrase *phrase, u32 distance)
+// The result has no line breaks: append any detail, then BreakStringForFieldMessage, or it overflows the box.
+static u8 *WritePhraseSentence(u8 *dst, u32 host, const struct MainBeatPhrase *phrase, u32 distance)
 {
     struct BeatAnchor anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0};
-    u8 *start = dst;
 
     dst = StringCopy(dst, distance == CHAPTER_CLOSE ? sCloseOpening : sFarOpening);
     dst = StringCopy(dst, phrase->lead);
     dst = WriteBeatAnchorReference(dst, host, &anchor);
-    dst = StringCopy(dst, phrase->tail);
-    // The phrases have no line breaks of their own, so without this the line overflows the message box.
-    BreakStringForFieldMessage(start);
-    return dst;
+    return StringCopy(dst, phrase->tail);
 }
 
 u8 *WriteMainBeatHint(u8 *dst, u32 index, u32 distance)
 {
     struct PlotSlot items[MAX_GETS_PER_LIST];
     const struct MainBeatPhrase *phrase;
-    struct BeatAnchor anchor = {BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0};
     u8 *start = dst;
     u32 host;
 
@@ -297,13 +293,9 @@ u8 *WriteMainBeatHint(u8 *dst, u32 index, u32 distance)
         }
         phrase = &sMainBeatPhrases[items[0].kind];
     }
-    dst = StringCopy(dst, distance == CHAPTER_CLOSE ? sCloseOpening : sFarOpening);
-    dst = StringCopy(dst, phrase->lead);
-    dst = WriteBeatAnchorReference(dst, host, &anchor);
-    dst = StringCopy(dst, phrase->tail);
+    dst = WritePhraseSentence(dst, host, phrase, distance);
     if ((index & 3) != 3 && items[0].kind == PLOT_KIND_GYM)
         dst = WriteGymDetail(dst, &items[0]);
-    // The phrases have no line breaks of their own, so without this the line overflows the message box.
     BreakStringForFieldMessage(start);
     return dst;
 }
@@ -343,8 +335,8 @@ static bool32 FindProducingChapter(u32 county, const struct PlotSlot *item, u32 
     return FALSE;
 }
 
-// Copies of Emerald's TV lines (the test build cannot link text from the script files). Emerald has little
-// standalone news-like text, so the pool is thin; add lines as they are found.
+// Copies of Emerald and FRLG TV lines (the test build cannot link text from the script files). There is
+// little standalone news-like text, so the pool is thin; add lines as they are found.
 static const u8 *const sGenericNews[] =
 {
     COMPOUND_STRING("There's a POKéMON on TV!\nIt looks like it's having fun."),
@@ -407,7 +399,8 @@ static bool32 WriteUnlockNews(u8 *dst, u32 block, u32 playerCounty)
         if (unlock.type == PLOT_UNLOCK_KEYS && unlock.numKeys > 0 && unlock.keys[0].kind < NUM_PLOT_KINDS
          && sMainBeatPhrases[unlock.keys[0].kind].lead != NULL)
         {
-            WritePhraseHint(dst, county, &sMainBeatPhrases[unlock.keys[0].kind], county == playerCounty ? CHAPTER_CLOSE : CHAPTER_FAR);
+            WritePhraseSentence(dst, county, &sMainBeatPhrases[unlock.keys[0].kind], county == playerCounty ? CHAPTER_CLOSE : CHAPTER_FAR);
+            BreakStringForFieldMessage(dst);
             return TRUE;
         }
     }

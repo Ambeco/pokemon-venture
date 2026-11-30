@@ -70,7 +70,7 @@ bool32 WriteChapterNews(u8 *dst, u32 county, u32 slot);
  * kind's main-beat phrase at the city; any other (open, implicit, cityless) is a vague "something
  * unfolding near <place>" away from the county and a vague "right here" line in it. In the
  * postgame, or with a cityless county, it is one generic line chosen by county from a small pool of
- * Emerald's TV lines. Always writes text and returns TRUE.
+ * Emerald and FRLG TV lines. Always writes text and returns TRUE.
  */
 bool32 WritePokemonCenterNews(u8 *dst, u32 mainIndex, u32 playerCounty);
 

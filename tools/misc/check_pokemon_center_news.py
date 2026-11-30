@@ -2,8 +2,8 @@
 """Guard: every county city's Pokemon Center 1F has an always-present news NPC (design_city_npcs.md).
 
 An NPC counts when its object event has no hide flag and its script is NEWS_SCRIPT, or a label of its own map
-whose first command is `goto NEWS_SCRIPT`. CITIES_WITHOUT_CENTER need none. `--self-test` runs the checker's
-own tests.
+whose first command is `goto NEWS_SCRIPT`. The newspaper prop shares that script but is no NPC.
+CITIES_WITHOUT_CENTER need none. `--self-test` runs the checker's own tests.
 """
 import glob
 import json
@@ -13,6 +13,7 @@ import sys
 from map_scripts import body_commands, city_mapsecs, repo_root, split_labels
 
 NEWS_SCRIPT = 'Common_EventScript_PokemonCenterNews'
+NEWSPAPER_GFX = 'OBJ_EVENT_GFX_NEWSPAPER'
 CITIES_WITHOUT_CENTER = {'MAPSEC_LITTLEROOT_TOWN'}
 
 
@@ -20,7 +21,7 @@ def has_news_npc(object_events, script_lines):
     labels = split_labels(script_lines)
     for obj in object_events:
         script = obj.get('script')
-        if obj.get('flag', '0') not in ('0', 0):
+        if obj.get('flag', '0') not in ('0', 0) or obj.get('graphics_id') == NEWSPAPER_GFX:
             continue
         if script == NEWS_SCRIPT:
             return True
@@ -64,6 +65,8 @@ def self_test():
     assert not has_news_npc([{'script': 'Man', 'flag': '0'}], scripts), 'a commented-out goto binds nothing'
     assert not has_news_npc([], scripts), 'a label no object uses binds nothing'
     assert not has_news_npc([{'script': 'Girl', 'flag': 'FLAG_HIDE_GIRL'}], scripts), 'a hideable NPC does not count'
+    paper = {'script': 'Girl', 'flag': '0', 'graphics_id': NEWSPAPER_GFX}
+    assert not has_news_npc([paper], scripts), 'a newspaper without its reader does not count'
     secs = {'MAPSEC_A', 'MAPSEC_LITTLEROOT_TOWN'}
     assert find_problems(secs, {'MAPSEC_A': ('A_PokemonCenter_1F', [girl], scripts)}) == []
     missing = find_problems(secs, {})
