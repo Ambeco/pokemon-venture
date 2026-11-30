@@ -281,10 +281,11 @@ bool32 SceneExitTriggerFires(enum Direction edge, u32 depth, s16 playerX, s16 pl
 // SCENE_TRIGGER_ENTER_MAP trigger holds only when mapJustLoaded.
 const struct SceneTrigger *SceneFindTrigger(const struct SceneTrigger *table, u32 count, u32 mapGroup, u32 mapNum, s16 playerX, s16 playerY, bool32 mapJustLoaded);
 
-// SceneFindTrigger over the real trigger table (sSceneTriggers in data/scenes.h).
+// SceneFindTrigger over the real trigger table (sSceneTriggers in data/scenes.h); only tests call it.
 const struct SceneTrigger *SceneFindTriggerAt(u32 mapGroup, u32 mapNum, s16 playerX, s16 playerY, bool32 mapJustLoaded);
 
-// SceneFindTrigger for the player on the current map; a hit's door becomes the anchor of the next scene begun.
+// SceneFindTrigger for the player on the current map. A hit sets the anchor of the next scene begun: its door, or
+// none for ENTER_MAP and EXIT (dropping any pending one). A miss leaves it alone.
 const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32 count, bool32 mapJustLoaded);
 
 // Called after each map load; the next SceneTryStartTrigger then checks even without a step.

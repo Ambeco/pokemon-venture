@@ -865,6 +865,21 @@ TEST("Scene: an armed trigger's door facing reaches the next scene's anchor")
     EXPECT_EQ((u32)player->facingDirection, DIR_EAST);
 }
 
+TEST("Scene: arming an enter-map trigger drops the pending door anchor")
+{
+    u32 group = MAP_GROUP(MAP_LITTLEROOT_TOWN), num = MAP_NUM(MAP_LITTLEROOT_TOWN);
+    static const struct SceneTrigger door = {.mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN), .mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN), .kind = SCENE_TRIGGER_PROXIMITY, .radius = 3, .doorWarp = 1, .stageVar = VAR_TEMP_1};
+    static const struct SceneTrigger enter = {.mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN), .mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN), .kind = SCENE_TRIGGER_ENTER_MAP, .stageVar = VAR_TEMP_1};
+
+    Test_LoadMapAt(group, num, 4, 9);
+    VarSet(VAR_TEMP_1, 0);
+
+    EXPECT(SceneArmTrigger(&door, 1, FALSE) == &door);
+    EXPECT(SceneArmTrigger(&enter, 1, TRUE) == &enter);
+    Test_ExpectedResult(TEST_RESULT_INVALID); // the scene targets an anchor it must not have
+    RunSceneWithKeys(&sFaceAnchorFrontScene, sKeysA, ARRAY_COUNT(sKeysA));
+}
+
 TEST("Scene: ask_yes_no runs the yes branch on A, then carries on with the steps after it")
 {
     LoadTestMap();
