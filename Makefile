@@ -368,7 +368,8 @@ check: $(TESTELF)
 	@python3 $(MISC_TOOL_DIR)/check_scene_custom.py
 	@python3 $(MISC_TOOL_DIR)/check_remaining_work.py --self-test
 	@python3 $(MISC_TOOL_DIR)/check_remaining_work.py
-	@python3 $(MISC_TOOL_DIR)/convert_generic_npc_talk.py --check
+	@python3 $(MISC_TOOL_DIR)/check_pokemon_center_news.py --self-test
+	@python3 $(MISC_TOOL_DIR)/check_pokemon_center_news.py
 	@cp $< $(HEADLESSELF)
 	$(PATCHELF) $(HEADLESSELF) gTestRunnerHeadless '\x01' gTestRunnerSkipIsFail "$(TEST_SKIP_IS_FAIL)"
 	$(ROMTESTHYDRA) $(ROMTEST) $(OBJCOPY) $(HEADLESSELF)

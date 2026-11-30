@@ -159,7 +159,7 @@
   - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
 - Extend the conversion tool to the unknown-role maps it reports (Game Corner, museum, battle tent, Devon Corp, harbor, department store, named houses) once their roles exist; its role mapping is by map-name suffix.
 - Routes: hint NPCs there; at map load for generated maps, bind hinters.
-- Done when: every arc state is hinted from every city (true for the planner's data once the msgbox conversion covers every city's NPCs), and a seed sweep finds no city without a hint.
+- Done when: every arc state is hinted from every city through its Pokémon Center news NPC, and a seed sweep finds no city without a hint.
 
 ### Milestone 2: Chapters shuffled randomly
 

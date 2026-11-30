@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Converts plain-talk NPC scripts in city maps to `generic_npc_talk role` (design_city_npcs.md, "NPC dialogue").
 
-Default mode prints a report (converted, skipped with the reason, and cities whose Pokemon Center has no news
-NPC) and changes nothing; --apply rewrites data/maps/*/scripts.inc; --check exits 1 when a city's Pokemon
-Center 1F binds no `Common_EventScript_PokemonCenterNews` NPC. Only maps whose
-region_map_section is a county's city are touched, and only NPCs whose script is one of the two whitelisted
-shapes (lock/faceplayer/msgbox/release/end, or a bare MSGBOX_NPC) and whose label is referenced only by its
-object event. Anything else, such as flag checks, movement, items and battles, keeps its script.
+Default mode prints a report (converted, and skipped with the reason) and changes nothing; --apply rewrites
+data/maps/*/scripts.inc. Only maps whose region_map_section is a county's city are touched, and only NPCs whose
+script is one of the two whitelisted shapes (lock/faceplayer/msgbox/release/end, or a bare MSGBOX_NPC) and
+whose label is referenced only by its object event. Anything else, such as flag checks, movement, items and
+battles, keeps its script.
 """
 import argparse
 import glob
 import json
 import os
 import re
-import sys
+
+from map_scripts import body_commands, city_mapsecs, repo_root, split_labels
 
 ROLE_BITS = {
     'pokemon_center': 1 << 0, 'mart': 1 << 1, 'gym': 1 << 2, 'league': 1 << 3, 'herb_shop': 1 << 8,
@@ -34,17 +34,6 @@ SHAPES = [
 ]
 
 
-def repo_root():
-    return os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-
-
-def city_mapsecs(root):
-    text = open(os.path.join(root, 'src/data/region/emerald_tiles.h'), encoding='utf-8').read()
-    secs = set(re.findall(r'\]\s*=\s*\{(?:NO_TILE|T\([^)]*\)),\s*(MAPSEC_\w+)\s*,', text))
-    secs.discard('MAPSEC_NONE')
-    return secs
-
-
 def role_of(map_name, city_name):
     if map_name == city_name:
         return 'outdoors'
@@ -55,24 +44,6 @@ def role_of(map_name, city_name):
         if suffix is None and re.fullmatch(pattern, map_name):
             return role
     return None
-
-
-def split_labels(lines):
-    """Returns {label: (first_line, last_line_exclusive)} for the `Name::` definitions in a script file."""
-    starts = [(i, m.group(1)) for i, l in enumerate(lines) if (m := re.match(r'^(\w+)::?\s*$', l))]
-    out = {}
-    for n, (i, name) in enumerate(starts):
-        out[name] = (i, starts[n + 1][0] if n + 1 < len(starts) else len(lines))
-    return out
-
-
-def body_commands(lines, span):
-    cmds = []
-    for l in lines[span[0] + 1:span[1]]:
-        s = l.split('@')[0].strip()
-        if s:
-            cmds.append(s)
-    return cmds
 
 
 def matches_shape(cmds):
@@ -96,13 +67,11 @@ def reference_counts(root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--apply', action='store_true')
-    ap.add_argument('--check', action='store_true')
     ap.add_argument('--maps', nargs='*', help='only these map directories (default: every city map)')
     args = ap.parse_args()
     root = repo_root()
     secs = city_mapsecs(root)
     blob = reference_counts(root)
-    news = {}
     converted, skipped, unknown_maps = [], [], []
     for mp in sorted(glob.glob(os.path.join(root, 'data/maps/*/map.json'))):
         map_name = os.path.basename(os.path.dirname(mp))
@@ -113,9 +82,6 @@ def main():
         if sec not in secs:
             continue
         city = map_name.split('_')[0]
-        if map_name == f'{city}_PokemonCenter_1F':
-            sp1 = os.path.join(os.path.dirname(mp), 'scripts.inc')
-            news[city] = 'Common_EventScript_PokemonCenterNews' in open(sp1, encoding='utf-8').read()
         if args.maps and map_name not in args.maps:
             continue
         role = role_of(map_name, city)
@@ -153,17 +119,11 @@ def main():
                 lines[a + 1:b] = [f'\tgeneric_npc_talk {ROLE_BITS[role]} @ {role}', '']
                 labels = split_labels(lines)
             open(sp, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
-    if not args.check:
-        print(f'converted {len(converted)}, skipped {len(skipped)}')
-        for where, why in skipped:
-            print(f'  skip {where}: {why}')
-        for m in unknown_maps:
-            print(f'  unknown map role (add its suffix to SUFFIX_ROLES, or leave it): {m}')
-    unbound = [c for c, has in sorted(news.items()) if not has]
-    for city in unbound:
-        print(f'{city}: its Pokemon Center has no news NPC; did you mean `goto Common_EventScript_PokemonCenterNews` in one NPC script of {city}_PokemonCenter_1F?')
-    if args.check and unbound:
-        sys.exit(1)
+    print(f'converted {len(converted)}, skipped {len(skipped)}')
+    for where, why in skipped:
+        print(f'  skip {where}: {why}')
+    for m in unknown_maps:
+        print(f'  unknown map role (add its suffix to SUFFIX_ROLES, or leave it): {m}')
 
 
 if __name__ == '__main__':

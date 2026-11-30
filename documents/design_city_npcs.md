@@ -44,7 +44,7 @@ An NPC with no story text of its own calls `generic_npc_talk role` (`data/script
 3. Building talk: an NPC in a building says a line from the pool of its role, except one in four, who uses the theme pool.
 4. Theme talk: an NPC outdoors says a line from the pool of the city's theme.
 
-Generic NPCs give no arc hints: every Pokémon Center has one news NPC (always the center, so players know where to look; the starting town has no center and needs none, its tutorial being obvious), bound with `goto Common_EventScript_PokemonCenterNews` (see "News" above). `tools/misc/convert_generic_npc_talk.py --check`, run by `make check`, fails when a city's `_PokemonCenter_1F` has none.
+Generic NPCs give no arc hints: every Pokémon Center has one news NPC (always the center, so players know where to look; the starting town has no center and needs none, its tutorial being obvious), bound with `goto Common_EventScript_PokemonCenterNews` (see "News" above). `tools/misc/check_pokemon_center_news.py`, run by `make check`, fails when a city's `_PokemonCenter_1F` has no NPC without a hide flag bound that way.
 
 Pools are C strings (the test build cannot link script text), expanded through `ExpandHintTemplate` so lines may use `{HINT_CITY}`. They carry no manual line breaks, because the line breaker leaves hand-broken text alone and a hand-broken line overflows once the city name expands. A role or theme without lines asserts, rather than falling back to silence. Far hints naming a direction, far references to other counties and the per-state thank-you variants are not written yet.
 
