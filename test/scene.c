@@ -414,6 +414,17 @@ TEST("Scene: SceneFindTrigger takes the door's facing from the trigger")
     EXPECT(SceneFindTrigger(&trigger, 1, group, num, 5 + MAP_OFFSET, 9 + MAP_OFFSET, FALSE) == NULL);
 }
 
+TEST("Scene: SceneFindTrigger asserts on a door facing that is not cardinal")
+{
+    u32 group = MAP_GROUP(MAP_LITTLEROOT_TOWN), num = MAP_NUM(MAP_LITTLEROOT_TOWN);
+    const struct SceneTrigger trigger = {.mapGroup = group, .mapNum = num, .kind = SCENE_TRIGGER_IN_FRONT_OF_DOOR, .doorWarp = 1, .stageVar = VAR_TEMP_1, .doorFacing = DIR_SOUTHWEST};
+
+    Test_LoadMapAt(group, num, 10, 12);
+    VarSet(VAR_TEMP_1, 0);
+    Test_ExpectedResult(TEST_RESULT_INVALID); // a failed assertf ends the test here
+    SceneFindTrigger(&trigger, 1, group, num, 4 + MAP_OFFSET, 9 + MAP_OFFSET, FALSE);
+}
+
 TEST("Scene: Littleroot's arrival triggers cover the truck drop-off tiles and nothing far away")
 {
     const struct MapEvents *events;
