@@ -12,6 +12,13 @@ export async function bootToOverworld(game, { timeoutFrames = 9000 } = {}) {
   await game.tick(180);
 }
 
+// Ordered chapters drop stage writes until VAR_MAIN_STORY_INDEX (0x409F) reaches their slot:
+// index = 4 * county story index + main-story slot. SaveBlock1.vars is at 0x139C (global.h).
+export async function setMainStoryIndex(game, index) {
+  const sb1 = await game.u32("gSaveBlock1Ptr");
+  await game.w16(sb1 + 0x139c + 2 * (0x409f - 0x4000), index);
+}
+
 // Warps the player to a map tile without walking there: writes SaveBlock1.location/pos (a warp's effect) and
 // restarts the map load. Only valid once New Game has finished, since NewGameInitData overwrites the location.
 export async function teleport(game, { mapGroup, mapNum, x, y }) {

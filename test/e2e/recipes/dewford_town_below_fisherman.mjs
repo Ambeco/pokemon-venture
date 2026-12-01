@@ -28,9 +28,13 @@ export async function placePlayerBelowFisherman(game) {
     if (await game.emu.memory.read8(base + 0x06) === MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT && initialX === 12 + MAP_OFFSET && initialY === 14 + MAP_OFFSET) { fisherman = base; break; }
   }
   if (fisherman < 0) throw new Error("No wandering NPC starting at (12, 14) found in gObjectEvents: is the Old Rod fisherman still there?");
+  // Frozen mid-movement, he never finishes it and the talk script's `lock` waits forever, so wait until he stands
+  // still: singleMovementActive (bit 1 of byte 0) clear and currentCoords equal to previousCoords.
+  await game.waitUntil("the Old Rod fisherman to stand still", async () =>
+    !((await game.emu.memory.read8(fisherman)) & 0x02) &&
+    (await game.emu.memory.read32LE(fisherman + 0x10)) === (await game.emu.memory.read32LE(fisherman + 0x14)), { interval: 1 });
   // ObjectEvent.frozen (bit 0 of byte 1) stops his wandering; a talk freezes and later unfreezes him as usual.
   await game.emu.memory.write8(fisherman + 0x01, (await game.emu.memory.read8(fisherman + 0x01)) | 0x01);
-  await game.tick(40); // let a step already in progress finish
 
   const x = (await game.emu.memory.read16LE(fisherman + 0x10)) - MAP_OFFSET;
   const y = (await game.emu.memory.read16LE(fisherman + 0x12)) - MAP_OFFSET;

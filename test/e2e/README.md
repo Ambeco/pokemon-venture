@@ -22,7 +22,7 @@ Build the ROM first (`make -j` in WSL): the runner needs `pokeemerald.gba` and t
 
 - `tests/*.json`: test files, each one test or an array of tests.
 - `recipes/*.mjs`: snapshot recipes (`export async function build(game)`); a snapshot is built from boot the first time a test needs it.
-- `lib/game.mjs`: the `Game` wrapper (symbols by name, memory, keys, waits); `lib/recipes.mjs`: `bootToOverworld`, `teleport`.
+- `lib/game.mjs`: the `Game` wrapper (symbols by name, memory, keys, waits); `lib/recipes.mjs`: `bootToOverworld`, `teleport`, `setMainStoryIndex`.
 - `goldens/`: committed golden images. `cache/` (snapshots) and `out/` (failure diagnostics) are gitignored.
 
 ## Test format
@@ -52,9 +52,11 @@ Symbols come from `pokeemerald.map`; static symbols are not listed there.
 ## Recipe tips
 
 - Write a var at `sb1 + 0x139C + 2 * (varId - 0x4000)` (`sb1` read fresh from `gSaveBlock1Ptr`; `VAR_SAVE_BIRCH_BEAT` is `0x4022`). Write it after `teleport` so a map-load or on-frame scene starts as the snapshot is taken.
+- Stored chapter stages (design_story.md, "Story state storage") live in the county's four vars from `0x4020 + 4 * slice`. A parallel chapter's stage is a bit field in vars 1-3. An ordered chapter's is in var 0 as `chapter << 12 | stage << 8`, and its write is dropped unless the recipe first calls `setMainStoryIndex(game, 4 * county story index + main-story slot)`.
 - Run `node run.mjs` from PowerShell with the UNC path as the working directory.
+- To probe live state, import `lib/game.mjs` (with `pathToFileURL`) from a throwaway script run in that directory, load a `cache/*.ss` snapshot and read vars or `gObjectEvents` between presses.
 - A failing test's `out/<name>/actual_full.png` shows where it stopped (assert screens and message boxes included).
-- A short tap only turns the player; hold the key (24 frames) to walk a tile. An NPC that wanders must be frozen (`ObjectEvent.frozen`, bit 0 of byte 1) before the snapshot (`dewford_town_below_fisherman.mjs`); overwriting its `movementType` does nothing, since the step callback is bound at spawn. A recipe that imports another recipe's helper is not re-cached when the helper changes: edit its own text too.
+- A short tap only turns the player; hold the key (24 frames) to walk a tile. An NPC that wanders must be frozen (`ObjectEvent.frozen`, bit 0 of byte 1) before the snapshot, and only once it stands still: frozen mid-movement it never finishes, so the talk script's `lock` hangs and the talk seems to do nothing (`dewford_town_below_fisherman.mjs`). Overwriting its `movementType` does nothing, since the step callback is bound at spawn. A recipe that imports another recipe's helper is not re-cached when the helper changes: edit its own text too.
 - A Mart clerk's "Welcome!" page needs an A before the BUY/SELL/QUIT menu takes input; B does not close that menu in these tests, so pick QUIT.
 - Scene-driven maps can need a specific start tile (Route 101's rescue asserts from tiles that are too close, and a coord trigger at y=18 pushes the player north).
 

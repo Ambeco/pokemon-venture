@@ -138,7 +138,6 @@
   - Bind hinters to NPCs for generated maps at map load (Emerald's Lilycove and Rustboro bind theirs by hand).
   - Give main-beat hints detail for non-gym kinds (`WriteMainBeatHint` names gym leader, type and HM, but only the first item's kind otherwise) and bind them with `ShowMainBeatHint` for generated maps.
   - Decide who places far hinters for chapters hosted in other counties.
-- Fix the e2e tests `Mauville Rock Smash` (two) and `Route 119 rival`: both chapters are ordered, so a fresh game drops the stage write (var 0x4041 and 0x402e stay 0); setting `VAR_MAIN_STORY_INDEX` (0x409f) to the slot (30, 50) did not fix it, so look at the county position var.
 - E2e gaps of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail): their tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
 - Pokémon Center news object (design_city_npcs.md, "City planning"):
   - Place the news NPC in generated Pokémon Centers (Emerald's are bound by hand, one NPC each); needs generated maps (Milestone 8).

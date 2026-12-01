@@ -67,8 +67,8 @@
         "text": "That HM contains ROCK SMASH.\\pIf you come across large boulders\nthat block your path…\\pWell, use that HM move and smash\nthem right out of your way!\\pYes, sir! Smash rocks aside, I say!\nWoohoo!"
       },
       {
-        "var": 16449,
-        "u16": 1
+        "var": 16448,
+        "u16": 256
       }
     ]
   },
@@ -88,7 +88,7 @@
     ],
     "expect": [
       {
-        "var": 16449,
+        "var": 16448,
         "u16": 0
       }
     ]
@@ -191,8 +191,8 @@
         "text": "Oh, yes, if you smash a rock, a POKéMON\ncould come flying out of hiding.\\pWoohoo!"
       },
       {
-        "var": 16449,
-        "u16": 1
+        "var": 16448,
+        "u16": 256
       }
     ]
   }
