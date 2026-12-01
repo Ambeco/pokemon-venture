@@ -29,8 +29,7 @@ NOISE = re.compile(
     r'FLAG_ITEM_\w+|FLAG_HIDDEN_ITEM_\w+|FLAG_TEMP_\w+|FLAG_SYS_\w+|FLAG_WORLD_MAP_\w+|FLAG_VISITED_\w+|FLAG_LANDMARK_\w+|'
     r'FLAG_TRAINER_\w+)$')
 
-WRITES_FIRST = {'setvar', 'addvar', 'subvar', 'copyvar', 'setorcopyvar', 'setflag', 'clearflag'}
-READS_ALL = {'compare', 'switch', 'checkflag', 'map_script_2', 'copyvar', 'setorcopyvar'}
+WRITES_FIRST = {'setvar', 'addvar', 'subvar', 'copyvar', 'setorcopyvar', 'specialvar', 'setflag', 'clearflag'}
 COND_JUMP = re.compile(r'^(goto|call|vgoto|vcall)_if_\w+$')
 STOP = {'end', 'return'}
 
@@ -51,7 +50,7 @@ def parse_file(path):
     blocks, cur = [], None
     for n, raw in enumerate(path.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
         m = LABEL.match(raw)
-        if m and not raw.startswith('.L'):
+        if m:
             cur = Block(m.group(1), m.group(2) == '::', path, n)
             blocks.append(cur)
         elif cur is not None:
@@ -67,7 +66,6 @@ def text_of(block):
             out.append(m.group(1))
     s = ''.join(out)
     s = re.sub(r'\\[nlp]', ' ', s)
-    s = re.sub(r'\{[^}]*\}', lambda m: m.group(0), s)
     return re.sub(r'\s+', ' ', s.rstrip('$')).strip()
 
 
@@ -83,8 +81,6 @@ def state_ops(block):
         if not m:
             continue
         cmd, args = m.group(1), split_args(m.group(2))
-        if cmd.startswith('.') or cmd.startswith('buffer'):
-            continue
         for i, a in enumerate(args):
             for s in SYMBOL.findall(a):
                 if cmd in WRITES_FIRST and i == 0:
@@ -126,15 +122,21 @@ def scan_flow(block, texts):
             return
 
 
-def find_roots(maps_dir, blocks_by_name, referenced):
-    roots = set()
-    for mj in maps_dir.glob('*/map.json'):
+def emerald_maps(maps_dir):
+    """Yields (map name, map.json data) for each Emerald map, in name order."""
+    for mj in sorted(maps_dir.glob('*/map.json')):
         if mj.parent.name.endswith('_Frlg'):
             continue
         try:
             data = json.loads(mj.read_text(encoding='utf-8'))
-        except Exception:
-            continue
+        except (OSError, ValueError) as e:
+            sys.exit('Cannot read %s: %s' % (mj, e))
+        yield mj.parent.name, data
+
+
+def find_roots(maps_dir, blocks_by_name, referenced):
+    roots = set()
+    for _mapname, data in emerald_maps(maps_dir):
         for key in ('object_events', 'coord_events', 'bg_events'):
             for ev in data.get(key, []):
                 s = ev.get('script')
@@ -149,14 +151,7 @@ def find_roots(maps_dir, blocks_by_name, referenced):
 def map_json_state(maps_dir):
     """Hide flags and trigger vars that live in map.json rather than in scripts."""
     out = defaultdict(list)  # symbol -> [description]
-    for mj in maps_dir.glob('*/map.json'):
-        if mj.parent.name.endswith('_Frlg'):
-            continue
-        try:
-            data = json.loads(mj.read_text(encoding='utf-8'))
-        except Exception:
-            continue
-        mapname = mj.parent.name
+    for mapname, data in emerald_maps(maps_dir):
         for ev in data.get('object_events', []):
             f = ev.get('flag')
             if f and f != '0':
@@ -245,20 +240,24 @@ def main():
 
     # hints.md
     def closure(root_name):
-        results, seen_paths = [], 0
+        """Returns ([(guards, text label)], cut), cut being True when the depth or path limit dropped blocks."""
+        results, seen_paths, cut = [], 0, False
         stack = [(root_name, [], (root_name,))]
         while stack and seen_paths < 2000:
             name, guards, path = stack.pop()
             seen_paths += 1
             b = blocks_by_name.get(name)
-            if b is None or len(path) > 10:
+            if b is None:
+                continue
+            if len(path) > 10:
+                cut = True
                 continue
             for kind, target, g in scan_flow(b, texts):
                 if kind == 'text':
                     results.append((guards + g, target))
                 elif target not in path and target in blocks_by_name:
                     stack.append((target, guards + g, path + (target,)))
-        return results
+        return results, cut or bool(stack)
 
     n_hint_roots = 0
     with open(out / 'hints.md', 'w', encoding='utf-8', newline='\n') as f:
@@ -266,16 +265,16 @@ def main():
                 '`!(cond)` means the preceding conditional jump was not taken.\n\n')
         for name in sorted(roots):
             b = blocks_by_name[name]
-            reach = closure(name)
+            reach, cut = closure(name)
             shown = []
             for guards, tl in reach:
                 gs = [g for g in guards if any(keep(s) for s in SYMBOL.findall(g))]
                 if gs:
                     shown.append((gs, tl))
-            if not shown:
+            if not shown and not cut:
                 continue
-            n_hint_roots += 1
-            f.write('## %s (%s)\n' % (name, where(b)))
+            n_hint_roots += bool(shown)
+            f.write('## %s (%s)%s\n' % (name, where(b), ' [walk cut off: texts may be missing]' if cut else ''))
             seen = set()
             for gs, tl in shown:
                 key = (tuple(gs), tl)

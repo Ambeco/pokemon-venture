@@ -142,7 +142,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_DEFEATED_SUDOWOODO)] BattleFrontier_OutsideEast_Text_OddTreeHereSeemsToWiggle: "Excuse me, young one. Have you good eyesight? There is an odd tree past here, and to my tired eyes it seems to wiggle."
 - [if_set FLAG_DEFEATED_SUDOWOODO] BattleFrontier_OutsideEast_Text_OnceAnOddTreePastHere: "Excuse me, young one. Have you a good memory? I have this feeling there once was an odd tree past here."
 
-## BattleFrontier_PokemonCenter_1F_EventScript_Nurse (data/maps/BattleFrontier_PokemonCenter_1F/scripts.inc:10)
+## BattleFrontier_PokemonCenter_1F_EventScript_Nurse (data/maps/BattleFrontier_PokemonCenter_1F/scripts.inc:10) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -303,6 +303,8 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [if_unset FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER] BerryBlender_Text_BlendMasterNoBerries: "Hmmm! You haven't got a single BERRY! I shall be here all day! Hurry back with some BERRIES!"
 - [if_unset FLAG_HIDE_LILYCOVE_CONTEST_HALL_BLEND_MASTER] BerryBlender_Text_BlendMasterNoPokeblockCase: "Hmmm! You don't appear to have gotten the {POKEBLOCK} CASE! I shall be here all day! Obtain the {POKEBLOCK} CASE and hurry back!"
 
+## BerryBlender_EventScript_BerryBlenderLink (data/scripts/berry_blender.inc:537) [walk cut off: texts may be missing]
+
 ## BerryBlender_EventScript_Blender1ExpertM (data/scripts/berry_blender.inc:491)
 - [!(if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY)] BerryBlender_Text_DontHaveAnyBerriesHaveOne: "Oh? You don't have any BERRIES? Well, that won't do at all now, will it? If you don't mind leftovers, you can have one of my BERRIES."
 - [!(if_set FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY)] BerryBlender_Text_UseItToMakePokeblocksTogether: "We'll use it to make {POKEBLOCK}S together using the BERRY BLENDER."
@@ -311,6 +313,8 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 ## BerryTreeScript (data/scripts/berry_tree.inc:1)
 - [!(if_eq VAR_ITEM_ID, 0)] BerryTree_Text_ScatteredMulch: "{PLAYER} scattered the {STR_VAR_1} on the soft, loamy soil."
 - [!(if_eq VAR_ITEM_ID, 0)] BerryTree_Text_PlantedOneBerry: "{PLAYER} planted one {STR_VAR_1} in the soft, loamy soil."
+
+## CableClub_EventScript_DirectCornerAttendant (data/scripts/cable_club.inc:924) [walk cut off: texts may be missing]
 
 ## CableClub_EventScript_MysteryGiftMan (data/scripts/cable_club.inc:21)
 - [!(if_set FLAG_ENABLE_SHIP_SOUTHERN_ISLAND)] MysteryGift_Text_TheresATicketForYou: "Thank you for using the MYSTERY EVENT System. You must be {PLAYER}. There is a ticket here for you."
@@ -361,7 +365,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_SILK_SCARF)] DewfordTown_House2_Text_NoRoom: "Oh, you don't have room? Now, listen tight, this SCARF is a must- have! Why, I would sell all my items in order to get it!"
 - [if_set FLAG_RECEIVED_SILK_SCARF] DewfordTown_House2_Text_ExplainSilkScarf: "The SILK SCARF raises the power of NORMAL-type moves. It's a marvelous SCARF that will go with almost all POKéMON!"
 
-## DewfordTown_PokemonCenter_1F_EventScript_Nurse (data/maps/DewfordTown_PokemonCenter_1F/scripts.inc:11)
+## DewfordTown_PokemonCenter_1F_EventScript_Nurse (data/maps/DewfordTown_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -473,7 +477,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_DEFEATED_ELITE_4_PHOEBE)] EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech: "There's a definite bond between you and your POKéMON, too. I didn't recognize it, so it's only natural that I lost. Yup, I'd like to see how far your bond will "
 - [if_set FLAG_DEFEATED_ELITE_4_PHOEBE] EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech: "There's a definite bond between you and your POKéMON, too. I didn't recognize it, so it's only natural that I lost. Yup, I'd like to see how far your bond will "
 
-## EverGrandeCity_PokemonCenter_1F_EventScript_Nurse (data/maps/EverGrandeCity_PokemonCenter_1F/scripts.inc:16)
+## EverGrandeCity_PokemonCenter_1F_EventScript_Nurse (data/maps/EverGrandeCity_PokemonCenter_1F/scripts.inc:16) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -554,7 +558,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_ENTERED_ELITE_FOUR); if_unset FLAG_BADGE06_GET] EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges: "You haven't obtained all the BADGES. If you're bound for the POKéMON LEAGUE, you must return with them."
 - [if_set FLAG_ENTERED_ELITE_FOUR] EverGrandeCity_PokemonLeague_1F_Text_GoForth: "TRAINER! Believe in yourself and your POKéMON, and go forth!"
 
-## EverGrandeCity_PokemonLeague_1F_EventScript_Nurse (data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc:17)
+## EverGrandeCity_PokemonLeague_1F_EventScript_Nurse (data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc:17) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -656,7 +660,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY)] FallarborTown_Text_ShadyCharactersCozmosHome: "Something's happening, and I don't like it! I've seen shady characters wandering in and out of PROF. COZMO's home…"
 - [if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY] FallarborTown_Text_RegionKnownForMeteors: "This region's been known for meteors since the olden days. They say METEOR FALLS was gouged out by a falling meteorite long ago."
 
-## FallarborTown_PokemonCenter_1F_EventScript_Nurse (data/maps/FallarborTown_PokemonCenter_1F/scripts.inc:11)
+## FallarborTown_PokemonCenter_1F_EventScript_Nurse (data/maps/FallarborTown_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -770,7 +774,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_MENTAL_HERB); if_set FLAG_WINGULL_DELIVERED_MAIL] FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb: "Good! Welcome back, WINGULL! Huh? What is this? What is it holding? A MENTAL HERB? It must have picked it up somewhere. But I'm not a TRAINER, so you can have i"
 - [if_set FLAG_RECEIVED_MENTAL_HERB] FortreeCity_House4_Text_FriendsFarAwayThanksToWingull: "Thanks to my WINGULL, I have friends who live far away."
 
-## FortreeCity_PokemonCenter_1F_EventScript_Nurse (data/maps/FortreeCity_PokemonCenter_1F/scripts.inc:10)
+## FortreeCity_PokemonCenter_1F_EventScript_Nurse (data/maps/FortreeCity_PokemonCenter_1F/scripts.inc:10) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -882,7 +886,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_CHARCOAL)] LavaridgeTown_HerbShop_Text_YouveComeToLookAtHerbalMedicine: "You've come to look at herbal medicine in LAVARIDGE? That's rather commendable. I like you! Take this!"
 - [if_set FLAG_RECEIVED_CHARCOAL] LavaridgeTown_HerbShop_Text_ExplainCharcoal: "That CHARCOAL I gave you, it's used for making herbal medicine. It also does wonders when held by a POKéMON. It intensifies the power of FIRE-type moves."
 
-## LavaridgeTown_PokemonCenter_1F_EventScript_Nurse (data/maps/LavaridgeTown_PokemonCenter_1F/scripts.inc:11)
+## LavaridgeTown_PokemonCenter_1F_EventScript_Nurse (data/maps/LavaridgeTown_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -977,6 +981,8 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_ne VAR_CONTEST_PRIZE_PICKUP, 0); if_set FLAG_RECEIVED_POKEBLOCK_CASE] LilycoveCity_ContestLobby_Text_ContestReception: "Hello! This is the reception counter for POKéMON CONTESTS."
 - [if_ne VAR_CONTEST_PRIZE_PICKUP, 0] LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize: "Congratulations! Your POKéMON is the CONTEST winner! We have your prize right here. Please, right this way!"
 - [if_ne VAR_CONTEST_PRIZE_PICKUP, 0; VAR_CONTEST_PRIZE_PICKUP == 4] LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater: "Please come back for your prize later on."
+
+## LilycoveCity_ContestLobby_EventScript_LinkContestReceptionist (data/maps/LilycoveCity_ContestLobby/scripts.inc:613) [walk cut off: texts may be missing]
 
 ## LilycoveCity_ContestLobby_EventScript_LittleGirl (data/maps/LilycoveCity_ContestLobby/scripts.inc:961)
 - [!(if_set FLAG_RECEIVED_POKEBLOCK_CASE)] LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase: "Yippee! The lady at the reception counter gave me a case for {POKEBLOCK}S!"
@@ -1105,11 +1111,13 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_TOUGH_PAINTING_MADE)] LilycoveCity_LilycoveMuseum_2F_Text_ItsYellowPictureFrame: "It's a picture frame with yellow-colored adornments."
 - [if_set FLAG_TOUGH_PAINTING_MADE] LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon: "It's a painting of POKéMON."
 
+## LilycoveCity_PokemonCenter_1F_EventScript_LilycoveLady (data/scripts/lilycove_lady.inc:1) [walk cut off: texts may be missing]
+
 ## LilycoveCity_PokemonCenter_1F_EventScript_Maniac (data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc:38)
 - [!(if_set FLAG_BADGE07_GET)] LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels: "I've been hearing about some rotten scoundrels who steal POKéMON and rip off METEORITES."
 - [if_set FLAG_BADGE07_GET] LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels: "Those rotten scoundrels who steal POKéMON and rip off METEORITES… I haven't seen them around recently."
 
-## LilycoveCity_PokemonCenter_1F_EventScript_Nurse (data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc:26)
+## LilycoveCity_PokemonCenter_1F_EventScript_Nurse (data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc:26) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -1453,7 +1461,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_COIN_CASE)] MauvilleCity_House2_Text_UseCoinCaseAtGameCorner: "That COIN CASE can be used at the GAME CORNER."
 - [if_set FLAG_RECEIVED_COIN_CASE] MauvilleCity_House2_Text_UseCoinCaseAtGameCorner: "That COIN CASE can be used at the GAME CORNER."
 
-## MauvilleCity_PokemonCenter_1F_EventScript_Nurse (data/maps/MauvilleCity_PokemonCenter_1F/scripts.inc:16)
+## MauvilleCity_PokemonCenter_1F_EventScript_Nurse (data/maps/MauvilleCity_PokemonCenter_1F/scripts.inc:16) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -1574,7 +1582,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_SUPER_ROD)] MossdeepCity_House3_Text_DontYouLikeToFish: "Hunh? Don't you like to fish?"
 - [if_set FLAG_RECEIVED_SUPER_ROD] MossdeepCity_House3_Text_GoAfterSeafloorPokemon: "Go after the seafloor POKéMON with your SUPER ROD."
 
-## MossdeepCity_PokemonCenter_1F_EventScript_Nurse (data/maps/MossdeepCity_PokemonCenter_1F/scripts.inc:10)
+## MossdeepCity_PokemonCenter_1F_EventScript_Nurse (data/maps/MossdeepCity_PokemonCenter_1F/scripts.inc:10) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -1757,7 +1765,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_ADVENTURE_STARTED)] OldaleTown_Mart_Text_PokeBallsAreSoldOut: "The clerk says they're all sold out. I can't buy any POKé BALLS."
 - [if_set FLAG_ADVENTURE_STARTED] OldaleTown_Mart_Text_ImGoingToBuyPokeBalls: "I'm going to buy a bunch of POKé BALLS and catch a bunch of POKéMON!"
 
-## OldaleTown_PokemonCenter_1F_EventScript_Nurse (data/maps/OldaleTown_PokemonCenter_1F/scripts.inc:11)
+## OldaleTown_PokemonCenter_1F_EventScript_Nurse (data/maps/OldaleTown_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -1845,7 +1853,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 ## PacifidlogTown_House3_EventScript_Trader (data/maps/PacifidlogTown_House3/scripts.inc:4)
 - [if_set FLAG_PACIFIDLOG_NPC_TRADE_COMPLETED] PacifidlogTown_House3_Text_ReallyWantedToGetBagon: "I know I could go looking for one on my own, but… But I really wanted to get a BAGON that another TRAINER caught…"
 
-## PacifidlogTown_PokemonCenter_1F_EventScript_Nurse (data/maps/PacifidlogTown_PokemonCenter_1F/scripts.inc:10)
+## PacifidlogTown_PokemonCenter_1F_EventScript_Nurse (data/maps/PacifidlogTown_PokemonCenter_1F/scripts.inc:10) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -1990,7 +1998,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_PETALBURG_MART_EXPANDED_ITEMS)] gText_PleaseComeAgain: "Please come again!"
 - [if_set FLAG_PETALBURG_MART_EXPANDED_ITEMS] gText_PleaseComeAgain: "Please come again!"
 
-## PetalburgCity_PokemonCenter_1F_EventScript_Nurse (data/maps/PetalburgCity_PokemonCenter_1F/scripts.inc:11)
+## PetalburgCity_PokemonCenter_1F_EventScript_Nurse (data/maps/PetalburgCity_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -2726,7 +2734,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RECEIVED_TM_GIGA_DRAIN)] Route123_Text_CheckTreesWithMyGrassMon: "I check trees with my GRASS-type POKéMON. I'm like a tree doctor."
 - [if_set FLAG_RECEIVED_TM_GIGA_DRAIN] Route123_Text_CheckTreesWithMyGrassMon: "I check trees with my GRASS-type POKéMON. I'm like a tree doctor."
 
-## Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter (data/maps/Route124_DivingTreasureHuntersHouse/scripts.inc:9)
+## Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter (data/maps/Route124_DivingTreasureHuntersHouse/scripts.inc:9) [walk cut off: texts may be missing]
 - [!(if_set FLAG_MET_DIVING_TREASURE_HUNTER)] Route124_DivingTreasureHuntersHouse_Text_Greeting: "I'm the DIVING TREASURE HUNTER! I'm the awesome dude who makes deep-sea dives to gather treasures resting at the bottom."
 - [!(if_set FLAG_MET_DIVING_TREASURE_HUNTER)] Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou: "Oh, hey! That… That's a SHARD! I'm looking for those! Oh, man, you've got to trade that with me! I'll give you something good!"
 - [!(if_set FLAG_MET_DIVING_TREASURE_HUNTER)] Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade: "What do you want to trade?"
@@ -3206,7 +3214,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_unset FLAG_MET_DEVON_EMPLOYEE); if_set FLAG_MET_DEVON_EMPLOYEE] gText_PleaseComeAgain: "Please come again!"
 - [if_unset FLAG_MET_DEVON_EMPLOYEE] gText_PleaseComeAgain: "Please come again!"
 
-## RustboroCity_PokemonCenter_1F_EventScript_Nurse (data/maps/RustboroCity_PokemonCenter_1F/scripts.inc:11)
+## RustboroCity_PokemonCenter_1F_EventScript_Nurse (data/maps/RustboroCity_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -3564,7 +3572,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [if_set FLAG_OCEANIC_MUSEUM_MET_REPORTER] SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon: "Oh, you will? Thank you! Then, please, tell me anything of interest that you experienced recently involving POKéMON."
 - [if_set FLAG_OCEANIC_MUSEUM_MET_REPORTER] SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview: "Oh, what an uplifting story! I'll be sure to get your story told on television. It should be aired sometime, I think, so please look forward to it."
 
-## SlateportCity_PokemonCenter_1F_EventScript_Nurse (data/maps/SlateportCity_PokemonCenter_1F/scripts.inc:11)
+## SlateportCity_PokemonCenter_1F_EventScript_Nurse (data/maps/SlateportCity_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -3814,7 +3822,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_ge VAR_SKY_PILLAR_STATE, 2); if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN] SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn: "WALLACE is rumored to be the toughest TRAINER in the whole HOENN region. This town's GYM is led by the TRAINER who taught WALLACE. But the ELITE FOUR… They're s"
 - [if_ge VAR_SKY_PILLAR_STATE, 2] SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn: "WALLACE is rumored to be the toughest TRAINER in the whole HOENN region. This town's GYM is led by the TRAINER who taught WALLACE. But the ELITE FOUR… They're s"
 
-## SootopolisCity_PokemonCenter_1F_EventScript_Nurse (data/maps/SootopolisCity_PokemonCenter_1F/scripts.inc:10)
+## SootopolisCity_PokemonCenter_1F_EventScript_Nurse (data/maps/SootopolisCity_PokemonCenter_1F/scripts.inc:10) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -3899,7 +3907,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_DEFEATED_LATIAS_OR_LATIOS); if_set FLAG_CAUGHT_LATIAS_OR_LATIOS] SouthernIsland_Interior_Text_Sign: "“All dreams are but another reality. Never forget…”"
 - [if_set FLAG_DEFEATED_LATIAS_OR_LATIOS] SouthernIsland_Interior_Text_Sign: "“All dreams are but another reality. Never forget…”"
 
-## TrainerHill_Entrance_EventScript_Nurse (data/maps/TrainerHill_Entrance/scripts.inc:99)
+## TrainerHill_Entrance_EventScript_Nurse (data/maps/TrainerHill_Entrance/scripts.inc:99) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"
@@ -3974,6 +3982,10 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [if_set FLAG_NURSE_MENTIONS_GOLD_CARD] gText_IllTakeYourPkmn2: "Okay, I'll take your POKéMON for a few seconds."
 - [if_set FLAG_NURSE_MENTIONS_GOLD_CARD] gText_IllTakeYourPkmn: "Okay, I'll take your POKéMON for a few seconds."
 
+## TrainerTower_EventScript_DoubleBattleTriggerTop (data/scripts/trainer_tower.inc:331) [walk cut off: texts may be missing]
+
+## TrainerTower_EventScript_SingleBattleTrigger (data/scripts/trainer_tower.inc:328) [walk cut off: texts may be missing]
+
 ## VerdanturfTown_BattleTentLobby_EventScript_AttractGiver (data/maps/VerdanturfTown_BattleTentLobby/scripts.inc:222)
 - [!(if_set FLAG_RECEIVED_TM_ATTRACT)] VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep: "My feelings toward my POKéMON… The attraction runs deep… Oh, hi, you didn't see that, did you? Well, it doesn't matter. How would you like this TM for your POKé"
 - [!(if_set FLAG_RECEIVED_TM_ATTRACT)] VerdanturfTown_BattleTentLobby_Text_AttractionMutual: "My feelings toward my POKéMON… I'm sure the attraction is mutual! They battle exactly the way I want them to!"
@@ -3991,7 +4003,7 @@ Each text lists the state guards on the path to it. `!(cond)` means the precedin
 - [!(if_set FLAG_RUSTURF_TUNNEL_OPENED)] VerdanturfTown_Text_ManTryingToDigTunnel: "My papa told me. He says this tunnel is full of timid POKéMON. They get all scared of loud noise and make a big uproar. So they had to stop the big tunnel proje"
 - [if_set FLAG_RUSTURF_TUNNEL_OPENED] VerdanturfTown_Text_ManDugTunnelForLove: "There was a man who dug a tunnel for a lady he loved. I don't really get it, but hey!"
 
-## VerdanturfTown_PokemonCenter_1F_EventScript_Nurse (data/maps/VerdanturfTown_PokemonCenter_1F/scripts.inc:11)
+## VerdanturfTown_PokemonCenter_1F_EventScript_Nurse (data/maps/VerdanturfTown_PokemonCenter_1F/scripts.inc:11) [walk cut off: texts may be missing]
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_RestoredPkmnToFullHealth: "Thank you for waiting. We've restored your POKéMON to full health."
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] CableClub_Text_PlayerIsWaiting: "It appears as if {STR_VAR_1} is playing right now. Go for it!"
 - [!(if_unset FLAG_POKERUS_EXPLAINED); !(if_set FLAG_NURSE_UNION_ROOM_REMINDER)] gText_WeHopeToSeeYouAgain: "We hope to see you again!"

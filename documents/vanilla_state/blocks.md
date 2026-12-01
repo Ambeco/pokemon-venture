@@ -15200,6 +15200,18 @@ EventScript_TryPickUpHiddenCoins::
 
 ```
 
+## pc_transfer.inc
+
+```
+Common_EventScript_TransferredToPC::
+	bufferboxname STR_VAR_1, VAR_PC_BOX_TO_SEND_MON
+	bufferspeciesname STR_VAR_2, VAR_TEMP_TRANSFERRED_SPECIES
+	call_if_unset FLAG_SYS_PC_LANETTE, EventScript_TransferredSomeonesPC
+	call_if_set FLAG_SYS_PC_LANETTE, EventScript_TransferredLanettesPC
+	return
+
+```
+
 ## pkmn_center_nurse.inc
 
 ```
@@ -15514,6 +15526,16 @@ ProfBirch_EventScript_RatePokedexOrRegister::
 ## repel.inc
 
 ```
+EventScript_BufferSprayName::
+.if VAR_LAST_REPEL_LURE_USED != 0
+	bufferitemname STR_VAR_1, VAR_LAST_REPEL_LURE_USED
+	return
+.endif
+	specialvar LOCAL_VAR_SPRAY_TYPE, GetLastUsedSprayType
+	compare LOCAL_VAR_SPRAY_TYPE, ITEM_REPEL
+	goto_if_eq EventScript_BufferSprayName_2
+	bufferitemname STR_VAR_1, ITEM_LURE
+
 EventScript_UseSingleSpray::
 .if VAR_LAST_REPEL_LURE_USED == 0
 	call EventScript_UseDifferentSpray

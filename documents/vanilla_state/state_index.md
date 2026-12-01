@@ -1,6 +1,6 @@
 # Vanilla state index
 
-864 symbols. W = blocks that write it, R = blocks that read it, J = map.json uses.
+865 symbols. W = blocks that write it, R = blocks that read it, J = map.json uses.
 
 ## FLAG_ADDED_MATCH_CALL_TO_POKENAV
 - W: RustboroCity_EventScript_MatchCallTutorial
@@ -184,405 +184,405 @@
 
 ## FLAG_DECORATION_1
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_10
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_11
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_12
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_13
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 - J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
 - J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
 - J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
 - J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_14
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 - J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
 - J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
 - J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
 - J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_2
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_3
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_4
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_5
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_6
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_7
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_8
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DECORATION_9
 - W: SecretBase_EventScript_SetDecorationFlags
-- J: SecretBase_Shrub1: object ? (0x0) visible unless set
-- J: SecretBase_Tree3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave2: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
-- J: SecretBase_RedCave1: object ? (0x0) visible unless set
-- J: SecretBase_Tree2: object ? (0x0) visible unless set
-- J: SecretBase_RedCave3: object ? (0x0) visible unless set
-- J: SecretBase_Tree4: object ? (0x0) visible unless set
-- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
-- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub3: object ? (0x0) visible unless set
-- J: SecretBase_Tree1: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
-- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
-- J: SecretBase_Shrub2: object ? (0x0) visible unless set
-- J: SecretBase_Shrub4: object ? (0x0) visible unless set
-- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object ? (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave1: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave2: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave3: object ? (0x0) visible unless set
+- J: SecretBase_BlueCave4: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave1: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave2: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave3: object ? (0x0) visible unless set
+- J: SecretBase_BrownCave4: object ? (0x0) visible unless set
+- J: SecretBase_RedCave1: object ? (0x0) visible unless set
+- J: SecretBase_RedCave2: object ? (0x0) visible unless set
+- J: SecretBase_RedCave3: object ? (0x0) visible unless set
+- J: SecretBase_RedCave4: object ? (0x0) visible unless set
+- J: SecretBase_Shrub1: object ? (0x0) visible unless set
+- J: SecretBase_Shrub2: object ? (0x0) visible unless set
+- J: SecretBase_Shrub3: object ? (0x0) visible unless set
+- J: SecretBase_Shrub4: object ? (0x0) visible unless set
+- J: SecretBase_Tree1: object ? (0x0) visible unless set
+- J: SecretBase_Tree2: object ? (0x0) visible unless set
+- J: SecretBase_Tree3: object ? (0x0) visible unless set
+- J: SecretBase_Tree4: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave1: object ? (0x0) visible unless set
 - J: SecretBase_YellowCave2: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave3: object ? (0x0) visible unless set
+- J: SecretBase_YellowCave4: object ? (0x0) visible unless set
 
 ## FLAG_DEFEATED_DEOXYS
 - W: BirthIsland_Exterior_EventScript_DefeatedDeoxys, EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries
@@ -924,14 +924,14 @@
 ## FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
 - W: MossdeepCity_Gym_EventScript_TateAndLizaDefeated
 - J: AquaHideout_1F: object ? (AquaHideout_1F_EventScript_Grunt1) visible unless set
-- J: AquaHideout_B2F: object LOCALID_AQUA_HIDEOUT_MATT (AquaHideout_B2F_EventScript_Matt) visible unless set
-- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt4) visible unless set
-- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt6) visible unless set
-- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt8) visible unless set
 - J: AquaHideout_B1F: object ? (AquaHideout_B1F_EventScript_Grunt2) visible unless set
 - J: AquaHideout_B1F: object ? (AquaHideout_B1F_EventScript_Grunt3) visible unless set
 - J: AquaHideout_B1F: object ? (AquaHideout_B1F_EventScript_Grunt5) visible unless set
 - J: AquaHideout_B1F: object ? (AquaHideout_B1F_EventScript_Grunt7) visible unless set
+- J: AquaHideout_B2F: object LOCALID_AQUA_HIDEOUT_MATT (AquaHideout_B2F_EventScript_Matt) visible unless set
+- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt4) visible unless set
+- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt6) visible unless set
+- J: AquaHideout_B2F: object ? (AquaHideout_B2F_EventScript_Grunt8) visible unless set
 
 ## FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT
 - J: BattleFrontier_ReceptionGate: object LOCALID_FRONTIER_RECEPTION_SCOTT (0x0) visible unless set
@@ -974,9 +974,9 @@
 
 ## FLAG_HIDE_BATTLE_TOWER_OPPONENT
 - W: EventScript_ResetAllMapFlags
+- J: BattleFrontier_BattleTowerBattleRoom: object LOCALID_TOWER_BATTLE_OPPONENT (0x0) visible unless set
 - J: BattleFrontier_BattleTowerMultiBattleRoom: object LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1 (0x0) visible unless set
 - J: BattleFrontier_BattleTowerMultiBattleRoom: object LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2 (0x0) visible unless set
-- J: BattleFrontier_BattleTowerBattleRoom: object LOCALID_TOWER_BATTLE_OPPONENT (0x0) visible unless set
 
 ## FLAG_HIDE_BATTLE_TOWER_REPORTER
 - W: BattleFrontier_BattleTowerLobby_EventScript_HideReporter, BattleFrontier_BattleTowerLobby_EventScript_ShowOrHideReporter, BattleFrontier_OutsideEast_OnTransition, BattleFrontier_OutsideWest_OnTransition
@@ -1332,8 +1332,8 @@
 
 ## FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_BEDROOM_MOM
 - W: EventScript_ResetAllMapFlags
-- J: LittlerootTown_MaysHouse_2F: object LOCALID_PLAYERS_HOUSE_2F_MOM (0x0) visible unless set
 - J: LittlerootTown_BrendansHouse_2F: object LOCALID_PLAYERS_HOUSE_2F_MOM (0x0) visible unless set
+- J: LittlerootTown_MaysHouse_2F: object LOCALID_PLAYERS_HOUSE_2F_MOM (0x0) visible unless set
 
 ## FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
 - W: PlayersHouse_2F_EventScript_WallClock
@@ -1392,24 +1392,24 @@
 
 ## FLAG_HIDE_MAGMA_HIDEOUT_GRUNTS
 - W: MagmaHideout_4F_EventScript_Maxie
-- J: MagmaHideout_3F_2R: object ? (MagmaHideout_3F_2R_EventScript_Grunt10) visible unless set
-- J: MagmaHideout_3F_1R: object ? (MagmaHideout_3F_1R_EventScript_Grunt9) visible unless set
-- J: MagmaHideout_3F_1R: object ? (MagmaHideout_3F_1R_EventScript_Grunt16) visible unless set
+- J: MagmaHideout_1F: object ? (MagmaHideout_1F_EventScript_Grunt1) visible unless set
+- J: MagmaHideout_1F: object ? (MagmaHideout_1F_EventScript_Grunt2) visible unless set
+- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt4) visible unless set
+- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt5) visible unless set
+- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt14) visible unless set
+- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt3) visible unless set
 - J: MagmaHideout_2F_2R: object ? (MagmaHideout_2F_2R_EventScript_Grunt8) visible unless set
 - J: MagmaHideout_2F_2R: object ? (MagmaHideout_2F_2R_EventScript_Grunt7) visible unless set
 - J: MagmaHideout_2F_2R: object ? (MagmaHideout_2F_2R_EventScript_Grunt6) visible unless set
 - J: MagmaHideout_2F_2R: object ? (MagmaHideout_2F_2R_EventScript_Grunt15) visible unless set
-- J: MagmaHideout_1F: object ? (MagmaHideout_1F_EventScript_Grunt1) visible unless set
-- J: MagmaHideout_1F: object ? (MagmaHideout_1F_EventScript_Grunt2) visible unless set
+- J: MagmaHideout_3F_1R: object ? (MagmaHideout_3F_1R_EventScript_Grunt9) visible unless set
+- J: MagmaHideout_3F_1R: object ? (MagmaHideout_3F_1R_EventScript_Grunt16) visible unless set
+- J: MagmaHideout_3F_2R: object ? (MagmaHideout_3F_2R_EventScript_Grunt10) visible unless set
 - J: MagmaHideout_4F: object LOCALID_MAGMA_HIDEOUT_4F_GRUNT_1 (MagmaHideout_4F_EventScript_Grunt11) visible unless set
 - J: MagmaHideout_4F: object LOCALID_MAGMA_HIDEOUT_4F_GRUNT_2 (MagmaHideout_4F_EventScript_Grunt12) visible unless set
 - J: MagmaHideout_4F: object LOCALID_MAGMA_HIDEOUT_4F_GRUNT_3 (MagmaHideout_4F_EventScript_Grunt13) visible unless set
 - J: MagmaHideout_4F: object LOCALID_MAGMA_HIDEOUT_4F_TABITHA (MagmaHideout_4F_EventScript_Tabitha) visible unless set
 - J: MagmaHideout_4F: object LOCALID_MAGMA_HIDEOUT_4F_MAXIE (MagmaHideout_4F_EventScript_Maxie) visible unless set
-- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt4) visible unless set
-- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt5) visible unless set
-- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt14) visible unless set
-- J: MagmaHideout_2F_1R: object ? (MagmaHideout_2F_1R_EventScript_Grunt3) visible unless set
 
 ## FLAG_HIDE_MAP_NAME_POPUP
 - W: AbnormalWeather_EventScript_EndEventAndCleanup_2, AbnormalWeather_EventScript_HideMapNamePopup, InsideOfTruck_EventScript_SetIntroFlags, LavaridgeTown_EventScript_HideMapNamePopup, LavaridgeTown_EventScript_RivalExit, LittlerootTown_EventScript_BeginDexUpgradeScene, LittlerootTown_EventScript_GoInsideWithMom, LittlerootTown_EventScript_HideMapNamePopup, PetalburgCity_EventScript_DisableMapNameAndMusic, PetalburgCity_EventScript_WalkToWallyHouse, PetalburgCity_EventScript_WallyTutorial, Route101_EventScript_BirchsBag, Route101_EventScript_HideMapNamePopup, Route128_EventScript_KyogreAwakenedScene, RustboroCity_EventScript_HideMapNamePopup, RustboroCity_EventScript_MatchCallTutorial, SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre, SkyPillar_Outside_EventScript_HideMapNamePopup, SkyPillar_Outside_EventScript_WallaceScene, SlateportCity_EventScript_ScottScene, SlateportCity_EventScript_SetReadyForScottScene, SootopolisCity_EventScript_HideMapNamePopup, SootopolisCity_EventScript_LegendariesSceneFromDive, SootopolisCity_EventScript_LegendariesSceneFromPokeCenter, SootopolisCity_EventScript_RayquazaSceneFromDive, SootopolisCity_EventScript_RayquazaSceneFromPokeCenter
@@ -1657,23 +1657,23 @@
 
 ## FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN
 - W: CableClub_EventScript_HideMysteryGiftMan, CableClub_EventScript_ShowMysteryGiftMan
-- J: OldaleTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: MossdeepCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: RustboroCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: EverGrandeCity_PokemonLeague_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: MauvilleCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: SootopolisCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: FortreeCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: VerdanturfTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: LavaridgeTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: SlateportCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: PetalburgCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: LilycoveCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
-- J: FallarborTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
 - J: BattleFrontier_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
 - J: DewfordTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
 - J: EverGrandeCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: EverGrandeCity_PokemonLeague_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: FallarborTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: FortreeCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: LavaridgeTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: LilycoveCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: MauvilleCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: MossdeepCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: OldaleTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
 - J: PacifidlogTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: PetalburgCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: RustboroCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: SlateportCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: SootopolisCity_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
+- J: VerdanturfTown_PokemonCenter_2F: object ? (CableClub_EventScript_MysteryGiftMan) visible unless set
 
 ## FLAG_HIDE_POSTGAME_GOSSIPERS
 - W: EventScript_ResetAllMapFlagsFrlg
@@ -1874,12 +1874,12 @@
 - W: Route119_WeatherInstitute_2F_EventScript_ShellyDefeated
 - J: Route119: object ? (Route119_EventScript_BridgeAquaGrunt1) visible unless set
 - J: Route119: object ? (Route119_EventScript_BridgeAquaGrunt2) visible unless set
+- J: Route119_WeatherInstitute_1F: object ? (Route119_WeatherInstitute_1F_EventScript_Grunt1) visible unless set
+- J: Route119_WeatherInstitute_1F: object ? (Route119_WeatherInstitute_1F_EventScript_Grunt4) visible unless set
 - J: Route119_WeatherInstitute_2F: object LOCALID_WEATHER_INSTITUTE_2F_GRUNT_1 (Route119_WeatherInstitute_2F_EventScript_Grunt2) visible unless set
 - J: Route119_WeatherInstitute_2F: object LOCALID_WEATHER_INSTITUTE_2F_GRUNT_2 (Route119_WeatherInstitute_2F_EventScript_Grunt3) visible unless set
 - J: Route119_WeatherInstitute_2F: object LOCALID_WEATHER_INSTITUTE_2F_SHELLY (Route119_WeatherInstitute_2F_EventScript_Shelly) visible unless set
 - J: Route119_WeatherInstitute_2F: object LOCALID_WEATHER_INSTITUTE_2F_GRUNT_4 (Route119_WeatherInstitute_2F_EventScript_Grunt5) visible unless set
-- J: Route119_WeatherInstitute_1F: object ? (Route119_WeatherInstitute_1F_EventScript_Grunt1) visible unless set
-- J: Route119_WeatherInstitute_1F: object ? (Route119_WeatherInstitute_1F_EventScript_Grunt4) visible unless set
 
 ## FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1
 - W: EventScript_ResetAllMapFlags, GabbyAndTy_EventScript_HideAtRoute120_1, GabbyAndTy_EventScript_ShowAtRoute120_1
@@ -2014,12 +2014,12 @@
 
 ## FLAG_HIDE_SEAFLOOR_CAVERN_AQUA_GRUNTS
 - W: SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre
-- J: SeafloorCavern_Room4: object ? (SeafloorCavern_Room4_EventScript_Grunt3) visible unless set
-- J: SeafloorCavern_Room4: object ? (SeafloorCavern_Room4_EventScript_Grunt4) visible unless set
-- J: SeafloorCavern_Room3: object ? (SeafloorCavern_Room3_EventScript_Shelly) visible unless set
-- J: SeafloorCavern_Room3: object ? (SeafloorCavern_Room3_EventScript_Grunt5) visible unless set
 - J: SeafloorCavern_Room1: object ? (SeafloorCavern_Room1_EventScript_Grunt1) visible unless set
 - J: SeafloorCavern_Room1: object ? (SeafloorCavern_Room1_EventScript_Grunt2) visible unless set
+- J: SeafloorCavern_Room3: object ? (SeafloorCavern_Room3_EventScript_Shelly) visible unless set
+- J: SeafloorCavern_Room3: object ? (SeafloorCavern_Room3_EventScript_Grunt5) visible unless set
+- J: SeafloorCavern_Room4: object ? (SeafloorCavern_Room4_EventScript_Grunt3) visible unless set
+- J: SeafloorCavern_Room4: object ? (SeafloorCavern_Room4_EventScript_Grunt4) visible unless set
 
 ## FLAG_HIDE_SEAFLOOR_CAVERN_ENTRANCE_AQUA_GRUNT
 - W: MossdeepCity_StevensHouse_EventScript_StevenGivesDive
@@ -2047,30 +2047,30 @@
 
 ## FLAG_HIDE_SECRET_BASE_TRAINER
 - W: SecretBase_EventScript_Enter, SecretBase_EventScript_EnterPlayersBase, SecretBase_EventScript_InitSecretBase
-- J: SecretBase_Shrub1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Tree3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_RedCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_BlueCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_RedCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_BlueCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_YellowCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 - J: SecretBase_BlueCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_YellowCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_BrownCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_RedCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Tree2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_RedCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Tree4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_BlueCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_BlueCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 - J: SecretBase_BlueCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_YellowCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Shrub3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Tree1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_BrownCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 - J: SecretBase_BrownCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Shrub2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
-- J: SecretBase_Shrub4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_BrownCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_BrownCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 - J: SecretBase_BrownCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_RedCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_RedCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_RedCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_RedCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Shrub1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Shrub2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Shrub3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Shrub4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Tree1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Tree2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Tree3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_Tree4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_YellowCave1: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 - J: SecretBase_YellowCave2: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_YellowCave3: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
+- J: SecretBase_YellowCave4: object ? (SecretBase_EventScript_RecordMixTrainer) visible unless set
 
 ## FLAG_HIDE_SELPHYS_BUTLER
 - W: EventScript_ResetAllMapFlagsFrlg
@@ -3250,18 +3250,15 @@
 - R: FortreeCity_House4_EventScript_Boy
 
 ## TRIGGER_RUN_IMMEDIATELY
-- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
-- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
-- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_SunTrigger
-- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_SunTrigger
-- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
-- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos1
-- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos2
-- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos3
-- J: LavaridgeTown: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> LavaridgeTown_EventScript_HotSpringsTrigger
 - J: FarawayIsland_Entrance: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> FarawayIsland_Entrance_EventScript_SetCloudsWeather
 - J: FarawayIsland_Entrance: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> FarawayIsland_Entrance_EventScript_ClearWeather
 - J: FarawayIsland_Entrance: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> FarawayIsland_Entrance_EventScript_SetCloudsWeather
+- J: LavaridgeTown: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> LavaridgeTown_EventScript_HotSpringsTrigger
+- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
+- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
+- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_SunTrigger
+- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_SunTrigger
+- J: MtPyre_Exterior: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> MtPyre_Exterior_EventScript_FogTrigger
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SandstormTrigger
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SunTrigger
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SunTrigger
@@ -3286,6 +3283,9 @@
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SandstormTrigger
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SandstormTrigger
 - J: Route111: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> Route111_EventScript_SandstormTrigger
+- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos1
+- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos2
+- J: RusturfTunnel: trigger TRIGGER_RUN_IMMEDIATELY == 0 -> RusturfTunnel_EventScript_TunnelBlockagePos3
 
 ## VAR_ABNORMAL_WEATHER_LOCATION
 - W: AbnormalWeather_EventScript_EndEventAndCleanup_2
@@ -3420,6 +3420,7 @@
 - R: BattleFrontier_Lounge2_EventScript_GiveAdvice
 
 ## VAR_GIFT_PICHU_SLOT
+- W: SurfPichu_GiveIfPossible
 - R: SurfPichu_GiveEgg, SurfPichu_GiveIfPossible
 
 ## VAR_GLASS_WORKSHOP_STATE
@@ -3459,7 +3460,7 @@
 - J: JaggedPass: trigger VAR_JAGGED_PASS_STATE == 1 -> JaggedPass_EventScript_OpenMagmaHideout
 
 ## VAR_LAST_REPEL_LURE_USED
-- R: EventScript_UseLastUsedSpray_2, EventScript_UseSingleSpray
+- R: EventScript_BufferSprayName, EventScript_UseLastUsedSpray_2, EventScript_UseSingleSpray
 
 ## VAR_LAVARIDGE_TOWN_STATE
 - W: LavaridgeTown_EventScript_RivalExit, LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated
@@ -3488,11 +3489,11 @@
 ## VAR_LITTLEROOT_INTRO_STATE
 - W: Debug_CheatStart, InsideOfTruck_EventScript_SetIntroFlagsFemale, InsideOfTruck_EventScript_SetIntroFlagsMale, LittlerootTown_EventScript_GoInsideWithMom, PlayersHouse_1F_EventScript_EnterHouseMovingIn, PlayersHouse_1F_EventScript_SetWatchedBroadcast, PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet, PlayersHouse_2F_EventScript_WallClock
 - R: LittlerootTown_BrendansHouse_1F_OnFrame, LittlerootTown_BrendansHouse_1F_OnLoad, LittlerootTown_BrendansHouse_1F_OnTransition, LittlerootTown_BrendansHouse_2F_OnTransition, LittlerootTown_MaysHouse_1F_OnFrame, LittlerootTown_MaysHouse_1F_OnLoad, LittlerootTown_MaysHouse_1F_OnTransition, LittlerootTown_MaysHouse_2F_OnTransition, LittlerootTown_OnFrame, LittlerootTown_OnTransition, PlayersHouse_1F_EventScript_Mom
+- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
+- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
+- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
 - J: LittlerootTown_BrendansHouse_1F: trigger VAR_LITTLEROOT_INTRO_STATE == 4 -> LittlerootTown_BrendansHouse_1F_EventScript_GoSeeRoom
 - J: LittlerootTown_MaysHouse_1F: trigger VAR_LITTLEROOT_INTRO_STATE == 4 -> LittlerootTown_MaysHouse_1F_EventScript_GoSeeRoom
-- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
-- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
-- J: InsideOfTruck: trigger VAR_LITTLEROOT_INTRO_STATE == 0 -> InsideOfTruck_EventScript_SetIntroFlags
 
 ## VAR_LITTLEROOT_RIVAL_STATE
 - W: Debug_CheatStart, LittlerootTown_BrendansHouse_1F_EventScript_MeetRival, LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan, LittlerootTown_BrendansHouse_2F_EventScript_SetReadyToMeetBrendan, LittlerootTown_MaysHouse_1F_EventScript_MeetRival, LittlerootTown_MaysHouse_2F_EventScript_MeetMay, LittlerootTown_MaysHouse_2F_EventScript_SetReadyToMeetMay, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex
@@ -3610,6 +3611,9 @@
 ## VAR_OLDALE_TOWN_STATE
 - W: LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex, OldaleTown_EventScript_SetOldaleState
 - J: OldaleTown: trigger VAR_OLDALE_TOWN_STATE == 0 -> OldaleTown_EventScript_BlockedPath
+
+## VAR_PC_BOX_TO_SEND_MON
+- R: Common_EventScript_TransferredToPC
 
 ## VAR_PETALBURG_CITY_STATE
 - W: PetalburgCity_EventScript_WallyTutorial, PetalburgCity_Gym_EventScript_BeginWallyTutorial, PetalburgCity_Gym_EventScript_WallysDadArrives, PetalburgCity_WallysHouse_EventScript_GiveHMSurf
