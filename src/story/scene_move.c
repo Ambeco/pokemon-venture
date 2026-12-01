@@ -32,7 +32,7 @@ static bool32 CanWalkerStep(void *context, s16 x, s16 y, enum Direction dir)
     MoveCoords(dir, &nx, &ny);
     // A door's own tile is blocked by the map grid (the player enters it through its warp), but a scene's walkers
     // may step onto its anchor door.
-    if (sAnchorSet && nx == sAnchorX && ny == sAnchorY)
+    if (sAnchor.set && nx == sAnchor.x && ny == sAnchor.y)
         return TRUE;
     collision = GetCollisionAtCoords(mover, nx, ny, dir);
     if (collision == COLLISION_NONE)
@@ -70,13 +70,13 @@ void GetTargetTile(const struct Scene *scene, const struct SceneTarget *target, 
 
     if (target->actor == SCENE_ACTOR_ANCHOR)
     {
-        assertf(sAnchorSet && target->side != SCENE_SIDE_HOME, "scene %s targets its anchor door%s; did you mean to start it from a trigger in sSceneTriggers, and a side other than HOME?", scene->name, sAnchorSet ? " by HOME" : ", but a script started it, so it has none")
+        assertf(sAnchor.set && target->side != SCENE_SIDE_HOME, "scene %s targets its anchor door%s; did you mean to start it from a trigger in sSceneTriggers, and a side other than HOME?", scene->name, sAnchor.set ? " by HOME" : ", but a script started it, so it has none")
         {
-            *x = sAnchorX;
-            *y = sAnchorY;
+            *x = sAnchor.x;
+            *y = sAnchor.y;
             return;
         }
-        SceneResolveSide(sAnchorX, sAnchorY, sAnchorFacing, target->side, x, y);
+        SceneResolveSide(sAnchor.x, sAnchor.y, sAnchor.facing, target->side, x, y);
         return;
     }
     object = GetActorObject(scene, target->actor);

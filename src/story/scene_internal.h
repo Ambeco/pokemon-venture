@@ -5,10 +5,16 @@
 
 #include "scene.h"
 
-extern bool8 sAnchorSet;
-extern s16 sAnchorX, sAnchorY; // the running scene's anchor door, in object (MAP_OFFSET) coordinates
-extern u8 sAnchorWarp;
-extern u8 sAnchorFacing; // enum Direction; DIR_NONE counts as south
+// A scene's anchor door; the other fields are stale unless `set`.
+struct SceneAnchor
+{
+    s16 x, y;   // in object (MAP_OFFSET) coordinates
+    u8 warp;    // index in the map's warps
+    u8 facing;  // enum Direction; DIR_NONE counts as south
+    bool8 set;
+};
+
+extern struct SceneAnchor sAnchor; // the running scene's
 extern u8 sFaceScript[SCENE_MAX_ACTORS][2];
 extern const char *const sStepKindNames[SCENE_STEP_KIND_COUNT];
 

@@ -70,12 +70,8 @@ static EWRAM_DATA bool8 sPauseActive = FALSE;
 static EWRAM_DATA u8 sPauseLeft = 0;
 static EWRAM_DATA bool8 sPlayerLocked = FALSE;
 static EWRAM_DATA bool8 sArrivalPending = FALSE;
-static EWRAM_DATA bool8 sNextAnchorSet = FALSE; // a trigger chose the anchor for the scene it is about to start
-static EWRAM_DATA s16 sNextAnchorX = 0, sNextAnchorY = 0;
-static EWRAM_DATA u8 sNextAnchorWarp = 0, sNextAnchorFacing = 0;
-EWRAM_DATA bool8 sAnchorSet = FALSE;
-EWRAM_DATA s16 sAnchorX = 0, sAnchorY = 0;
-EWRAM_DATA u8 sAnchorWarp = 0, sAnchorFacing = 0;
+static EWRAM_DATA struct SceneAnchor sNextAnchor = {0}; // chosen by a trigger for the scene it is about to start
+EWRAM_DATA struct SceneAnchor sAnchor = {0};
 
 const char *const sStepKindNames[SCENE_STEP_KIND_COUNT] =
 {
@@ -137,16 +133,18 @@ const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32
         return NULL;
     if (trigger->kind == SCENE_TRIGGER_ENTER_MAP || trigger->kind == SCENE_TRIGGER_EXIT)
     {
-        sNextAnchorSet = FALSE;
+        sNextAnchor.set = FALSE;
     }
     else
     {
         door = &gMapHeader.events->warps[trigger->doorWarp];
-        sNextAnchorSet = TRUE;
-        sNextAnchorX = door->x + MAP_OFFSET;
-        sNextAnchorY = door->y + MAP_OFFSET;
-        sNextAnchorWarp = trigger->doorWarp;
-        sNextAnchorFacing = trigger->doorFacing;
+        sNextAnchor = (struct SceneAnchor){
+            .x = door->x + MAP_OFFSET,
+            .y = door->y + MAP_OFFSET,
+            .warp = trigger->doorWarp,
+            .facing = trigger->doorFacing,
+            .set = TRUE,
+        };
     }
     return trigger;
 }
@@ -171,11 +169,11 @@ static void WarpThroughAnchor(const struct Scene *scene, bool32 silent)
 {
     const struct WarpEvent *door;
 
-    assertf(sAnchorSet && sAnchorWarp < gMapHeader.events->warpCount, "scene %s: warp needs an anchor door; did you mean to start it from a trigger in sSceneTriggers?", scene->name)
+    assertf(sAnchor.set && sAnchor.warp < gMapHeader.events->warpCount, "scene %s: warp needs an anchor door; did you mean to start it from a trigger in sSceneTriggers?", scene->name)
     {
         return;
     }
-    door = &gMapHeader.events->warps[sAnchorWarp];
+    door = &gMapHeader.events->warps[sAnchor.warp];
     SetWarpDestination(door->mapGroup, door->mapNum, door->warpId, -1, -1);
     if (silent)
         DoDiveWarp();
@@ -197,12 +195,8 @@ static void BeginScene(const struct Scene *scene)
     sPendingStep = NULL;
     sPlayerLocked = FALSE;
     sPauseActive = FALSE;
-    sAnchorSet = sNextAnchorSet;
-    sAnchorX = sNextAnchorX;
-    sAnchorY = sNextAnchorY;
-    sAnchorWarp = sNextAnchorWarp;
-    sAnchorFacing = sNextAnchorFacing;
-    sNextAnchorSet = FALSE;
+    sAnchor = sNextAnchor;
+    sNextAnchor.set = FALSE;
 }
 
 void SceneBegin(void)
