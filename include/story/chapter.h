@@ -193,9 +193,6 @@ bool32 IsChapterHostOrdered(const struct ChapterHost *host);
 // for a county whose slice still overlaps legacy vars. AdvanceMainStoryIndex calls it for the host of the new slot.
 void StartCountyMainSlot(u32 countyId, u32 mainSlot);
 
-// Makes `mainSlot` of the county the current main-story slot with its slice cleared and its first ordered chapter current.
-void JumpToCountyMainSlot(u32 countyId, u32 mainSlot);
-
 // Where the (county, slot) chapter's mask lies in its slice (var 1-3); asserts the chapter is hosted, is mask-backed and fits.
 bool32 GetChapterMask(u32 countyId, u32 slot, struct CountyBitMask *out);
 
@@ -220,9 +217,6 @@ u32 GetCountyChapterSlotCount(void);
 
 // The var holding the stage mask of the stored chapter hosted in the slot (asserts if the slot is not a hosted stored chapter).
 u16 GetChapterMaskVar(u32 countyId, u32 slot);
-
-// Clears every var of the county's slice: the chapters' stages and the position in var 0.
-void ResetCountyChapterStages(u32 countyId);
 
 // Adapter chapters are read-only.
 u32 GetChapterStage(u32 countyId, u32 slot, const struct ChapterDesc *desc);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/test.h"
+#include "test/chapter_helpers.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/region_map_sections.h"

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/test.h"
+#include "test/chapter_helpers.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "event_data.h"

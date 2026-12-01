@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/test.h"
+#include "test/chapter_helpers.h"
 #include "test/map_loaded.h"
 #include "test/overworld_script.h"
 #include "battle.h"

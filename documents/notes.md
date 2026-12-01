@@ -83,6 +83,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-01 00:12: reviewed through `2e3a312ccf` (unchanged: the tree held CRLF-only e2e files, so this run fixed the e2e failures instead; `c397c0a4e5` and `44dd851bb8` still need review); tech_debt.md e2e line reworded, +1 (vars.h county-slice comment); remaining_work.md e2e fix item removed.
 - 2026-12-01 04:12: reviewed through `704e1b7cb7` (from `2e3a312ccf`); scanner findings fixed and its output regenerated; tech_debt.md +2 (vanilla scan script, generated output under documents/), hinter binding line widened; remaining_work.md hinter city list shortened.
 - 2026-12-01 08:12: reviewed through `edf6d7e015` (from `704e1b7cb7`; only cleanup/documentation commits, so no review); no doc judged too big; tech_debt.md scene anchor globals paid off (`9b0f01139e`); remaining_work.md unchanged.
+- 2026-12-01 12:10: reviewed through `9b0f01139e` (from `edf6d7e015`; SceneAnchor refactor, no findings); no doc judged too big; tech_debt.md test-only chapter helpers paid off (moved to `test/chapter_helpers.c`); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
