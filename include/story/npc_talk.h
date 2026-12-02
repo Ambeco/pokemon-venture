@@ -9,6 +9,8 @@
  * time while the main-story-index holds, and a different NPC (or state) may say something else. In order:
  *
  * 1. Thank-you: once the main-story-index is past every beat the county hosts, some NPCs thank the player.
+ *    Tutorial talk: in Littleroot and Oldale only, an NPC whose role has how-to-play lines says one of them
+ *    (the lines of vanilla's Oldale NPCs), so they stay in the first two towns however the rest is shuffled.
  * 2. Gym talk: an NPC in a GYM names the leader and type and gives a tip for that type.
  * 3. Building talk: an NPC in a building says a line of that building role's pool.
  * 4. Theme talk: an NPC outdoors (or one in four of those in buildings) says a line of the city's theme pool.
@@ -24,6 +26,7 @@
 enum NpcTalkKind
 {
     NPC_TALK_THANKS,
+    NPC_TALK_TUTORIAL,
     NPC_TALK_GYM,
     NPC_TALK_ROLE,
     NPC_TALK_THEME,
@@ -34,6 +37,9 @@ u32 GetNpcThemePoolSize(u32 theme);
 const u8 *GetNpcThemeLine(u32 theme, u32 pick);
 u32 GetNpcRolePoolSize(u32 role); // role is one BuildingRole bit
 const u8 *GetNpcRoleLine(u32 role, u32 pick);
+bool32 IsNpcTalkTutorialCounty(u32 county); // Littleroot and Oldale: the only counties that say tutorial lines
+u32 GetNpcTutorialLineCount(void);
+const u8 *GetNpcTutorialLine(u32 index, u32 *role); // role is one BuildingRole bit, 0 outdoors
 u32 GetNpcThanksPoolSize(void);
 const u8 *GetNpcThanksLine(u32 pick);
 const u8 *GetNpcGymTypeTip(u32 type); // NULL for a type no gym uses

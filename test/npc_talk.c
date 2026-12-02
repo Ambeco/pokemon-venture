@@ -134,6 +134,34 @@ TEST("NpcTalk: Every pool line fits the message box with every city's name")
     }
 }
 
+// Shares one small buffer: the test build has little spare EWRAM.
+TEST("NpcTalk: Tutorial lines fit the message box and are said only in Littleroot and Oldale, by every NPC whose role has one")
+{
+    static EWRAM_DATA u8 sText[200];
+    u32 i, county, localId, role, seenRoles = 0;
+
+    EXPECT_GE(GetNpcTutorialLineCount(), 1);
+    for (i = 0; i < GetNpcTutorialLineCount(); i++)
+    {
+        ExpandHintTemplate(sText, GetNpcTutorialLine(i, &role), COUNTY_ID(1, 2), &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+        BreakStringForFieldMessage(sText);
+        EXPECT_LE(GetWidestLineWidth(sText), 208);
+        EXPECT(role == 0 || GetNpcRolePoolSize(role) != 0);
+        if (seenRoles & (role != 0 ? role : 1u << 31)) // one sweep per role: the county scan is slow
+            continue;
+        seenRoles |= role != 0 ? role : 1u << 31;
+        for (county = 0; county < NUM_COUNTIES; county++)
+        {
+            if (!DoesCountyHaveCity(county))
+                continue;
+            for (localId = 0; localId < 4; localId++)
+                EXPECT_EQ(WriteGenericNpcTalk(sText, county, role, localId, 0) == NPC_TALK_TUTORIAL, IsNpcTalkTutorialCounty(county));
+        }
+    }
+    EXPECT(IsNpcTalkTutorialCounty(COUNTY_ID(1, 3)));
+    EXPECT(IsNpcTalkTutorialCounty(COUNTY_ID(1, 2)));
+}
+
 TEST("NpcTalk: Every gym city's gym talk, in all three shapes, fits the message box")
 {
     static EWRAM_DATA u8 sText[300];

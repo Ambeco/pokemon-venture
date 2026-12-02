@@ -26,6 +26,12 @@ struct TalkPool
     const u8 *lines[LINES_PER_POOL];
 };
 
+struct TutorialLine
+{
+    u32 role;
+    const u8 *line;
+};
+
 static const struct TalkPool sThemePools[NUM_CITY_THEMES] =
 {
     [CITY_THEME_NONE] = {{COMPOUND_STRING("{HINT_CITY} is a quiet place."), COMPOUND_STRING("Nothing much happens in {HINT_CITY}.")}},
@@ -71,6 +77,19 @@ static const struct TalkPool sRolePools[NUM_BUILDING_ROLES] =
 static const struct TalkPool sThanksPool =
 {
     {COMPOUND_STRING("Thanks to you, things are calmer in {HINT_CITY} these days."), COMPOUND_STRING("Everyone in {HINT_CITY} owes you one!")}
+};
+
+// How-to-play lines of vanilla's Oldale NPCs. Only the tutorial counties say them (IsNpcTalkTutorialCounty), by building role.
+static const struct TutorialLine sTutorialLines[] =
+{
+    {BUILDING_HOUSE, COMPOUND_STRING("When a POKéMON battle starts, the one at the left of the list goes out first. Try switching around the order of your POKéMON. It could give you an advantage.")},
+    {BUILDING_HOUSE, COMPOUND_STRING("When POKéMON battle, they eventually level up and become stronger.")},
+    {BUILDING_HOUSE, COMPOUND_STRING("If the POKéMON with you become stronger, you'll be able to go farther away from here.")},
+    {BUILDING_MART, COMPOUND_STRING("If a POKéMON faints, it won't be able to battle. To prevent that, restore its HP with a POTION.")},
+    {BUILDING_POKEMON_CENTER, COMPOUND_STRING("That PC in the corner there is for any POKéMON TRAINER to use. You're welcome to use it, too.")},
+    {BUILDING_POKEMON_CENTER, COMPOUND_STRING("POKéMON CENTERS are great! You can use their services as much as you like, and it's all for free.")},
+    {0, COMPOUND_STRING("Wild POKéMON will jump out at you in tall grass. If you want to catch POKéMON, you have to go into the tall grass and search.")},
+    {0, COMPOUND_STRING("If POKéMON get tired, take them to a POKéMON CENTER.")},
 };
 
 // Which type beats a gym of this type. Unlisted types (none, mystery, stellar) have no gym.
@@ -150,6 +169,44 @@ const u8 *GetNpcRoleLine(u32 role, u32 pick)
         return sRolePools[0].lines[0];
     }
     return sRolePools[GetRoleIndex(role)].lines[pick % size];
+}
+
+bool32 IsNpcTalkTutorialCounty(u32 county)
+{
+    return county == COUNTY_ID(1, 3) || county == COUNTY_ID(1, 2); // Littleroot, Oldale
+}
+
+u32 GetNpcTutorialLineCount(void)
+{
+    return ARRAY_COUNT(sTutorialLines);
+}
+
+const u8 *GetNpcTutorialLine(u32 index, u32 *role)
+{
+    assertf(index < ARRAY_COUNT(sTutorialLines), "tutorial line %d >= %d", index, ARRAY_COUNT(sTutorialLines))
+    {
+        index = 0;
+    }
+    *role = sTutorialLines[index].role;
+    return sTutorialLines[index].line;
+}
+
+// The pick-th tutorial line of the role, or NULL when the role has none.
+static const u8 *PickTutorialLine(u32 role, u32 pick)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
+        n += sTutorialLines[i].role == role;
+    if (n == 0)
+        return NULL;
+    pick %= n;
+    for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
+    {
+        if (sTutorialLines[i].role == role && pick-- == 0)
+            return sTutorialLines[i].line;
+    }
+    return NULL;
 }
 
 u32 GetNpcThanksPoolSize(void)
@@ -254,6 +311,11 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
     {
         WriteExpanded(dst, GetNpcThanksLine(h >> 8), county);
         return NPC_TALK_THANKS;
+    }
+    if (IsNpcTalkTutorialCounty(county) && PickTutorialLine(role, h >> 8) != NULL)
+    {
+        WriteExpanded(dst, PickTutorialLine(role, h >> 8), county);
+        return NPC_TALK_TUTORIAL;
     }
     if (role == BUILDING_GYM && GetCountyGymType(county) != TYPE_NONE)
     {

@@ -155,6 +155,7 @@
   - City and island sign slogans (17) go into the city table as themes.
   - Building-role talk (fan club, name rater, school, bike shop, museum, ...) and generic NPC and sign texts need classifying by role and theme, which is this milestone's pool design.
   - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
+- Tutorial route NPCs (Route 101's tall-grass and Pokémon Center signs-in-person, Route 103's tired trainer, Route 102's bunch-of-Pokémon boy): keep them hosted in the first two routes after randomization; route NPCs have no generic talk, so they need a tutorial-line path like `sTutorialLines` (`design_city_npcs.md`, "NPC dialogue"). The unused vanilla text labels in `OldaleTown_*` `scripts.inc` are the source of the town lines and may be deleted.
 - Extend the conversion tool to the unknown-role maps it reports (Game Corner, museum, battle tent, Devon Corp, harbor, department store, named houses) once their roles exist; its role mapping is by map-name suffix.
 - Routes: hint NPCs there; at map load for generated maps, bind hinters.
 - Done when: every arc state is hinted from every city through its Pokémon Center news NPC, and a seed sweep finds no city without a hint.
