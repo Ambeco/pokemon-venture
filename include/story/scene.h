@@ -159,7 +159,9 @@ enum SceneTriggerKind
 // A scene's stage is either a raw var id (tests use temp vars) or a stored chapter's (county, slot), which the
 // chapter accessors resolve so the county var layout can change. Var ids start at 0x4000, so the flag never clashes.
 #define SCENE_STAGE_CHAPTER_FLAG 0x2000
-#define SCENE_STAGE(county, slot) (SCENE_STAGE_CHAPTER_FLAG | ((county) << 4) | (slot))
+// The county must fit 8 bits and the slot 4, checked at compile time (a negative bit-field width is an error).
+#define SCENE_STAGE_FITS(county, slot) (sizeof(struct { int fits : ((county) <= 0xFF && (slot) <= 0xF) ? 1 : -1; }) * 0)
+#define SCENE_STAGE(county, slot) (SCENE_STAGE_CHAPTER_FLAG | ((county) << 4) | (slot) | SCENE_STAGE_FITS(county, slot))
 
 u32 SceneGetStage(u16 stageVar);
 void SceneSetStage(u16 stageVar, u32 value);

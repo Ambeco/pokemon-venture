@@ -85,6 +85,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-01 08:12: reviewed through `edf6d7e015` (from `704e1b7cb7`; only cleanup/documentation commits, so no review); no doc judged too big; tech_debt.md scene anchor globals paid off (`9b0f01139e`); remaining_work.md unchanged.
 - 2026-12-01 12:10: reviewed through `9b0f01139e` (from `edf6d7e015`; SceneAnchor refactor, no findings); no doc judged too big; tech_debt.md test-only chapter helpers paid off (moved to `test/chapter_helpers.c`); remaining_work.md unchanged.
 - 2026-12-01 16:05: reviewed through `c2b9a518ee` (from `9b0f01139e`; chapter helper move, no findings); no doc judged too big; tech_debt.md duplicate scene steppers paid off (shared `StepSceneByHand` in `test/scene.c`); remaining_work.md unchanged.
+- 2026-12-01 20:02: reviewed through `8e1397f6b4` (from `c2b9a518ee`; stepper merge, no findings); no doc judged too big; tech_debt.md `SCENE_STAGE` fit check paid off (compile-time bit-field assert in `scene.h`); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
