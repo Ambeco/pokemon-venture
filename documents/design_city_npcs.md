@@ -49,7 +49,13 @@ Generic NPCs give no arc hints: every Pokémon Center has one news NPC (always t
 
 Pools are C strings (the test build cannot link script text), expanded through `ExpandHintTemplate` so lines may use `{HINT_CITY}`. They carry no manual line breaks, because the line breaker leaves hand-broken text alone and a hand-broken line overflows once the city name expands. A role or theme without lines asserts, rather than falling back to silence. Far hints naming a direction, far references to other counties and the per-state thank-you variants are not written yet.
 
+## Suburban routes
+
+NPCs on suburban route tiles (`design_region.md`, "Suburban route tiles") never battle: each says generic talk, and in the tutorial region tutorial talk. They use the route's county for the line pool (a route has no city, so `{HINT_CITY}` names the nearest city of the route). Routes outside the suburbs keep their trainers. Route NPCs therefore also run `generic_npc_talk`, which today asserts for a cityless county (`WriteGenericNpcTalk`), so that needs a route variant first.
+
 ## Open questions
+
+- Which suburban NPCs say tutorial talk after generation. Suggested: deal the tutorial topics to NPC slots rather than hashing per NPC, since independent hashes can leave a topic unsaid. Take the topics in the order the player needs them (tall grass and catching, then healing at a Center, Potions, party order, levelling, the PC), give each topic one fixed carrier in the order the player meets NPCs (first route, then the second city, then the second route), and put a topic where its object is: the grass line on the first suburban tile next to grass, the Center line on the route end that touches the Center's city, the Mart and Potion line in the Mart. A test then walks every seed and requires every topic to be reachable before the first gym. Tutorial lines revert to generic ones once the main-story-index passes block 1.
 
 - Talking points for named buildings and per gym type, with parameterized city and leader names, are not all written; every role and theme the special can reach needs a pool.
 - Whether towns get a Mart and the daily trader generation are open in `design_pokemon.md`, "Shops and trading".

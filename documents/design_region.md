@@ -100,6 +100,7 @@ Outside-city places come in three classes, a property of the individual place ra
 - Detour: has coordinates and is routed identically, but does not appear on the map (Dark Tunnel, Bill's House).
 - Pitstop: not a location as far as the headers and route placement are concerned. Pitstops are placed after the routes are final, on route region tiles that are otherwise empty (no location, no other pitstop), and are dealt out to counties by a coprime stride over the pitstop list, so none repeats (code: `include/region/region_pitstop.h`, `src/region/region_pitstop.c`: slot j is pool entry `(j * stride + offset) mod L`, and county ranks come from a second coprime stride over story indices; a county's window of `floor(L * r / N)` slots depends on its story index alone, so counties never read each other's route plans, and capacity only truncates a window, never moves a slot). Because they sit on existing routes, they need no routes of their own, which keeps the number of intra-county routes (and so route de-overlapping) down: roadside stops and similar small places should be pitstops rather than detours.
 - Classifying a place: anything with a map icon is a landmark. A route end that is not a city, landmark or another route is always a detour, and so is a place where a route ends at another route. The remaining places are mostly pitstops, and a few of the more interesting ones are bumped up to detours by hand.
+- Suburban: a per-place flag a detour, landmark or pitstop may carry (a gas-station-like roadside stop, Bill's House; not a cave or forest). It marks the place's route tile suburban (below).
 - Emergency fallback: a county with no city that cannot place a landmark or detour places a pitstop as if it were a detour, so the player can still route through it. This should never be needed.
 
 The design is intended to be able, in principle, to generate the Red/Blue region map. How to represent the underground tunnels around Saffron (the Underground Path, not Diglett's Cave) is TBD.
@@ -135,6 +136,18 @@ Story points in Kanto, as `county-story-index - content` (an index may hold seve
 0 start / professor's lab; 1 first city, with a McGuffin to return to the lab for the Pokedex, Poke Balls and store use; 2 forest maze special location; 3 first gym; 4 first tunnel (usually 4 or 6); 5 second gym, and the solo legendary; 7 third gym, Cut, Flash; 8 dark tunnel; 9 city; 10 fourth gym, Fly; 14 fifth gym; 17 sixth gym, Surf, Strength; 18 legendary bird; 20 seventh gym; 21 legendary bird; 22 Victory Road; 23 Elite Four. The eighth gym sat in county 1.
 
 So gym order does not have to follow county-story-index, and the story can circle back, provided the McGuffins are careful.
+
+### Suburban route tiles
+
+A route region tile is suburban (a flag derived on demand from the plan, stored nowhere) when any of these holds:
+
+- a house, a city location or a suburban special location (above) is placed on it;
+- it belongs to a route that touches the second city (story index 1), which always includes the first two routes of the game;
+- it belongs to a route that touches the capital.
+
+A suburban tile spawns half the grass of a normal route tile, and its NPCs give generic talk (or tutorial talk, see `design_city_npcs.md`, "Suburban routes") instead of battling. So the first routes and the roads around the capital read as inhabited, and the player meets no trainer before the starter fight and the first battles the story gives.
+
+The hardcoded Emerald table opts out: Routes 101 to 103 keep their own trainers and scripts until the Emerald maps are ported to generated tiles.
 
 ### Route generation
 
