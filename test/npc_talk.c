@@ -1,6 +1,8 @@
 #include "global.h"
 #include "test/test.h"
 #include "test/overworld_script.h"
+#include "test/seed_sweep.h"
+#include "region_route.h"
 #include "city_hinters.h"
 #include "constants/characters.h"
 #include "constants/pokemon.h"
@@ -27,6 +29,8 @@ extern const u8 LilycoveCity_EventScript_RichBoyGeneric[];
 extern const u8 RustboroCity_EventScript_WomanGeneric[];
 extern const u8 RustboroCity_EventScript_TwinGeneric[];
 extern const u8 Common_EventScript_GenericNpcTalk[];
+extern const u8 Common_EventScript_GenericRouteNpcTalk[];
+extern const u8 Route117_EventScript_Woman[];
 
 #define NUM_MAIN_INDICES (NUM_COUNTIES * 4)
 
@@ -134,32 +138,256 @@ TEST("NpcTalk: Every pool line fits the message box with every city's name")
     }
 }
 
-// Shares one small buffer: the test build has little spare EWRAM.
-TEST("NpcTalk: Tutorial lines fit the message box and are said only in Littleroot and Oldale, by every NPC whose role has one")
-{
-    static EWRAM_DATA u8 sText[200];
-    u32 i, county, localId, role, seenRoles = 0;
+// The test build has little spare EWRAM: talk goes to gStringVar4, and this is the one buffer for what it is compared with.
+static EWRAM_DATA u8 sExpected[256];
 
-    EXPECT_GE(GetNpcTutorialLineCount(), 1);
+// TRUE iff `text` is a line of the topic as an NPC whose nearest city is hintCounty's says it.
+static bool32 IsTopicText(const u8 *text, u32 topic, u32 hintCounty)
+{
+    u32 i, lineTopic;
+
     for (i = 0; i < GetNpcTutorialLineCount(); i++)
     {
-        ExpandHintTemplate(sText, GetNpcTutorialLine(i, &role), COUNTY_ID(1, 2), &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
-        BreakStringForFieldMessage(sText);
-        EXPECT_LE(GetWidestLineWidth(sText), 208);
-        EXPECT(role == 0 || GetNpcRolePoolSize(role) != 0);
-        if (seenRoles & (role != 0 ? role : 1u << 31)) // one sweep per role: the county scan is slow
+        const u8 *line = GetNpcTutorialLine(i, &lineTopic);
+
+        if (lineTopic != topic)
             continue;
-        seenRoles |= role != 0 ? role : 1u << 31;
-        for (county = 0; county < NUM_COUNTIES; county++)
+        ExpandHintTemplate(sExpected, line, hintCounty, &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+        BreakStringForFieldMessage(sExpected);
+        if (StringCompare(text, sExpected) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u32 GetStoryIdx(u32 county)
+{
+    return GetCountyHeader(county)->storyIdx; // a bit-field, which EXPECT_* cannot take directly
+}
+
+// The topic whose building carrier is (county, role), or NUM_TUTORIAL_TOPICS.
+static u32 GetBuildingTopic(u32 county, u32 role)
+{
+    u32 topic;
+
+    for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+    {
+        struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+
+        if (!carrier.isRoute && carrier.countyA == county && carrier.role == role)
+            return topic;
+    }
+    return NUM_TUTORIAL_TOPICS;
+}
+
+static bool32 DoesBuildingNpcSayTopic(u32 topic, u32 mainIndex)
+{
+    struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+    u32 localId;
+
+    for (localId = 0; localId < 4; localId++)
+    {
+        if (WriteGenericNpcTalk(gStringVar4, carrier.countyA, carrier.role, localId, mainIndex) == NPC_TALK_TUTORIAL
+         && IsTopicText(gStringVar4, topic, carrier.countyA))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 DoesRouteNpcSayTopic(u32 topic, u32 mainIndex)
+{
+    struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+    u32 side, i;
+
+    for (side = 0; side < 2; side++)
+    {
+        u32 here = side ? carrier.countyB : carrier.countyA;
+        u32 there = side ? carrier.countyA : carrier.countyB;
+
+        for (i = 0; i < GetCountyRouteHalfTileCount(here, there); i++)
         {
-            if (!DoesCountyHaveCity(county))
-                continue;
-            for (localId = 0; localId < 4; localId++)
-                EXPECT_EQ(WriteGenericNpcTalk(sText, county, role, localId, 0) == NPC_TALK_TUTORIAL, IsNpcTalkTutorialCounty(county));
+            struct RegionTilePos pos = GetCountyRouteHalfTile(here, there, i);
+
+            if (WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, 0, mainIndex) == NPC_TALK_TUTORIAL
+             && IsTopicText(gStringVar4, topic, GetNearestCityCounty(pos.x, pos.y)))
+                return TRUE;
         }
     }
-    EXPECT(IsNpcTalkTutorialCounty(COUNTY_ID(1, 3)));
-    EXPECT(IsNpcTalkTutorialCounty(COUNTY_ID(1, 2)));
+    return FALSE;
+}
+
+TEST("NpcTalk: Tutorial lines fit the message box, and every topic has a line and a carrier in the first three counties")
+{
+    u32 i, topic, lineTopic, seenTopics = 0;
+
+    EXPECT_GE(GetNpcTutorialLineCount(), NUM_TUTORIAL_TOPICS);
+    for (i = 0; i < GetNpcTutorialLineCount(); i++)
+    {
+        ExpandHintTemplate(sExpected, GetNpcTutorialLine(i, &lineTopic), COUNTY_ID(1, 2), &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+        BreakStringForFieldMessage(sExpected);
+        EXPECT_LE(GetWidestLineWidth(sExpected), 208);
+        EXPECT_LT(lineTopic, NUM_TUTORIAL_TOPICS);
+        seenTopics |= 1u << lineTopic;
+    }
+    EXPECT_EQ(seenTopics, (1u << NUM_TUTORIAL_TOPICS) - 1);
+    for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+    {
+        struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+
+        if (carrier.isRoute)
+        {
+            EXPECT_EQ(DoCountiesHaveRoute(carrier.countyA, carrier.countyB), TRUE);
+            EXPECT_LE(GetStoryIdx(carrier.countyA), 1);
+            EXPECT_LE(GetStoryIdx(carrier.countyB), 2);
+        }
+        else
+        {
+            EXPECT_LE(GetStoryIdx(carrier.countyA), 1);
+            EXPECT_EQ(carrier.role == 0 || DoesCountyCityHaveBuilding(carrier.countyA, carrier.role), TRUE);
+            EXPECT_EQ(GetBuildingTopic(carrier.countyA, carrier.role), topic); // one topic per place
+        }
+    }
+}
+
+TEST("NpcTalk: Building NPCs say tutorial talk only at their topic's carrier, and every NPC there says the topic")
+{
+    static const u32 sRoles[] = {0, BUILDING_HOUSE, BUILDING_MART, BUILDING_POKEMON_CENTER};
+    // Houses carry no topic (a generated second city need not have one), so tutorial talk never comes from one.
+    u32 county, i, localId;
+
+    for (county = 0; county < NUM_COUNTIES; county++)
+    {
+        if (!DoesCountyHaveCity(county))
+            continue;
+        for (i = 0; i < ARRAY_COUNT(sRoles); i++)
+        {
+            u32 topic = GetBuildingTopic(county, sRoles[i]);
+
+            for (localId = 0; localId < 4; localId++)
+            {
+                bool32 tutorial = WriteGenericNpcTalk(gStringVar4, county, sRoles[i], localId, 0) == NPC_TALK_TUTORIAL;
+
+                EXPECT_EQ(tutorial, topic != NUM_TUTORIAL_TOPICS);
+                if (tutorial)
+                    EXPECT_EQ(IsTopicText(gStringVar4, topic, county), TRUE);
+            }
+        }
+    }
+}
+
+TEST("NpcTalk: Tutorial talk lasts through main-story block 1 and then gives way to ordinary talk")
+{
+    u32 topic;
+
+    for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+    {
+        struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+        bool32 early = carrier.isRoute ? DoesRouteNpcSayTopic(topic, 7) : DoesBuildingNpcSayTopic(topic, 7);
+        bool32 late = carrier.isRoute ? DoesRouteNpcSayTopic(topic, 8) : DoesBuildingNpcSayTopic(topic, 8);
+
+        EXPECT_EQ(early, TRUE);
+        EXPECT_EQ(late, FALSE);
+    }
+}
+
+TEST("NpcTalk: Every tutorial topic is said by some NPC before the first gym on every seed")
+{
+    u32 i, seed;
+
+    FOR_EACH_SWEEP_SEED(i, seed)
+    {
+        u32 topic;
+
+        for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+        {
+            struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+            u32 firstGym = GetGymSlot(1).block;
+
+            EXPECT_LE(GetStoryIdx(carrier.countyA), firstGym);
+            if (carrier.isRoute)
+            {
+                EXPECT_LE(GetStoryIdx(carrier.countyB), firstGym);
+                EXPECT_EQ(DoesRouteNpcSayTopic(topic, 0), TRUE);
+            }
+            else
+            {
+                EXPECT_EQ(DoesBuildingNpcSayTopic(topic, 0), TRUE);
+            }
+        }
+    }
+}
+
+TEST("NpcTalk: A route NPC anywhere on a route, in a cityless county or not, talks and fits the box")
+{
+    u32 county, t, localId, mainIndex;
+
+    for (county = 0; county < NUM_COUNTIES; county++)
+    {
+        for (t = 0; t < GetCountyRouteTileCount(county); t++)
+        {
+            struct RegionTilePos pos = GetCountyRouteTile(county, t);
+
+            for (localId = 0; localId < 3; localId++)
+            {
+                for (mainIndex = 0; mainIndex <= MAIN_STORY_INDEX_POSTGAME; mainIndex += MAIN_STORY_INDEX_POSTGAME / 3)
+                {
+                    WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, localId, mainIndex);
+                    EXPECT(gStringVar4[0] != EOS);
+                    EXPECT_LE(GetWidestLineWidth(gStringVar4), 208);
+                }
+            }
+        }
+    }
+}
+
+TEST("NpcTalk: A route NPC in a cityless county names the nearest city")
+{
+    u32 county, localId, named;
+
+    for (county = 0; county < NUM_COUNTIES; county++)
+    {
+        struct RegionTilePos pos;
+        const u8 *name;
+        u32 i;
+
+        if (DoesCountyHaveCity(county) || GetCountyRouteTileCount(county) == 0)
+            continue;
+        pos = GetCountyRouteTile(county, 0);
+        name = GetCountyCityName(GetNearestCityCounty(pos.x, pos.y));
+        for (i = 0; name[i] != EOS && name[i] != CHAR_SPACE; i++)
+            sExpected[i] = name[i]; // the first word: the line breaker may split a longer name
+        sExpected[i] = EOS;
+        for (localId = 0, named = 0; localId < 64; localId++)
+        {
+            WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, localId, 0);
+            named += ContainsString(gStringVar4, sExpected);
+        }
+        EXPECT_GT(named, 0);
+    }
+}
+
+TEST("NpcTalk: The route talk special writes the talk for the map's route cell, and Route 117's woman is bound to it")
+{
+    static const u8 sPrefix[] = {SCR_OP_GOTO};
+    struct MapHeader saved = gMapHeader;
+    struct RegionTilePos pos;
+    u32 i, target = 0;
+
+    EXPECT_EQ(FindSpecialLocationByMapSec(MAPSEC_ROUTE_117, &pos), TRUE);
+    gMapHeader.regionMapSectionId = MAPSEC_ROUTE_117;
+    gSpecialVar_LastTalked = 5;
+    gStringVar4[0] = EOS;
+    RUN_OVERWORLD_SCRIPT(special ShowRouteNpcTalk;);
+    gMapHeader = saved;
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    WriteRouteNpcTalk(sExpected, pos.x, pos.y, 5, GetMainStoryIndex());
+    EXPECT(gStringVar4[0] != EOS);
+    EXPECT_EQ(StringCompare(gStringVar4, sExpected), 0);
+
+    EXPECT_EQ(Route117_EventScript_Woman[0], sPrefix[0]);
+    for (i = 0; i < 4; i++)
+        target |= Route117_EventScript_Woman[1 + i] << (8 * i);
+    EXPECT_EQ(target, (u32)Common_EventScript_GenericRouteNpcTalk);
 }
 
 TEST("NpcTalk: Every gym city's gym talk, in all three shapes, fits the message box")

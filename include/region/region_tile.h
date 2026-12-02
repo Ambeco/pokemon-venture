@@ -112,6 +112,18 @@ static inline bool32 IsSpecialLocationKindInsideCity(u32 kind)
 // Bit set of enum RegionTileFlags for a region-map cell.
 u32 GetRegionTileFlags(u32 x, u32 y);
 
+// Percent of a plain route tile's grass the cell spawns: 50 on a suburban tile, 100 elsewhere. Only the
+// plan of a generated route reads it; the hardcoded Emerald maps keep their own grass.
+u32 GetRegionTileGrassPercent(u32 x, u32 y);
+
+// County whose city is nearest the cell (Manhattan distance, ties to the lower county id), so a route NPC
+// can name a city. Asserts that some county has a city.
+u32 GetNearestCityCounty(u32 x, u32 y);
+
+// Cell of the outside-city special location with this MAPSEC, for maps named by one (Route 117). FALSE for
+// a plain route's MAPSEC, which no location has.
+bool32 FindSpecialLocationByMapSec(u32 mapSec, struct RegionTilePos *pos);
+
 // TRUE iff the county has population > 0.
 bool32 DoesCountyHaveCity(u32 countyId);
 

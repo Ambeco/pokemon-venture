@@ -384,6 +384,79 @@ TEST("RegionTile: Every route that reaches the capital's city is wholly suburban
     }
 }
 
+TEST("RegionTile: A suburban route tile spawns half the grass and every other tile all of it")
+{
+    u32 id, t, half = 0, full = 0;
+
+    for (id = 0; id < NUM_COUNTIES; id++)
+    {
+        for (t = 0; t < GetCountyRouteTileCount(id); t++)
+        {
+            struct RegionTilePos pos = GetCountyRouteTile(id, t);
+            u32 percent = GetRegionTileGrassPercent(pos.x, pos.y);
+
+            EXPECT_EQ(percent, IsTileSuburban(pos) ? 50 : 100);
+            half += percent == 50;
+            full += percent == 100;
+        }
+    }
+    EXPECT_GT(half, 0);
+    EXPECT_GT(full, 0);
+    EXPECT_EQ(GetRegionTileGrassPercent(GetCountyCityPos(GetCountyByStoryIdx(0)).x, GetCountyCityPos(GetCountyByStoryIdx(0)).y), 100);
+}
+
+TEST("RegionTile: The nearest city of a cell is a city no other city beats, and a city's own cell names its county")
+{
+    u32 id, x, y;
+
+    for (id = 0; id < NUM_COUNTIES; id++)
+    {
+        if (DoesCountyHaveCity(id))
+            EXPECT_EQ(GetNearestCityCounty(GetCountyCityPos(id).x, GetCountyCityPos(id).y), id);
+    }
+    for (y = 0; y < REGION_H; y += 2)
+    {
+        for (x = 0; x < REGION_W; x += 3)
+        {
+            u32 nearest = GetNearestCityCounty(x, y);
+            struct RegionTilePos best = GetCountyCityPos(nearest);
+            u32 bestDistance = abs((s32)best.x - (s32)x) + abs((s32)best.y - (s32)y);
+
+            EXPECT_EQ(DoesCountyHaveCity(nearest), TRUE);
+            for (id = 0; id < NUM_COUNTIES; id++)
+            {
+                struct RegionTilePos city;
+
+                if (!DoesCountyHaveCity(id))
+                    continue;
+                city = GetCountyCityPos(id);
+                EXPECT_LE(bestDistance, abs((s32)city.x - (s32)x) + abs((s32)city.y - (s32)y));
+            }
+        }
+    }
+}
+
+TEST("RegionTile: A route named by a special location's MAPSEC is found at that location, and a plain route is not")
+{
+    u32 id, i;
+    struct RegionTilePos pos;
+
+    for (id = 0; id < NUM_COUNTIES; id++)
+    {
+        for (i = 0; i < GetCountySpecialLocationCount(id); i++)
+        {
+            struct SpecialLocation s = GetCountySpecialLocation(id, i);
+
+            if (s.locationClass == LOCATION_CLASS_TOWN || s.locationClass == LOCATION_CLASS_ENCLAVE)
+                continue;
+            EXPECT_EQ(FindSpecialLocationByMapSec(s.mapSec, &pos), TRUE);
+            EXPECT_EQ(pos.x, s.pos.x);
+            EXPECT_EQ(pos.y, s.pos.y);
+        }
+    }
+    EXPECT_EQ(FindSpecialLocationByMapSec(MAPSEC_ROUTE_101, &pos), FALSE);
+}
+
 TEST("RegionTile: A county with no suburban city and no route to one is suburban only where a place says so")
 {
     u32 i;

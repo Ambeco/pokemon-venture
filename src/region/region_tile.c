@@ -1,4 +1,5 @@
 #include "global.h"
+#include "assertf.h"
 #include "constants/region_map_sections.h"
 #include "region_tile.h"
 #include "region_route.h"
@@ -219,6 +220,57 @@ u32 GetRegionTileFlags(u32 x, u32 y)
             flags |= TILE_SUBURBAN;
     }
     return flags;
+}
+
+u32 GetRegionTileGrassPercent(u32 x, u32 y)
+{
+    return (GetRegionTileFlags(x, y) & TILE_SUBURBAN) ? 50 : 100;
+}
+
+u32 GetNearestCityCounty(u32 x, u32 y)
+{
+    u32 id, best = NUM_COUNTIES, bestDistance = 0xFFFFFFFF;
+
+    for (id = 0; id < NUM_COUNTIES; id++)
+    {
+        struct RegionTilePos city;
+        u32 distance;
+
+        if (!DoesCountyHaveCity(id))
+            continue;
+        city = GetCountyCityPos(id);
+        distance = abs((s32)city.x - (s32)x) + abs((s32)city.y - (s32)y);
+        if (distance < bestDistance)
+        {
+            bestDistance = distance;
+            best = id;
+        }
+    }
+    assertf(best != NUM_COUNTIES, "no county has a city, so cell (%d, %d) has no nearest city; did you mean to generate a region with a city?", x, y)
+    {
+        return 0;
+    }
+    return best;
+}
+
+bool32 FindSpecialLocationByMapSec(u32 mapSec, struct RegionTilePos *pos)
+{
+    u32 id, i;
+
+    for (id = 0; id < NUM_COUNTIES; id++)
+    {
+        for (i = 0; i < GetCountyTiles(id)->numSpecials; i++)
+        {
+            const struct SpecialTile *special = &GetCountyTiles(id)->specials[i];
+
+            if (special->mapSec != mapSec || special->locationClass == LOCATION_CLASS_ENCLAVE
+             || IsSpecialLocationKindInsideCity(special->kind))
+                continue;
+            *pos = LocalTileToPos(id, GetSpecialLocalTile(id, i));
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 bool32 DoesCountyHaveCity(u32 countyId)

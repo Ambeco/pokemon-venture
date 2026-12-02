@@ -15,6 +15,7 @@
 #include "plot_stage.h"
 #include "region_city.h"
 #include "region_county.h"
+#include "region_route.h"
 #include "region_tile.h"
 #include "chapter.h"
 
@@ -28,7 +29,7 @@ struct TalkPool
 
 struct TutorialLine
 {
-    u32 role;
+    u32 topic;
     const u8 *line;
 };
 
@@ -79,17 +80,17 @@ static const struct TalkPool sThanksPool =
     {COMPOUND_STRING("Thanks to you, things are calmer in {HINT_CITY} these days."), COMPOUND_STRING("Everyone in {HINT_CITY} owes you one!")}
 };
 
-// How-to-play lines of vanilla's Oldale NPCs. Only the tutorial counties say them (IsNpcTalkTutorialCounty), by building role.
+// How-to-play lines of vanilla's Oldale NPCs, by topic. A topic's carrier (GetTutorialCarrier) says one of its lines.
 static const struct TutorialLine sTutorialLines[] =
 {
-    {BUILDING_HOUSE, COMPOUND_STRING("When a POKéMON battle starts, the one at the left of the list goes out first. Try switching around the order of your POKéMON. It could give you an advantage.")},
-    {BUILDING_HOUSE, COMPOUND_STRING("When POKéMON battle, they eventually level up and become stronger.")},
-    {BUILDING_HOUSE, COMPOUND_STRING("If the POKéMON with you become stronger, you'll be able to go farther away from here.")},
-    {BUILDING_MART, COMPOUND_STRING("If a POKéMON faints, it won't be able to battle. To prevent that, restore its HP with a POTION.")},
-    {BUILDING_POKEMON_CENTER, COMPOUND_STRING("That PC in the corner there is for any POKéMON TRAINER to use. You're welcome to use it, too.")},
-    {BUILDING_POKEMON_CENTER, COMPOUND_STRING("POKéMON CENTERS are great! You can use their services as much as you like, and it's all for free.")},
-    {0, COMPOUND_STRING("Wild POKéMON will jump out at you in tall grass. If you want to catch POKéMON, you have to go into the tall grass and search.")},
-    {0, COMPOUND_STRING("If POKéMON get tired, take them to a POKéMON CENTER.")},
+    {TUTORIAL_TOPIC_PARTY_ORDER, COMPOUND_STRING("When a POKéMON battle starts, the one at the left of the list goes out first. Try switching around the order of your POKéMON. It could give you an advantage.")},
+    {TUTORIAL_TOPIC_LEVELLING, COMPOUND_STRING("When POKéMON battle, they eventually level up and become stronger.")},
+    {TUTORIAL_TOPIC_LEVELLING, COMPOUND_STRING("If the POKéMON with you become stronger, you'll be able to go farther away from here.")},
+    {TUTORIAL_TOPIC_POTION, COMPOUND_STRING("If a POKéMON faints, it won't be able to battle. To prevent that, restore its HP with a POTION.")},
+    {TUTORIAL_TOPIC_PC, COMPOUND_STRING("That PC in the corner there is for any POKéMON TRAINER to use. You're welcome to use it, too.")},
+    {TUTORIAL_TOPIC_HEALING, COMPOUND_STRING("POKéMON CENTERS are great! You can use their services as much as you like, and it's all for free.")},
+    {TUTORIAL_TOPIC_GRASS, COMPOUND_STRING("Wild POKéMON will jump out at you in tall grass. If you want to catch POKéMON, you have to go into the tall grass and search.")},
+    {TUTORIAL_TOPIC_HEALING, COMPOUND_STRING("If POKéMON get tired, take them to a POKéMON CENTER.")},
 };
 
 // Which type beats a gym of this type. Unlisted types (none, mystery, stellar) have no gym.
@@ -171,42 +172,121 @@ const u8 *GetNpcRoleLine(u32 role, u32 pick)
     return sRolePools[GetRoleIndex(role)].lines[pick % size];
 }
 
-bool32 IsNpcTalkTutorialCounty(u32 county)
-{
-    return county == COUNTY_ID(1, 3) || county == COUNTY_ID(1, 2); // Littleroot, Oldale
-}
-
 u32 GetNpcTutorialLineCount(void)
 {
     return ARRAY_COUNT(sTutorialLines);
 }
 
-const u8 *GetNpcTutorialLine(u32 index, u32 *role)
+const u8 *GetNpcTutorialLine(u32 index, u32 *topic)
 {
     assertf(index < ARRAY_COUNT(sTutorialLines), "tutorial line %d >= %d", index, ARRAY_COUNT(sTutorialLines))
     {
         index = 0;
     }
-    *role = sTutorialLines[index].role;
+    *topic = sTutorialLines[index].topic;
     return sTutorialLines[index].line;
 }
 
-// The pick-th tutorial line of the role, or NULL when the role has none.
-static const u8 *PickTutorialLine(u32 role, u32 pick)
+// One topic per place, so every NPC there says it and no topic is left to a per-NPC hash. Counties are
+// those of story indices 0 to 2 (the first two routes of the game run start-second and second-third).
+struct TutorialCarrier GetTutorialCarrier(u32 topic)
+{
+    u32 start = GetCountyByStoryIdx(0), second = GetCountyByStoryIdx(1), third = GetCountyByStoryIdx(2);
+
+    switch (topic)
+    {
+    case TUTORIAL_TOPIC_GRASS:
+        return (struct TutorialCarrier){TRUE, start, second, 0};
+    case TUTORIAL_TOPIC_HEALING:
+        return (struct TutorialCarrier){TRUE, second, third, 0};
+    case TUTORIAL_TOPIC_POTION:
+        return (struct TutorialCarrier){FALSE, second, 0, BUILDING_MART};
+    case TUTORIAL_TOPIC_PARTY_ORDER:
+        return (struct TutorialCarrier){FALSE, start, 0, 0};
+    case TUTORIAL_TOPIC_LEVELLING:
+        return (struct TutorialCarrier){FALSE, second, 0, 0}; // outdoors: a generated second city need not have a house
+    case TUTORIAL_TOPIC_PC:
+        return (struct TutorialCarrier){FALSE, second, 0, BUILDING_POKEMON_CENTER};
+    }
+    assertf(FALSE, "tutorial topic %d has no carrier; did you mean to add it to GetTutorialCarrier?", topic)
+    {
+        return (struct TutorialCarrier){FALSE, start, 0, 0};
+    }
+    return (struct TutorialCarrier){FALSE, start, 0, 0};
+}
+
+// Tutorial talk lasts through main-story block 1 (the second tutorial chapter), then NPCs talk as everyone does.
+static bool32 IsTutorialPhase(u32 mainIndex)
+{
+    return (mainIndex >> 2) <= 1;
+}
+
+// The topic carried by the county's building of the role (0 outdoors), or NUM_TUTORIAL_TOPICS.
+static u32 GetBuildingTopic(u32 county, u32 role)
+{
+    u32 topic;
+
+    for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+    {
+        struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+
+        if (!carrier.isRoute && carrier.countyA == county && carrier.role == role)
+            return topic;
+    }
+    return NUM_TUTORIAL_TOPICS;
+}
+
+static bool32 IsCellOnRoute(u32 x, u32 y, u32 countyA, u32 countyB)
+{
+    u32 here = GetCountyFromRegionCell(x, y);
+    u32 there = here == countyA ? countyB : countyA;
+    u32 i;
+
+    if (here != countyA && here != countyB)
+        return FALSE;
+    for (i = 0; i < GetCountyRouteHalfTileCount(here, there); i++)
+    {
+        struct RegionTilePos pos = GetCountyRouteHalfTile(here, there, i);
+
+        if (pos.x == x && pos.y == y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The topic carried by the route the cell is on, or NUM_TUTORIAL_TOPICS.
+static u32 GetRouteTopic(u32 x, u32 y)
+{
+    u32 topic;
+
+    for (topic = 0; topic < NUM_TUTORIAL_TOPICS; topic++)
+    {
+        struct TutorialCarrier carrier = GetTutorialCarrier(topic);
+
+        if (carrier.isRoute && IsCellOnRoute(x, y, carrier.countyA, carrier.countyB))
+            return topic;
+    }
+    return NUM_TUTORIAL_TOPICS;
+}
+
+// The pick-th line of the topic.
+static const u8 *PickTutorialLine(u32 topic, u32 pick)
 {
     u32 i, n = 0;
 
     for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
-        n += sTutorialLines[i].role == role;
-    if (n == 0)
-        return NULL;
+        n += sTutorialLines[i].topic == topic;
+    assertf(n != 0, "tutorial topic %d has no line; did you mean to add one to sTutorialLines?", topic)
+    {
+        return sTutorialLines[0].line;
+    }
     pick %= n;
     for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
     {
-        if (sTutorialLines[i].role == role && pick-- == 0)
+        if (sTutorialLines[i].topic == topic && pick-- == 0)
             return sTutorialLines[i].line;
     }
-    return NULL;
+    return sTutorialLines[0].line;
 }
 
 u32 GetNpcThanksPoolSize(void)
@@ -307,15 +387,16 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
         return NPC_TALK_THEME;
     }
     h = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, county | (localId << 8) | (mainIndex << 16));
+    // Before thanks, so no NPC of a carrier place leaves its topic unsaid.
+    if (IsTutorialPhase(mainIndex) && GetBuildingTopic(county, role) != NUM_TUTORIAL_TOPICS)
+    {
+        WriteExpanded(dst, PickTutorialLine(GetBuildingTopic(county, role), h >> 8), county);
+        return NPC_TALK_TUTORIAL;
+    }
     if (h % 3 == 0 && IsCountyDoneWithArc(county, mainIndex)) // the cheap test first: this scans the main plot
     {
         WriteExpanded(dst, GetNpcThanksLine(h >> 8), county);
         return NPC_TALK_THANKS;
-    }
-    if (IsNpcTalkTutorialCounty(county) && PickTutorialLine(role, h >> 8) != NULL)
-    {
-        WriteExpanded(dst, PickTutorialLine(role, h >> 8), county);
-        return NPC_TALK_TUTORIAL;
     }
     if (role == BUILDING_GYM && GetCountyGymType(county) != TYPE_NONE)
     {
@@ -329,6 +410,43 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
     }
     WriteExpanded(dst, GetNpcThemeLine(GetCountyCityTheme(county), h >> 8), county);
     return NPC_TALK_THEME;
+}
+
+u32 WriteRouteNpcTalk(u8 *dst, u32 x, u32 y, u32 localId, u32 mainIndex)
+{
+    u32 routeCounty = GetCountyFromRegionCell(x, y);
+    u32 hintCounty = GetNearestCityCounty(x, y);
+    u32 poolCounty = DoesCountyHaveCity(routeCounty) ? routeCounty : hintCounty;
+    u32 topic = IsTutorialPhase(mainIndex) ? GetRouteTopic(x, y) : NUM_TUTORIAL_TOPICS;
+    // The cell joins the hash so two routes of one county do not talk alike.
+    u32 h = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, routeCounty | (localId << 8) | (mainIndex << 16) | (x << 23) | (y << 28));
+
+    if (topic != NUM_TUTORIAL_TOPICS)
+    {
+        WriteExpanded(dst, PickTutorialLine(topic, h >> 8), hintCounty);
+        return NPC_TALK_TUTORIAL;
+    }
+    if (h % 3 == 0 && IsCountyDoneWithArc(poolCounty, mainIndex))
+    {
+        WriteExpanded(dst, GetNpcThanksLine(h >> 8), hintCounty);
+        return NPC_TALK_THANKS;
+    }
+    WriteExpanded(dst, GetNpcThemeLine(GetCountyCityTheme(poolCounty), h >> 8), hintCounty);
+    return NPC_TALK_THEME;
+}
+
+// Script special: the talking NPC is gSpecialVar_LastTalked and the map's MAPSEC names an outside-city special
+// location (design_city_npcs.md, "Suburban routes"). Puts the text in gStringVar4; VAR_RESULT is always TRUE.
+void ShowRouteNpcTalk(void)
+{
+    struct RegionTilePos pos = {0, 0};
+
+    assertf(FindSpecialLocationByMapSec(gMapHeader.regionMapSectionId, &pos), "MAPSEC %d names no outside-city special location, so a route NPC there has no region tile; did you mean generic_npc_talk in a city, or to place a special location on this route?", gMapHeader.regionMapSectionId)
+    {
+        pos.x = pos.y = 0;
+    }
+    WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, gSpecialVar_LastTalked, GetMainStoryIndex());
+    gSpecialVar_Result = TRUE;
 }
 
 // Script special: VAR_0x8004 = the BuildingRole bit of the NPC's building (0 outdoors); the talking NPC is

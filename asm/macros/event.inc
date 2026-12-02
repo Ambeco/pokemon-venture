@@ -2962,3 +2962,8 @@
 	setvar VAR_0x8004, \role
 	goto Common_EventScript_GenericNpcTalk
 	.endm
+
+	@ A route NPC's talk (ShowRouteNpcTalk); the map must be named by an outside-city special location.
+	.macro generic_route_npc_talk
+	goto Common_EventScript_GenericRouteNpcTalk
+	.endm

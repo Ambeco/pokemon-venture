@@ -29,6 +29,20 @@ Common_EventScript_GenericNpcTalk::
 	release
 	end
 
+@ Route NPC talk (design_city_npcs.md, "Suburban routes"): the NPC's own script is
+@     generic_route_npc_talk
+@ on a map named by an outside-city special location (ShowRouteNpcTalk finds its region tile by the MAPSEC).
+Common_EventScript_GenericRouteNpcTalk::
+	lock
+	faceplayer
+	special ShowRouteNpcTalk
+	special ShowFieldMessageStringVar4
+	waitmessage
+	waitbuttonpress
+	closemessage
+	release
+	end
+
 @ Pokémon Center news NPC (design_city_npcs.md, "City planning"): the NPC's own script is
 @     goto Common_EventScript_PokemonCenterNews
 @ ShowPokemonCenterNews always has a text (generic lines are its fallback), so the NPC needs no text of its own.

@@ -647,6 +647,7 @@ gSpecials::
 	def_special ShowPokemonCenterNews
 	def_special IsCurrentChapterAvailable
 	def_special ShowGenericNpcTalk
+	def_special ShowRouteNpcTalk
 	def_special SceneBegin
 	def_special SceneNextStep
 	def_special SceneTakeAnswer

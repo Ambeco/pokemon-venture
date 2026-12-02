@@ -65,3 +65,6 @@ One line per item, roughly highest priority first. Delete an item when it is pai
 - Hinter bindings are literals (`chapter_hinter slot, beat, selector`) in the hand-edited city `scripts.inc` files (Lilycove, Rustboro, Dewford, Mauville, Slateport); a `numHinters` or chapter-slot change silently desyncs them and only the per-NPC talk tests in `test/pokemon_center_news.c` notice; each also repeats the same fall-through-to-`generic_npc_talk` block (one macro could hold it).
 - `tools/misc/vanilla_state_scan.py`: `main()` writes all three reports inline (`closure` nested in it), nothing tests the script, and its depth limit leaves 25 entry scripts' hints incomplete.
 - `documents/vanilla_state/` holds ~1.5 MB of generated output among the hand-written docs: decide whether to keep it there, move it, or generate it on demand.
+- `npc_talk.c` holds the pools, the tutorial carrier deal and the route-cell lookup in one file; the deal wants its own module.
+- `ShowRouteNpcTalk`/`FindSpecialLocationByMapSec`: a route NPC finds its tile only through a special location's MAPSEC (Route 117); there is no map-to-tile table.
+- `emerald_tiles.h`: `SpecialTile` initializer macros (`SPECIAL`, `LANDMARK`, `SUBURBAN_*`) multiply with every new per-place flag; positional fields.

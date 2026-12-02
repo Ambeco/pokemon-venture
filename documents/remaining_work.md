@@ -156,8 +156,11 @@
   - Building-role talk (fan club, name rater, school, bike shop, museum, ...) and generic NPC and sign texts need classifying by role and theme, which is this milestone's pool design.
   - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
 - Suburban route tiles (`design_region.md`, "Suburban route tiles"; `design_city_npcs.md`, "Suburban routes"):
-  - Add the per-place suburban flag, the derived tile flag, half grass on those tiles, and non-battling NPCs with generic talk on routes (`WriteGenericNpcTalk` asserts for cityless counties today).
-  - Deal the tutorial topics to suburban and town NPCs so every topic is reachable before the first gym on every seed, with a test; `sTutorialLines` covers the towns only. The unused vanilla text labels in `OldaleTown_*` `scripts.inc` may be deleted.
+  - Wire `GetRegionTileGrassPercent` into the generated route maps' grass, and make suburban tiles' NPCs non-battling (`TILE_SUBURBAN`; nothing reads either until route maps are generated, and the hardcoded Emerald maps keep their grass and trainers).
+  - Bind the route NPCs of generated maps to `generic_route_npc_talk`; today only Route 117's woman is bound, and `ShowRouteNpcTalk` finds its tile by the map's special-location MAPSEC (a plain route like Route 104 has none, so it asserts).
+  - Port Routes 101 to 103's tutorial NPCs to the topic deal: they keep their own scripts, so the grass and healing topics are said by route NPCs only in generated maps.
+  - Generate route houses (design_region.md, "Suburban route tiles"): nothing places a house on a route tile, so no house makes a tile suburban yet.
+  - Add the suburban glyph to the region dump if the dump should show it.
 - Extend the conversion tool to the unknown-role maps it reports (Game Corner, museum, battle tent, Devon Corp, harbor, department store, named houses) once their roles exist; its role mapping is by map-name suffix.
 - Routes: hint NPCs there; at map load for generated maps, bind hinters.
 - Done when: every arc state is hinted from every city through its Pokémon Center news NPC, and a seed sweep finds no city without a hint.

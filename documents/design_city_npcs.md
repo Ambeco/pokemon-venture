@@ -39,8 +39,8 @@ Where an entry is missing or an empty list, the NPC falls back to generic NPC te
 
 An NPC with no story text of its own calls `generic_npc_talk role` (`data/scripts/chapter_hinter.inc`; `role` is the `BuildingRole` bit of its building, 0 outdoors; `tools/misc/convert_generic_npc_talk.py` writes it, as the number plus a role comment), which runs the `ShowGenericNpcTalk` special (`npc_talk.h`). The special stores nothing: it picks a line by `IdentityHash(seed, NPC_SALT_TALK, county | localId << 8 | mainIndex << 16)`, with the local id from `gSpecialVar_LastTalked`, so an NPC says the same thing while the main-story-index holds and a different NPC, or a new story state, may say something else. A hinter's generic fallback is this script. In order:
 
+0. Tutorial talk (`GetTutorialCarrier`, below), before everything else so no NPC of a carrier place leaves its topic unsaid.
 1. Thank-you: once the main-story-index is past every beat the county hosts, one NPC in three says a thank-you.
-1b. Tutorial talk: in Littleroot and Oldale only (`IsNpcTalkTutorialCounty`; the counties that host the tutorial chapters), an NPC whose role has a how-to-play line (`sTutorialLines`: party order, levelling, Potions, free Center healing, the PC, tall grass) says one, so those lines never appear in a shuffled city. A test pins this. The tutorial NPCs of Routes 101 to 103 keep their own scripts (routes get no generic talk), so the route half is not covered.
 2. Gym talk: an NPC in a GYM (with a type) names the leader and type in one of three sentence shapes, then a tip for the type (`sGymTypeTips`: which types are strong against it).
 3. Building talk: an NPC in a building says a line from the pool of its role, except one in four, who uses the theme pool.
 4. Theme talk: an NPC outdoors says a line from the pool of the city's theme.
@@ -51,11 +51,22 @@ Pools are C strings (the test build cannot link script text), expanded through `
 
 ## Suburban routes
 
-NPCs on suburban route tiles (`design_region.md`, "Suburban route tiles") never battle: each says generic talk, and in the tutorial region tutorial talk. They use the route's county for the line pool (a route has no city, so `{HINT_CITY}` names the nearest city of the route). Routes outside the suburbs keep their trainers. Route NPCs therefore also run `generic_npc_talk`, which today asserts for a cityless county (`WriteGenericNpcTalk`), so that needs a route variant first.
+NPCs on suburban route tiles (`design_region.md`, "Suburban route tiles") never battle: each says generic talk, and in the tutorial region tutorial talk. They use the route's county for the line pool (the nearest city's county when the route's county has no city) and `{HINT_CITY}` names the nearest city to the NPC's tile (`WriteRouteNpcTalk`, `GetNearestCityCounty`). Routes outside the suburbs keep their trainers. A route NPC runs `generic_route_npc_talk` (script `Common_EventScript_GenericRouteNpcTalk`, special `ShowRouteNpcTalk`), which finds its tile from the map's MAPSEC through `FindSpecialLocationByMapSec`, so only a map named by an outside-city special location (Route 117) can be bound today. A route NPC says thank-you or theme talk only (no building, no gym).
+
+### Tutorial topics
+
+The how-to-play lines (`sTutorialLines`, the vanilla Oldale NPCs' texts) are dealt to places by topic, not hashed per NPC, which could leave a topic unsaid. Each topic has one fixed carrier (`GetTutorialCarrier`, a pure function of the counties of story indices 0 to 2), and every NPC at the carrier says one of the topic's lines while the main-story-index is in blocks 0 or 1 (`IsTutorialPhase`); afterwards they talk like everyone else, so the lines never appear in a shuffled city. The carriers put each topic where its object is:
+
+- tall grass and catching: the route between the start county and the second city;
+- healing at a Center: the route between the second city and the third county;
+- Potions: the second city's Mart; the PC: its Pokémon Center;
+- party order: the start county outdoors; levelling: the second city outdoors (a generated second city need not have a house).
+
+A test walks every seed and requires every topic to be said before the first gym (carrier counties no later than the first gym's story index).
 
 ## Open questions
 
-- Which suburban NPCs say tutorial talk after generation. Suggested: deal the tutorial topics to NPC slots rather than hashing per NPC, since independent hashes can leave a topic unsaid. Take the topics in the order the player needs them (tall grass and catching, then healing at a Center, Potions, party order, levelling, the PC), give each topic one fixed carrier in the order the player meets NPCs (first route, then the second city, then the second route), and put a topic where its object is: the grass line on the first suburban tile next to grass, the Center line on the route end that touches the Center's city, the Mart and Potion line in the Mart. A test then walks every seed and requires every topic to be reachable before the first gym. Tutorial lines revert to generic ones once the main-story-index passes block 1.
+- Tutorial topics are dealt to whole places, so every NPC of a carrier place repeats its topic; dealing to individual NPC slots (for variety) needs the generated NPC lists of a place.
 
 - Talking points for named buildings and per gym type, with parameterized city and leader names, are not all written; every role and theme the special can reach needs a pool.
 - Whether towns get a Mart and the daily trader generation are open in `design_pokemon.md`, "Shops and trading".
