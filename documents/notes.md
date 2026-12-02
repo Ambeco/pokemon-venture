@@ -88,6 +88,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-01 20:02: reviewed through `8e1397f6b4` (from `c2b9a518ee`; stepper merge, no findings); no doc judged too big; tech_debt.md `SCENE_STAGE` fit check paid off (compile-time bit-field assert in `scene.h`); remaining_work.md unchanged.
 - 2026-12-02 04:05: reviewed through `3cc2324fd0` (from `37bdee8357`; tutorial talk, suburban tiles, route NPC talk); 1 nit fixed (cached `GetBuildingTopic`); tech_debt.md +1 (route talk hash packing overlap); remaining_work.md unchanged.
 - 2026-12-02 08:06: reviewed through `e436e49504` (from `3cc2324fd0`; only a cleanup commit, so no review; no running session in the folder to announce to); no doc judged too big (design_story.md 45 KB, remaining_work.md 36 KB); tech_debt.md `city_hinters.c` scope paid off (split out `main_beats.c` and `pokemon_center_news.c`), 2 paths updated; remaining_work.md unchanged.
+- 2026-12-02 12:07: reviewed through `5bf48a0d33` (from `e436e49504`; news split, no bugs; unused includes cut from `city_hinters.c`; no running session in the folder to announce to); tech_debt.md +2 (main-beat hint writer still in `city_hinters.c`, news tests still in its test file); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
