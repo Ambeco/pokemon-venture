@@ -1,6 +1,7 @@
 #include "global.h"
 #include "constants/region_map_sections.h"
 #include "test/test.h"
+#include "test/seed_sweep.h"
 #include "region_tile.h"
 #include "region_route.h"
 
@@ -111,6 +112,7 @@ TEST("RegionTile: Special locations are distinct tiles, and a route tile is shar
             struct RegionTilePos pos = GetCountyRouteTile(id, i);
             u32 flags = GetRegionTileFlags(pos.x, pos.y);
 
+            flags &= ~TILE_SUBURBAN;
             EXPECT(flags == TILE_ROUTE || flags == (TILE_ROUTE | TILE_SPECIAL));
         }
     }
@@ -216,7 +218,7 @@ TEST("RegionTile: A pitstop sits on a free route tile; every county with locatio
             enclaves += s.locationClass == LOCATION_CLASS_ENCLAVE;
             EXPECT_EQ(IsSpecialLocationKindInsideCity(s.kind), s.locationClass == LOCATION_CLASS_TOWN);
             if (s.locationClass == LOCATION_CLASS_PITSTOP)
-                EXPECT_EQ(GetRegionTileFlags(s.pos.x, s.pos.y), TILE_ROUTE | TILE_SPECIAL);
+                EXPECT_EQ(GetRegionTileFlags(s.pos.x, s.pos.y) & ~TILE_SUBURBAN, TILE_ROUTE | TILE_SPECIAL);
             if (s.locationClass == LOCATION_CLASS_ENCLAVE)
                 EXPECT_EQ(GetRegionTileFlags(s.pos.x, s.pos.y), TILE_SPECIAL);
         }
@@ -238,4 +240,176 @@ TEST("RegionTile: Only landmarks and flagged enclaves are on the map")
     EXPECT_EQ(IsLocationOnMap(&(struct SpecialLocation){.locationClass = LOCATION_CLASS_PITSTOP}), FALSE);
     EXPECT_EQ(IsLocationOnMap(&(struct SpecialLocation){.locationClass = LOCATION_CLASS_ENCLAVE}), FALSE);
     EXPECT_EQ(IsLocationOnMap(&(struct SpecialLocation){.locationClass = LOCATION_CLASS_ENCLAVE, .enclaveOnMap = TRUE}), TRUE);
+}
+
+// Each seed reads every route tile of every county, so these tests take a few seeds, not the full sweep.
+#define HEAVY_SWEEP_COUNT 3
+
+static bool32 IsTileSuburban(struct RegionTilePos pos)
+{
+    return (GetRegionTileFlags(pos.x, pos.y) & TILE_SUBURBAN) != 0;
+}
+
+// TRUE iff every tile of both halves of the route between a and b, and nothing less, is suburban.
+static bool32 IsWholeRouteSuburban(u32 a, u32 b)
+{
+    u32 i;
+
+    for (i = 0; i < GetCountyRouteHalfTileCount(a, b); i++)
+    {
+        if (!IsTileSuburban(GetCountyRouteHalfTile(a, b, i)))
+            return FALSE;
+    }
+    for (i = 0; i < GetCountyRouteHalfTileCount(b, a); i++)
+    {
+        if (!IsTileSuburban(GetCountyRouteHalfTile(b, a, i)))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static bool32 DoesPlaceCarrySuburbanTile(u32 county, struct RegionTilePos pos)
+{
+    u32 i;
+
+    for (i = 0; i < GetCountySpecialLocationCount(county); i++)
+    {
+        struct SpecialLocation s = GetCountySpecialLocation(county, i);
+
+        if (s.suburban && s.pos.x == pos.x && s.pos.y == pos.y)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("RegionTile: A suburban tile is a route tile")
+{
+    u32 i;
+
+    for (i = 0; i < HEAVY_SWEEP_COUNT; i++)
+    {
+        SetSweepIdentity(i);
+        u32 id;
+
+        for (id = 0; id < NUM_COUNTIES; id++)
+        {
+            u32 left, top, right, bottom, x, y;
+
+            GetCountyRegionBounds(id, &left, &top, &right, &bottom);
+            for (y = top; y <= bottom; y++)
+            {
+                for (x = left; x <= right; x++)
+                {
+                    u32 flags = GetRegionTileFlags(x, y);
+
+                    if (flags & TILE_SUBURBAN)
+                        EXPECT(flags & TILE_ROUTE);
+                }
+            }
+        }
+    }
+}
+
+TEST("RegionTile: A suburban place marks its own tile; a pool entry keeps the flag; towns and enclaves have none")
+{
+    u32 i, j, seed, id, suburbanPlaces = 0;
+
+    FOR_EACH_SWEEP_SEED(i, seed)
+    {
+        for (id = 0; id < NUM_COUNTIES; id++)
+        {
+            for (j = 0; j < GetCountySpecialLocationCount(id); j++)
+            {
+                struct SpecialLocation s = GetCountySpecialLocation(id, j);
+
+                if (s.locationClass == LOCATION_CLASS_TOWN || s.locationClass == LOCATION_CLASS_ENCLAVE)
+                    EXPECT_EQ(s.suburban, FALSE);
+                if (s.suburban)
+                {
+                    EXPECT(IsTileSuburban(s.pos));
+                    suburbanPlaces++;
+                }
+            }
+        }
+    }
+    EXPECT_GT(suburbanPlaces, 0);
+    for (i = 0; i < GetPitstopPoolCount(); i++)
+    {
+        struct SpecialLocation s = GetPitstopPoolEntry(i);
+
+        // Roadside buildings are suburban, caves, forests and ruins are not.
+        EXPECT_EQ(s.suburban != 0, s.kind == ROUTE_LOCATION_ROADSIDE_BUILDING);
+    }
+}
+
+TEST("RegionTile: The routes through the second city, the first two routes of the game, are wholly suburban")
+{
+    u32 i, seed;
+
+    FOR_EACH_SWEEP_SEED(i, seed)
+    {
+        u32 start = GetCountyByStoryIdx(0), second = GetCountyByStoryIdx(1), third = GetCountyByStoryIdx(2);
+
+        EXPECT(DoCountiesHaveRoute(start, second));
+        EXPECT(DoCountiesHaveRoute(second, third));
+        EXPECT(IsWholeRouteSuburban(start, second));
+        EXPECT(IsWholeRouteSuburban(second, third));
+    }
+}
+
+TEST("RegionTile: Every route that reaches the capital's city is wholly suburban, and so are its own roads")
+{
+    u32 i, seed;
+
+    FOR_EACH_SWEEP_SEED(i, seed)
+    {
+        u32 capital = GetRegionHeader()->capital, n, s;
+
+        for (n = 0; n < NUM_COUNTIES; n++)
+        {
+            struct RegionTilePos posCapital, posOther;
+
+            if (!DoCountiesHaveRoute(capital, n) || !GetCountyPairRouteEndpoints(capital, n, &posCapital, &posOther))
+                continue;
+            if (posCapital.x == GetCountyCityPos(capital).x && posCapital.y == GetCountyCityPos(capital).y)
+                EXPECT(IsWholeRouteSuburban(capital, n));
+        }
+        for (s = 0; s < GetCountySpecialLocationCount(capital); s++)
+        {
+            u32 t;
+
+            for (t = 0; t < GetCountyIntraRouteTileCount(capital, s); t++)
+                EXPECT(IsTileSuburban(GetCountyIntraRouteTile(capital, s, t)));
+        }
+    }
+}
+
+TEST("RegionTile: A county with no suburban city and no route to one is suburban only where a place says so")
+{
+    u32 i;
+
+    for (i = 0; i < HEAVY_SWEEP_COUNT; i++)
+    {
+        SetSweepIdentity(i);
+        u32 id, n, t;
+
+        for (id = 0; id < NUM_COUNTIES; id++)
+        {
+            bool32 near = id == GetRegionHeader()->capital || GetCountyHeader(id)->storyIdx == 1;
+
+            for (n = 0; n < NUM_COUNTIES; n++)
+            {
+                if (DoCountiesHaveRoute(id, n))
+                    near |= n == GetRegionHeader()->capital || GetCountyHeader(n)->storyIdx == 1;
+            }
+            if (near)
+                continue;
+            for (t = 0; t < GetCountyRouteTileCount(id); t++)
+            {
+                struct RegionTilePos pos = GetCountyRouteTile(id, t);
+
+                EXPECT_EQ(IsTileSuburban(pos), DoesPlaceCarrySuburbanTile(id, pos));
+            }
+        }
+    }
 }

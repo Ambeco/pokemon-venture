@@ -141,9 +141,11 @@ So gym order does not have to follow county-story-index, and the story can circl
 
 A route region tile is suburban (a flag derived on demand from the plan, stored nowhere) when any of these holds:
 
-- a house, a city location or a suburban special location (above) is placed on it;
-- it belongs to a route that touches the second city (story index 1), which always includes the first two routes of the game;
-- it belongs to a route that touches the capital.
+- a suburban special location (above) is placed on it (`TILE_SUBURBAN`, `GetRegionTileFlags`; the flag is `SpecialLocation.suburban`, carried by pool entries too). Houses and city locations never sit on a route tile (a city tile is no route tile), so they set nothing here;
+- it belongs to a route that ends at the second city (story index 1), which always includes the first two routes of the game;
+- it belongs to a route that ends at the capital's city.
+
+A route "ends at" a city when the pair's endpoint on that side is the city tile, and "belongs to" it by either half or by an intra-county road of that city's county (with that county's routed outside-city places), whichever route owns a run they share. A route to a county's special location instead of its city does not count.
 
 A suburban tile spawns half the grass of a normal route tile, and its NPCs give generic talk (or tutorial talk, see `design_city_npcs.md`, "Suburban routes") instead of battling. So the first routes and the roads around the capital read as inhabited, and the player meets no trainer before the starter fight and the first battles the story gives.
 

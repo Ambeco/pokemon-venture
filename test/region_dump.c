@@ -142,7 +142,7 @@ TEST("RegionDump: Map glyph counts match the tile accessors")
         for (i = 0; i < GetCountyRouteTileCount(id); i++)
         {
             struct RegionTilePos pos = GetCountyRouteTile(id, i);
-            expectRoutes += GetRegionTileFlags(pos.x, pos.y) == TILE_ROUTE;
+            expectRoutes += (GetRegionTileFlags(pos.x, pos.y) & ~TILE_SUBURBAN) == TILE_ROUTE;
         }
     }
     EXPECT_EQ(cities, expectCities);

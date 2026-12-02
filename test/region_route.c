@@ -566,7 +566,7 @@ TEST("RegionRoute: Every plain route tile has one owner that covers it, and othe
         {
             for (x = 0; x < REGION_W; x++)
             {
-                u32 flags = GetRegionTileFlags(x, y);
+                u32 flags = GetRegionTileFlags(x, y) & ~TILE_SUBURBAN;
                 u32 id = GetRegionTileRouteId(x, y);
                 struct RegionTilePos pos = {x, y};
                 u32 only = 0;

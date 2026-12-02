@@ -120,6 +120,83 @@ static u32 GetSpecialLocalTile(u32 countyId, u32 index)
         ? GetPitstopLocalTile(countyId, index) : tiles->specials[index].tile;
 }
 
+// The second city (story index 1) and the capital's city are the suburban cities.
+static bool32 IsSuburbanCityCounty(u32 countyId)
+{
+    return DoesCountyHaveCity(countyId)
+        && (GetCountyHeader(countyId)->storyIdx == 1 || countyId == GetRegionHeader()->capital);
+}
+
+static bool32 IsPosCityOfCounty(u32 countyId, struct RegionTilePos pos)
+{
+    struct RegionTilePos city;
+
+    if (!DoesCountyHaveCity(countyId))
+        return FALSE;
+    city = GetCountyCityPos(countyId);
+    return city.x == pos.x && city.y == pos.y;
+}
+
+// TRUE iff the route between two counties ends at a suburban city.
+static bool32 DoesRouteReachSuburbanCity(u32 countyA, u32 countyB)
+{
+    struct RegionTilePos posA, posB;
+
+    if (!GetCountyPairRouteEndpoints(countyA, countyB, &posA, &posB))
+        return FALSE;
+    return (IsSuburbanCityCounty(countyA) && IsPosCityOfCounty(countyA, posA))
+        || (IsSuburbanCityCounty(countyB) && IsPosCityOfCounty(countyB, posB));
+}
+
+static bool32 IsRoutedOutsideCityPlace(const struct SpecialTile *special)
+{
+    return special->locationClass != LOCATION_CLASS_PITSTOP && special->locationClass != LOCATION_CLASS_ENCLAVE
+        && !IsSpecialLocationKindInsideCity(special->kind);
+}
+
+// Houses and city locations never sit on a route tile (the city tile is no route tile), so only a
+// suburban place and the two suburban cities' routes can set it. A route is suburban over both
+// halves and every intra-county road of a suburban city's county, whichever route owns a shared run.
+static bool32 IsRouteTileSuburban(u32 countyId, u32 tile, u32 x, u32 y)
+{
+    const struct CountyTiles *tiles = GetCountyTiles(countyId);
+    u32 neighbor, i, j;
+
+    for (i = 0; i < tiles->numSpecials; i++)
+    {
+        if (tiles->specials[i].suburban && GetSpecialLocalTile(countyId, i) == tile)
+            return TRUE;
+    }
+    for (neighbor = 0; neighbor < NUM_COUNTIES; neighbor++)
+    {
+        if (!DoCountiesHaveRoute(countyId, neighbor))
+            continue;
+        for (j = 0; j < GetCountyRouteHalfTileCount(countyId, neighbor); j++)
+        {
+            struct RegionTilePos pos = GetCountyRouteHalfTile(countyId, neighbor, j);
+
+            // The endpoint scan is dearer than the tile match, so it comes second.
+            if (pos.x == x && pos.y == y && DoesRouteReachSuburbanCity(countyId, neighbor))
+                return TRUE;
+        }
+    }
+    if (!IsSuburbanCityCounty(countyId))
+        return FALSE;
+    for (i = 0; i < tiles->numSpecials; i++)
+    {
+        if (IsRoutedOutsideCityPlace(&tiles->specials[i]) && tiles->specials[i].tile == tile)
+            return TRUE;
+        for (j = 0; j < GetCountyIntraRouteTileCount(countyId, i); j++)
+        {
+            struct RegionTilePos pos = GetCountyIntraRouteTile(countyId, i, j);
+
+            if (pos.x == x && pos.y == y)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 u32 GetRegionTileFlags(u32 x, u32 y)
 {
     u32 countyId = GetCountyFromRegionCell(x, y);
@@ -136,7 +213,11 @@ u32 GetRegionTileFlags(u32 x, u32 y)
             flags |= TILE_SPECIAL;
     }
     if (GetCountyRouteMask(countyId) & (1u << tile))
+    {
         flags |= TILE_ROUTE;
+        if (IsRouteTileSuburban(countyId, tile, x, y))
+            flags |= TILE_SUBURBAN;
+    }
     return flags;
 }
 
@@ -173,6 +254,7 @@ struct SpecialLocation GetCountySpecialLocation(u32 countyId, u32 index)
     location.kind = tiles->specials[index].kind;
     location.locationClass = tiles->specials[index].locationClass;
     location.enclaveOnMap = tiles->specials[index].enclaveOnMap;
+    location.suburban = tiles->specials[index].suburban;
     return location;
 }
 
@@ -215,6 +297,7 @@ struct SpecialLocation GetPitstopPoolEntry(u32 poolIndex)
             location.mapSec = special->mapSec;
             location.kind = special->kind;
             location.locationClass = LOCATION_CLASS_PITSTOP;
+            location.suburban = special->suburban;
             return location;
         }
     }

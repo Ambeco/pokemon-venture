@@ -11,7 +11,9 @@
  * their county, because a county is generated from its own header and its neighbors' headers only.
  *
  * Roles are not exclusive, so GetRegionTileFlags() returns a bit set. A special location inside a
- * city shares the city's tile (TILE_CITY | TILE_SPECIAL). A special location outside a city is
+ * city shares the city's tile (TILE_CITY | TILE_SPECIAL). TILE_SUBURBAN is derived on demand: a route
+ * tile with a suburban place on it, or on a route that reaches the second city or the capital's city
+ * (including the intra-county roads and routed places of those two counties). A special location outside a city is
  * itself a route tile (TILE_ROUTE | TILE_SPECIAL), counted by GetCountyRouteTileCount(), so the
  * route reaches it without a gap. Which of the two a location is follows from its kind alone
  * (IsSpecialLocationKindInsideCity). A tile with no flags is empty (sea, mountain, unused).
@@ -31,6 +33,7 @@ enum RegionTileFlags
     TILE_CITY    = 1 << 0,
     TILE_SPECIAL = 1 << 1,
     TILE_ROUTE   = 1 << 2,
+    TILE_SUBURBAN = 1 << 3, // derived, always with TILE_ROUTE (design_region.md, "Suburban route tiles")
 };
 
 struct RegionTilePos
@@ -92,6 +95,7 @@ struct SpecialLocation
     u8 kind; // enum RouteLocationKind or enum TownLocationKind
     u8 locationClass; // enum LocationClass
     u8 enclaveOnMap; // enclaves only: shown on the region map once unlocked
+    u8 suburban; // a routed place or pitstop that makes its route tile suburban; never set on towns or enclaves
 };
 
 static inline bool32 IsLocationOnMap(const struct SpecialLocation *location)
