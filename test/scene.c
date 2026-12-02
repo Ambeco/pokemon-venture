@@ -980,26 +980,39 @@ TEST("Scene: ask_choice runs only the last branch when the cursor is moved down 
 
 // Std_ObtainItem never returns under the headless overworld tests (probably showitemdescription or the fanfare wait
 // without a VBlank), so a give scene is stepped from C, standing in for the driver: the item is not really added
-// (a script does that); `received` is what the std script leaves in VAR_0x8007.
-static void StepGiveSceneByHand(const struct Scene *scene, bool32 received, u32 *givenItem, u32 *givenQuantity)
+// (a script does that); `received` is what the std script leaves in VAR_0x8007. A battle step is counted and
+// treated as won (headless tests cannot run one); a question is answered `yes`.
+struct SceneStepResult
+{
+    u32 givenItem;
+    u32 givenQuantity;
+    u32 numBattles;
+};
+
+static void StepSceneByHand(const struct Scene *scene, bool32 yes, bool32 received, struct SceneStepResult *out)
 {
     u32 i;
 
+    memset(out, 0, sizeof(*out));
     SceneBeginScene(scene);
     for (i = 0; i < 50; i++)
     {
         SceneNextStep();
         if (gSpecialVar_Result == SCENE_RESULT_GIVE)
         {
-            *givenItem = gSpecialVar_0x8000;
-            *givenQuantity = gSpecialVar_0x8001;
+            out->givenItem = gSpecialVar_0x8000;
+            out->givenQuantity = gSpecialVar_0x8001;
             gSpecialVar_0x8007 = received;
             SceneTakeAnswer();
         }
         else if (gSpecialVar_Result == SCENE_RESULT_ASK_YES_NO)
         {
-            gSpecialVar_Result = TRUE; // yes
+            gSpecialVar_Result = yes;
             SceneTakeAnswer();
+        }
+        else if (gSpecialVar_Result == SCENE_RESULT_BATTLE)
+        {
+            out->numBattles++;
         }
         else if (gSpecialVar_Result == SCENE_RESULT_END)
         {
@@ -1007,6 +1020,15 @@ static void StepGiveSceneByHand(const struct Scene *scene, bool32 received, u32 
         }
     }
     EXPECT(FALSE); // the scene never ended
+}
+
+static void StepGiveSceneByHand(const struct Scene *scene, bool32 received, u32 *givenItem, u32 *givenQuantity)
+{
+    struct SceneStepResult result;
+
+    StepSceneByHand(scene, TRUE, received, &result);
+    *givenItem = result.givenItem;
+    *givenQuantity = result.givenQuantity;
 }
 
 static const struct SceneStep sGiveSteps[] =
@@ -1132,31 +1154,11 @@ extern const u8 MossdeepCity_House3_Text_DontYouLikeToFish[];
 // question, `received` is what the give leaves in VAR_0x8007. Returns what the give asked for in the out params, 0 if it never did.
 static void StepGiveScene(u32 sceneId, bool32 yes, bool32 received, u32 *givenItem, u32 *givenQuantity)
 {
-    u32 i;
+    struct SceneStepResult result;
 
-    *givenItem = *givenQuantity = 0;
-    SceneBeginScene(GetScene(sceneId));
-    for (i = 0; i < 50; i++)
-    {
-        SceneNextStep();
-        if (gSpecialVar_Result == SCENE_RESULT_GIVE)
-        {
-            *givenItem = gSpecialVar_0x8000;
-            *givenQuantity = gSpecialVar_0x8001;
-            gSpecialVar_0x8007 = received;
-            SceneTakeAnswer();
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_ASK_YES_NO)
-        {
-            gSpecialVar_Result = yes;
-            SceneTakeAnswer();
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_END)
-        {
-            return;
-        }
-    }
-    EXPECT(FALSE); // the scene never ended
+    StepSceneByHand(GetScene(sceneId), yes, received, &result);
+    *givenItem = result.givenItem;
+    *givenQuantity = result.givenQuantity;
 }
 
 TEST("Scene: Mossdeep's Super Rod scene gives the rod on yes, sets the flag and the chapter stage, and says the last line")
@@ -1306,29 +1308,11 @@ extern const u8 Route119_Text_BrendanExplainFly[];
 // leaves `received` in VAR_0x8007, and the number of battle steps seen and the last given item are returned.
 static void StepRivalScene(u32 sceneId, bool32 received, u32 *numBattles, u32 *givenItem)
 {
-    u32 i;
+    struct SceneStepResult result;
 
-    *numBattles = *givenItem = 0;
-    SceneBeginScene(GetScene(sceneId));
-    for (i = 0; i < 50; i++)
-    {
-        SceneNextStep();
-        if (gSpecialVar_Result == SCENE_RESULT_GIVE)
-        {
-            *givenItem = gSpecialVar_0x8000;
-            gSpecialVar_0x8007 = received;
-            SceneTakeAnswer();
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_BATTLE)
-        {
-            (*numBattles)++;
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_END)
-        {
-            return;
-        }
-    }
-    EXPECT(FALSE); // the scene never ended
+    StepSceneByHand(GetScene(sceneId), TRUE, received, &result);
+    *numBattles = result.numBattles;
+    *givenItem = result.givenItem;
 }
 
 TEST("Scene: Route 110's rival scenes say the challenge, fight the Route 110 rival and advance the rival slot only")
@@ -1471,28 +1455,10 @@ extern const u8 LilycoveCity_Text_BrendanNoConfidence[];
 // Steps a one-question rival scene (Lilycove, Route 104, Rustboro) by hand, answering `yes` (the battle counts as won).
 static void StepYesNoRivalScene(u32 sceneId, bool32 yes, u32 *numBattles)
 {
-    u32 i;
+    struct SceneStepResult result;
 
-    *numBattles = 0;
-    SceneBeginScene(GetScene(sceneId));
-    for (i = 0; i < 50; i++)
-    {
-        SceneNextStep();
-        if (gSpecialVar_Result == SCENE_RESULT_ASK_YES_NO)
-        {
-            gSpecialVar_Result = yes;
-            SceneTakeAnswer();
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_BATTLE)
-        {
-            (*numBattles)++;
-        }
-        else if (gSpecialVar_Result == SCENE_RESULT_END)
-        {
-            return;
-        }
-    }
-    EXPECT(FALSE); // the scene never ended
+    StepSceneByHand(GetScene(sceneId), yes, TRUE, &result);
+    *numBattles = result.numBattles;
 }
 
 TEST("Scene: Lilycove's rival scenes on yes fight the Lilycove rival, say he is going home and advance slot 2 to stage 1")
