@@ -68,3 +68,4 @@ One line per item, roughly highest priority first. Delete an item when it is pai
 - `npc_talk.c` holds the pools, the tutorial carrier deal and the route-cell lookup in one file; the deal wants its own module.
 - `ShowRouteNpcTalk`/`FindSpecialLocationByMapSec`: a route NPC finds its tile only through a special location's MAPSEC (Route 117); there is no map-to-tile table.
 - `emerald_tiles.h`: `SpecialTile` initializer macros (`SPECIAL`, `LANDMARK`, `SUBURBAN_*`) multiply with every new per-place flag; positional fields.
+- `WriteRouteNpcTalk`: the hash input packs county, localId, mainIndex, x and y by shifts (`x << 23 | y << 28`) that overlap once x >= 32, y >= 16 or mainIndex >= 128; hash the fields separately.

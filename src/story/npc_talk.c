@@ -379,7 +379,7 @@ static void WriteGymTalk(u8 *dst, u32 county, u32 pick)
 
 u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainIndex)
 {
-    u32 h;
+    u32 h, topic;
 
     assertf(DoesCountyHaveCity(county), "county %d has no city, so no NPC there has generic talk; did you mean a city's county?", county)
     {
@@ -387,10 +387,11 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
         return NPC_TALK_THEME;
     }
     h = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, county | (localId << 8) | (mainIndex << 16));
+    topic = IsTutorialPhase(mainIndex) ? GetBuildingTopic(county, role) : NUM_TUTORIAL_TOPICS;
     // Before thanks, so no NPC of a carrier place leaves its topic unsaid.
-    if (IsTutorialPhase(mainIndex) && GetBuildingTopic(county, role) != NUM_TUTORIAL_TOPICS)
+    if (topic != NUM_TUTORIAL_TOPICS)
     {
-        WriteExpanded(dst, PickTutorialLine(GetBuildingTopic(county, role), h >> 8), county);
+        WriteExpanded(dst, PickTutorialLine(topic, h >> 8), county);
         return NPC_TALK_TUTORIAL;
     }
     if (h % 3 == 0 && IsCountyDoneWithArc(county, mainIndex)) // the cheap test first: this scans the main plot

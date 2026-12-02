@@ -86,6 +86,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-01 12:10: reviewed through `9b0f01139e` (from `edf6d7e015`; SceneAnchor refactor, no findings); no doc judged too big; tech_debt.md test-only chapter helpers paid off (moved to `test/chapter_helpers.c`); remaining_work.md unchanged.
 - 2026-12-01 16:05: reviewed through `c2b9a518ee` (from `9b0f01139e`; chapter helper move, no findings); no doc judged too big; tech_debt.md duplicate scene steppers paid off (shared `StepSceneByHand` in `test/scene.c`); remaining_work.md unchanged.
 - 2026-12-01 20:02: reviewed through `8e1397f6b4` (from `c2b9a518ee`; stepper merge, no findings); no doc judged too big; tech_debt.md `SCENE_STAGE` fit check paid off (compile-time bit-field assert in `scene.h`); remaining_work.md unchanged.
+- 2026-12-02 04:05: reviewed through `3cc2324fd0` (from `37bdee8357`; tutorial talk, suburban tiles, route NPC talk); 1 nit fixed (cached `GetBuildingTopic`); tech_debt.md +1 (route talk hash packing overlap); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
