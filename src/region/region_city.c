@@ -1,5 +1,8 @@
 #include "global.h"
+#include "constants/characters.h"
 #include "constants/opponents.h"
+#include "data.h"
+#include "string_util.h"
 #include "region_city.h"
 #include "region_map.h"
 #include "region_tile.h"
@@ -40,6 +43,15 @@ u16 GetCountyGymLeader(u32 countyId)
 {
     AGB_ASSERT(GetCountyGymOrdinal(countyId) != 0);
     return sEmeraldCities[countyId].gymLeader;
+}
+
+// Reads the normal-difficulty table (a hint has no business depending on the difficulty var). The copy is
+// bounded to the name field because the test build's gTrainers is a tiny stand-in, so real ids read junk.
+u8 *WriteGymLeaderName(u8 *dst, u32 county)
+{
+    StringCopyN(dst, gTrainers[DIFFICULTY_NORMAL][GetCountyGymLeader(county)].trainerName, TRAINER_NAME_LENGTH + 1);
+    dst[TRAINER_NAME_LENGTH] = EOS;
+    return dst + StringLength(dst);
 }
 
 const u8 *GetCountyCityName(u32 countyId)

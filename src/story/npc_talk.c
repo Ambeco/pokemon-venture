@@ -7,7 +7,7 @@
 #include "battle_main.h"
 #include "constants/pokemon.h"
 #include "constants/identity_salts.h"
-#include "city_hinters.h"
+#include "main_beats.h"
 #include "identity_seed.h"
 #include "event_data.h"
 #include "global.fieldmap.h"
@@ -19,7 +19,6 @@
 #include "region_tile.h"
 #include "chapter.h"
 
-#define NUM_MAIN_INDICES (NUM_COUNTIES * 4)
 #define LINES_PER_POOL   2
 
 struct TalkPool

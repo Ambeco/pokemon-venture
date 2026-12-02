@@ -8,8 +8,7 @@
 #include "region_county.h"
 #include "region_city.h"
 #include "region_plot.h"
-
-#define NUM_MAIN_INDICES 96
+#include "main_beats.h"
 
 struct Step
 {

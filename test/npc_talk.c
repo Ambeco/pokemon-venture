@@ -3,7 +3,7 @@
 #include "test/overworld_script.h"
 #include "test/seed_sweep.h"
 #include "region_route.h"
-#include "city_hinters.h"
+#include "main_beats.h"
 #include "constants/characters.h"
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
@@ -31,8 +31,6 @@ extern const u8 RustboroCity_EventScript_TwinGeneric[];
 extern const u8 Common_EventScript_GenericNpcTalk[];
 extern const u8 Common_EventScript_GenericRouteNpcTalk[];
 extern const u8 Route117_EventScript_Woman[];
-
-#define NUM_MAIN_INDICES (NUM_COUNTIES * 4)
 
 // The field message window's text area is 208 px wide (lines end at a newline, scroll or clear control code).
 static s32 GetWidestLineWidth(const u8 *str)

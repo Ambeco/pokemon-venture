@@ -1,6 +1,8 @@
 #include "global.h"
 #include "test/test.h"
 #include "city_hinters.h"
+#include "main_beats.h"
+#include "pokemon_center_news.h"
 #include "region_city.h"
 #include "region_county.h"
 #include "string_util.h"
@@ -212,18 +214,18 @@ TEST("CityHinters: Main hinters point at the next beat; far unless that beat is 
 
 TEST("CityHinters: The next beat skips empty lists and has no successor after the last")
 {
-    u32 index, host, last = HINTER_NO_BEAT;
+    u32 index, host, last = NO_MAIN_BEAT;
 
     for (index = 0; index < NUM_COUNTIES * 4; index++)
     {
         if (!GetMainBeatHost(index, &host))
             continue;
-        if (last != HINTER_NO_BEAT)
+        if (last != NO_MAIN_BEAT)
             EXPECT_EQ(GetNextMainBeat(last), index);
         last = index;
     }
-    EXPECT(last != HINTER_NO_BEAT);
-    EXPECT_EQ(GetNextMainBeat(last), HINTER_NO_BEAT);
+    EXPECT(last != NO_MAIN_BEAT);
+    EXPECT_EQ(GetNextMainBeat(last), NO_MAIN_BEAT);
 }
 
 TEST("CityHinters: News away from the host is the far main-beat hint; in the host county the close one")

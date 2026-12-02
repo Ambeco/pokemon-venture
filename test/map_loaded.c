@@ -11,7 +11,7 @@
 #include "constants/characters.h"
 #include "script.h"
 #include "string_util.h"
-#include "city_hinters.h"
+#include "pokemon_center_news.h"
 #include "region_county.h"
 #include "plot_stage.h"
 #include "constants/map_groups.h"

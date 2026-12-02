@@ -95,6 +95,9 @@ enum Type GetCountyGymType(u32 countyId);
 // Trainer id of the gym leader (the Champion for the Elite Four). Asserts as GetCountyGymType does.
 u16 GetCountyGymLeader(u32 countyId);
 
+// Writes the name of the county's gym leader (the Champion for the Elite Four) at dst and returns the end.
+u8 *WriteGymLeaderName(u8 *dst, u32 county);
+
 // City name from the region map's name table; not a copy, so do not write through it.
 const u8 *GetCountyCityName(u32 countyId);
 

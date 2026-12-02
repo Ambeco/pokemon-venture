@@ -3,6 +3,7 @@
 #include "test/map_loaded.h"
 #include "test/overworld_script.h"
 #include "city_hinters.h"
+#include "pokemon_center_news.h"
 #include "event_object_movement.h"
 #include "field_message_box.h"
 #include "line_break.h"
