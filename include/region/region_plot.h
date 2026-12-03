@@ -32,11 +32,30 @@
  */
 
 #include "global.h"
+#include "county_chain.h"
 
 #define PLOT_NO_CALLBACK 0xFF
 
 // Callback chance on the randomized path: hash(seed, x) % 256 < this.
 #define PLOT_CALLBACK_CHANCE 51
+
+#define PLOT_STEP_CALLBACK 1
+#define PLOT_STEP_UNLOCK   3 // the block's county unlocks the next one: no items
+
+static inline u32 GetPlotIndexBlock(u32 index)
+{
+    return index / COUNTY_MAIN_SLOTS;
+}
+
+static inline u32 GetPlotIndexStep(u32 index)
+{
+    return index % COUNTY_MAIN_SLOTS;
+}
+
+static inline u32 MakePlotIndex(u32 block, u32 step)
+{
+    return block * COUNTY_MAIN_SLOTS + step;
+}
 
 enum PlotKind
 {

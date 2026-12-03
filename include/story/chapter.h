@@ -287,7 +287,7 @@ u8 *WriteCountyReferenceAt(u8 *dst, u32 referrer, u32 target, bool32 callback, u
 // more diagonal than straight and straight on the boundary.
 const u8 *GetCountyDirectionName(u32 a, u32 b);
 
-// WriteCountyReferenceAt for the current main-story block (GetMainStoryIndex() >> 2).
+// WriteCountyReferenceAt for the current main-story block (GetPlotIndexBlock(GetMainStoryIndex())).
 u8 *WriteCountyReference(u8 *dst, u32 referrer, u32 target, bool32 callback);
 
 // McGuffin id of the key as hosted by hostCounty, MCGUFFIN_ID_NONE for CHAPTER_KEY_NONE.

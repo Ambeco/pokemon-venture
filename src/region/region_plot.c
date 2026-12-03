@@ -244,12 +244,12 @@ u32 GetPlotHmMask(u32 hm, u32 elite)
 
 u32 ResolveVanillaPlotList(u32 index, struct PlotSlot *out, u32 maxItems)
 {
-    u32 block = index >> 2;
-    u32 step = index & 3;
+    u32 block = GetPlotIndexBlock(index);
+    u32 step = GetPlotIndexStep(index);
     u32 count = 0;
     u32 kind, ordinal, i;
 
-    if (step == 3)
+    if (step == PLOT_STEP_UNLOCK)
         return 0;
     for (kind = 0; kind < NUM_PLOT_KINDS; kind++)
     {

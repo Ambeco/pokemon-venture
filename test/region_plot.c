@@ -4,6 +4,13 @@
 #include "region_county.h"
 #include "region_plot.h"
 
+TEST("RegionPlot: A main-story-index splits into its block and step and joins back")
+{
+    EXPECT_EQ(GetPlotIndexBlock(23), 5);
+    EXPECT_EQ(GetPlotIndexStep(23), PLOT_STEP_UNLOCK);
+    EXPECT_EQ(MakePlotIndex(5, PLOT_STEP_CALLBACK), 21);
+}
+
 #define SURF_BLOCK 11
 #define ELITE      20
 

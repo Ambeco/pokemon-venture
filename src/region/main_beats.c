@@ -8,15 +8,17 @@
 bool32 GetMainBeatHost(u32 index, u32 *county)
 {
     struct PlotSlot items[MAX_GETS_PER_LIST];
-    u32 count, step = index & 3;
+    u32 count, step = GetPlotIndexStep(index);
 
     if (index >= NUM_MAIN_INDICES)
         return FALSE;
-    if (step == 3)
+    if (step == PLOT_STEP_UNLOCK)
     {
-        if ((index >> 2) > GetEliteFourStoryIdx() || GetPlotBlockUnlock(index >> 2).type != PLOT_UNLOCK_BLOCKER)
+        u32 block = GetPlotIndexBlock(index);
+
+        if (block > GetEliteFourStoryIdx() || GetPlotBlockUnlock(block).type != PLOT_UNLOCK_BLOCKER)
             return FALSE;
-        *county = GetCountyByStoryIdx(index >> 2);
+        *county = GetCountyByStoryIdx(block);
         return TRUE;
     }
     count = ResolveVanillaPlotList(index, items, ARRAY_COUNT(items));

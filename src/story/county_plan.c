@@ -51,8 +51,8 @@ void GetCountySlotRules(u32 county, struct SubplotSlotRule rules[COUNTY_MAIN_SLO
 
     for (s = 0; s < COUNTY_MAIN_SLOTS; s++)
     {
-        GetListRule(block * COUNTY_MAIN_SLOTS + s, &rules[s]);
-        if (s == 1 && GetPlotCallbackHost(block) != block)
+        GetListRule(MakePlotIndex(block, s), &rules[s]);
+        if (s == PLOT_STEP_CALLBACK && GetPlotCallbackHost(block) != block)
             rules[s].max = rules[s].min = 0;
     }
 }
@@ -79,7 +79,7 @@ static u32 GetChapterBoundSlot(u32 county, const struct ChapterDesc *desc, const
 
     if (!GetChapterSuppliedSlot(desc, &get))
         return SUBPLOT_UNBOUND;
-    if (get.block != storyIdx && get.step == 1 && GetPlotCallbackHost(get.block) == storyIdx)
+    if (get.block != storyIdx && get.step == PLOT_STEP_CALLBACK && GetPlotCallbackHost(get.block) == storyIdx)
         return COUNTY_PLAN_BOUND_CALLBACK;
     if (get.block != storyIdx || get.step >= COUNTY_MAIN_SLOTS || rules[get.step].max == 0)
         return COUNTY_PLAN_BOUND_ELSEWHERE;
@@ -333,8 +333,8 @@ u32 GetMainStoryIndexOfSlot(u32 county, u32 mainSlot)
         return 0;
     }
     if (mainSlot >= CHAPTER_MAIN_SLOT_CALLBACK_BASE)
-        return (mainSlot - CHAPTER_MAIN_SLOT_CALLBACK_BASE) * COUNTY_MAIN_SLOTS + 1; // callbacks are step 1 of their block
-    return GetCountyHeader(county)->storyIdx * COUNTY_MAIN_SLOTS + mainSlot;
+        return MakePlotIndex(mainSlot - CHAPTER_MAIN_SLOT_CALLBACK_BASE, PLOT_STEP_CALLBACK);
+    return MakePlotIndex(GetCountyHeader(county)->storyIdx, mainSlot);
 }
 
 void AdvanceMainStoryIndexPast(u32 county, u32 mainSlot)

@@ -375,18 +375,18 @@ static void DumpPlot(struct LineWriter *w, RegionDumpLineFn emit)
     struct PlotSlot slots[MAX_PLOT_DUMP_ITEMS];
     u32 index, i;
 
-    for (index = 0; index < 4 * (GetEliteFourStoryIdx() + 1); index++)
+    for (index = 0; index < MakePlotIndex(GetEliteFourStoryIdx() + 1, 0); index++)
     {
         PutStr(w, "plot ");
         PutNum(w, index);
         PutStr(w, " x=");
-        PutNum(w, index >> 2);
+        PutNum(w, GetPlotIndexBlock(index));
         PutStr(w, " step=");
-        PutNum(w, index & 3);
+        PutNum(w, GetPlotIndexStep(index));
         PutStr(w, ":");
-        if ((index & 3) == 3)
+        if (GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
         {
-            struct PlotUnlock unlock = GetPlotBlockUnlock(index >> 2);
+            struct PlotUnlock unlock = GetPlotBlockUnlock(GetPlotIndexBlock(index));
 
             PutStr(w, " unlock ");
             PutUnlock(w, &unlock);
@@ -404,7 +404,7 @@ static void DumpPlot(struct LineWriter *w, RegionDumpLineFn emit)
                     PutStr(w, "+hm");
                     PutNum(w, slots[i].hm);
                 }
-                if ((index & 3) == 1)
+                if (GetPlotIndexStep(index) == PLOT_STEP_CALLBACK)
                 {
                     PutStr(w, "@county");
                     PutNum(w, slots[i].host);

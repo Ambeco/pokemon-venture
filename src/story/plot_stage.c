@@ -90,7 +90,7 @@ u32 GetPlotListGetDescs(u32 index, struct PlotGetDesc out[MAX_GETS_PER_LIST])
     struct PlotSlot slots[MAX_GETS_PER_LIST];
     u32 count, i, total = 0;
 
-    if ((index & 3) == 3)
+    if (GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
     {
         for (i = 0; i < ARRAY_COUNT(sEmeraldPlotUnlocks); i++)
         {
@@ -136,7 +136,7 @@ bool32 GetFirstUndonePlotSlot(u32 index, struct PlotSlot *out)
     struct PlotListStage stage;
     u32 count, i, bit = 0;
 
-    if ((index & 3) == 3)
+    if (GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
         return FALSE;
     stage = GetPlotListStage(index);
     count = ResolveVanillaPlotList(index, slots, ARRAY_COUNT(slots));
@@ -159,11 +159,11 @@ bool32 GetFirstUndonePlotSlot(u32 index, struct PlotSlot *out)
 
 static void ResetHostPosition(u32 index)
 {
-    u32 block = index / COUNTY_MAIN_SLOTS, step = index % COUNTY_MAIN_SLOTS, host = step == 1 ? GetPlotCallbackHost(block) : block;
+    u32 block = GetPlotIndexBlock(index), step = GetPlotIndexStep(index), host = step == PLOT_STEP_CALLBACK ? GetPlotCallbackHost(block) : block;
 
     if (index >= MAIN_STORY_INDEX_POSTGAME || host == PLOT_NO_CALLBACK)
         return;
-    StartCountyMainSlot(GetCountyByStoryIdx(host), step == 1 ? CHAPTER_MAIN_SLOT_CALLBACK(block) : step);
+    StartCountyMainSlot(GetCountyByStoryIdx(host), step == PLOT_STEP_CALLBACK ? CHAPTER_MAIN_SLOT_CALLBACK(block) : step);
 }
 
 void AdvanceMainStoryIndex(void)

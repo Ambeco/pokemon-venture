@@ -51,7 +51,7 @@ Arcs from the other mainline games are added as far as possible.
 
 The main story is an ordered sequence of steps, counted by one var, the main-story-index. The sequence is computed from hardcoded ranges and a few small masks, never stored as a step list, and advancing is always a single increment. It uses only layers 1-3 and the McGuffin links of layer 2, not the routes: the route rules already guarantee a route from each county to the next county-story-index, and the planner follows that order.
 
-Steps per county. County-story-index x owns four main-story-indices, `4x + s`, so the county is `index >> 2` and the step is `index & 3`. Level is x, so levels map directly from the index.
+Steps per county. County-story-index x owns four main-story-indices, `4x + s`, so the county is `index >> 2` and the step is `index & 3` (code uses `GetPlotIndexBlock`, `GetPlotIndexStep`, `MakePlotIndex` and the `PLOT_STEP_*` names, `region_plot.h`). Level is x, so levels map directly from the index.
 
 | Step | What happens |
 |---|---|

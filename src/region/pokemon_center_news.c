@@ -134,7 +134,7 @@ bool32 WritePokemonCenterNews(u8 *dst, u32 mainIndex, u32 playerCounty)
     {
         // A step-3 unlock that is no blocker (the Letter) has no beat to describe, but block x's county is
         // still where it happens.
-        if ((mainIndex & 3) != 3 || !WriteUnlockNews(dst, mainIndex >> 2, playerCounty))
+        if (GetPlotIndexStep(mainIndex) != PLOT_STEP_UNLOCK || !WriteUnlockNews(dst, GetPlotIndexBlock(mainIndex), playerCounty))
             WriteGenericNews(dst, playerCounty);
         return TRUE;
     }

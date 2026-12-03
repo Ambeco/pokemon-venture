@@ -76,7 +76,7 @@ struct PlotUnlock GetPlotBlockUnlock(u32 block);
 // reserved counties. Asserts the county is not the starting county (storyIdx 0).
 u32 GetCountyUnlockBlock(u32 countyId);
 
-// Main-story-index of the county's unlock step (4 * block + 3). The county is reachable once the
+// Main-story-index of the county's unlock step (MakePlotIndex(block, PLOT_STEP_UNLOCK)). The county is reachable once the
 // main-story-index is above it. FALSE for the starting county, which is open from the start.
 bool32 GetCountyUnlockIndex(u32 countyId, u32 *index);
 

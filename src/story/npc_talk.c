@@ -15,6 +15,7 @@
 #include "plot_stage.h"
 #include "region_city.h"
 #include "region_county.h"
+#include "region_plot.h"
 #include "region_route.h"
 #include "region_tile.h"
 #include "chapter.h"
@@ -217,7 +218,7 @@ struct TutorialCarrier GetTutorialCarrier(u32 topic)
 // Tutorial talk lasts through main-story block 1 (the second tutorial chapter), then NPCs talk as everyone does.
 static bool32 IsTutorialPhase(u32 mainIndex)
 {
-    return (mainIndex >> 2) <= 1;
+    return GetPlotIndexBlock(mainIndex) <= 1;
 }
 
 // The topic carried by the county's building of the role (0 outdoors), or NUM_TUTORIAL_TOPICS.

@@ -123,7 +123,7 @@ u8 *WriteMainBeatHint(u8 *dst, u32 index, u32 distance)
     {
         return dst;
     }
-    if ((index & 3) == 3)
+    if (GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
     {
         phrase = &sMainBeatBlockerPhrase;
     }
@@ -137,7 +137,7 @@ u8 *WriteMainBeatHint(u8 *dst, u32 index, u32 distance)
         phrase = &sMainBeatPhrases[items[0].kind];
     }
     dst = WritePhraseSentence(dst, host, phrase, distance);
-    if ((index & 3) != 3 && items[0].kind == PLOT_KIND_GYM)
+    if (GetPlotIndexStep(index) != PLOT_STEP_UNLOCK && items[0].kind == PLOT_KIND_GYM)
         dst = WriteGymDetail(dst, &items[0]);
     BreakStringForFieldMessage(start);
     return dst;

@@ -936,7 +936,7 @@ bool32 IsChainPredecessorComplete(const struct ChapterHost *hosts, u32 numHosts,
     const struct ChapterDesc *prevDesc;
 
     // Earlier counties are done once the main story has reached this county's slots (4x + s).
-    if (mainStoryIndex / COUNTY_MAIN_SLOTS < GetCountyHeader(county)->storyIdx)
+    if (GetPlotIndexBlock(mainStoryIndex) < GetCountyHeader(county)->storyIdx)
         return FALSE;
     if (self == NULL)
         return TRUE;
@@ -1026,7 +1026,7 @@ u32 CheckChapterPlacement(const struct ChapterDesc *desc, u32 county, u32 mainSl
         struct PlotSlot get = GetVanillaPlotSlot(desc->mainGet.kind, desc->mainGet.ordinal);
         struct GymSlot gym = GetGymSlot(desc->minBadges);
 
-        if (4 * get.block + get.step <= 4 * gym.block + gym.step)
+        if (MakePlotIndex(get.block, get.step) <= MakePlotIndex(gym.block, gym.step))
             return CHAPTER_PLACEMENT_BEFORE_BADGES;
     }
     for (i = 0; i < CHAPTER_MAX_REQUIRED_KEYS; i++)
@@ -1351,7 +1351,7 @@ u8 *WriteCountyReferenceAt(u8 *dst, u32 referrer, u32 target, bool32 callback, u
 
 u8 *WriteCountyReference(u8 *dst, u32 referrer, u32 target, bool32 callback)
 {
-    return WriteCountyReferenceAt(dst, referrer, target, callback, GetMainStoryIndex() >> 2);
+    return WriteCountyReferenceAt(dst, referrer, target, callback, GetPlotIndexBlock(GetMainStoryIndex()));
 }
 
 u8 *ExpandHintTemplate(u8 *dst, const u8 *src, u32 hostCounty, const struct BeatAnchor *anchor)

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "identity_seed.h"
 #include "region_county.h"
+#include "region_plot.h"
 #include "region_route.h"
 #include "region_unlock.h"
 
@@ -27,7 +28,7 @@ bool32 GetCountyUnlockIndex(u32 countyId, u32 *index)
 {
     if (GetCountyHeader(countyId)->storyIdx == 0)
         return FALSE;
-    *index = 4 * GetCountyUnlockBlock(countyId) + 3;
+    *index = MakePlotIndex(GetCountyUnlockBlock(countyId), PLOT_STEP_UNLOCK);
     return TRUE;
 }
 
