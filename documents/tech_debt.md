@@ -68,3 +68,4 @@ One line per item, roughly highest priority first. Delete an item when it is pai
 - `ShowRouteNpcTalk`/`FindSpecialLocationByMapSec`: a route NPC finds its tile only through a special location's MAPSEC (Route 117); there is no map-to-tile table.
 - `emerald_tiles.h`: `SpecialTile` initializer macros (`SPECIAL`, `LANDMARK`, `SUBURBAN_*`) multiply with every new per-place flag; positional fields.
 - `WriteRouteNpcTalk`: the hash input packs county, localId, mainIndex, x and y by shifts (`x << 23 | y << 28`) that overlap once x >= 32, y >= 16 or mainIndex >= 128; hash the fields separately.
+- `GetPlotIndexBlock`/`GetPlotIndexStep`/`MakePlotIndex` (`region_plot.h`) say "plot index" for what the rest calls the main-story-index; `COUNTY_MAIN_SLOTS` lives in `county_chain.h` though it defines the index layout.
