@@ -1,6 +1,7 @@
 #include "global.h"
 #include "test/test.h"
 #include "city_hinters.h"
+#include "main_beat_hints.h"
 #include "main_beats.h"
 #include "pokemon_center_news.h"
 #include "region_city.h"

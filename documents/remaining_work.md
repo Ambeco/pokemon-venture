@@ -136,7 +136,7 @@
 - Hinter follow-ups (`city_hinters.h`):
   - Place hinters for Mossdeep's Super Rod chapter (`numHinters` is 0: Mossdeep binds no NPCs yet).
   - Bind hinters to NPCs for generated maps at map load (Emerald's cities bind theirs by hand).
-  - Give main-beat hints detail for non-gym kinds (`WriteMainBeatHint` names gym leader, type and HM, but only the first item's kind otherwise) and bind them with `ShowMainBeatHint` for generated maps.
+  - Give main-beat hints (`main_beat_hints.h`) detail for non-gym kinds (`WriteMainBeatHint` names gym leader, type and HM, but only the first item's kind otherwise) and bind them with `ShowMainBeatHint` for generated maps.
   - Decide who places far hinters for chapters hosted in other counties.
 - E2e gaps of the newest ports (Dewford's Old Rod, Mauville's Rock Smash and Coin Case, Slateport's Harbor Mail): their tests have no bag-full case, and Harbor Mail's does not buy through the Mart menu (the bag is pre-filled).
 - Pokémon Center news object (design_city_npcs.md, "City planning"):
