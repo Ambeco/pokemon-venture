@@ -3,6 +3,12 @@
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
 - Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`).
+  - Test every table scene, recursing into `branches[].steps` and `walks`: `actor`, `chaser`, walk and target slots are below `numActors` (`scene.c` `RunStep` FACE_ORIGINAL indexes `sFaceScript[step->actor]` before any assert).
+  - In that walk, require a door-kind trigger for any scene that uses `SCENE_ACTOR_ANCHOR` or a door or warp step.
+  - Expose `sSceneTriggers` with its count from `scene.c` and test each row: `stageVar` equals its scene's, door kinds name an existing warp of the map, ENTER_MAP and EXIT leave `doorWarp` 0.
+  - Give `struct Scene` the map its non-player local ids belong to (with an explicit "none"), assert it in `BeginScene`, and test each id is in that map's object templates and each trigger's map matches.
+  - Make slot 0 implicit so player-only descriptors stop repeating `.actors = {LOCALID_PLAYER}, .numActors = 1` (`src/data/scenes.h`, `test/scene.c`).
+  - Decide whether to add id typedefs and whether the now-tested trigger table stays hand-written or is generated from `map.json`; then delete this item.
 - County var slices: `GetCountyVarSlice(county)` swaps Littleroot/Oldale with slices 0/1, so "county id" and "slice" silently differ; legacy var block cannot shrink from the middle.
 - `IdentityRng` and salts take bare numbers (`include/constants/identity_salts.h`); easy to pass the wrong kind of id.
 - Scripts using `switch` clobber `VAR_0x8000` (broke `give`; `SceneLoadGive` now reloads it): `custom` scene scripts have an unexpected side effect, guarded only by `tools/misc/check_scene_custom.py`.
