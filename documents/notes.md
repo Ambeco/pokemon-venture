@@ -91,6 +91,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-02 12:07: reviewed through `5bf48a0d33` (from `e436e49504`; news split, no bugs; unused includes cut from `city_hinters.c`; no running session in the folder to announce to); tech_debt.md +2 (main-beat hint writer still in `city_hinters.c`, news tests still in its test file); remaining_work.md unchanged.
 - 2026-12-02 16:07: reviewed through `5acfc8444d` (from `5bf48a0d33`; only a cleanup commit, so no review; no running session in the folder to announce to); no doc judged too big; tech_debt.md main-beat hint writer paid off (split out `main_beat_hints.c`), main-beat tests added to the `test/city_hinters.c` line; remaining_work.md 1 header reference added.
 - 2026-12-02 20:06: reviewed through `dd90db7153` (from `5acfc8444d`; main-beat hint split, no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md hand-decoded main-story-index paid off (next clear item in just-reviewed code; accessors in `region_plot.h`; e2e not run, stored state unchanged), +1 (accessor naming and `COUNTY_MAIN_SLOTS` home); remaining_work.md unchanged.
+- 2026-12-03 00:06: reviewed through `1019563f4b` (from `dd90db7153`; main-story-index accessors, no bugs; 2 nits fixed: tests still decoding by hand, one over-long comment; no running session in the folder to announce to); tech_debt.md and remaining_work.md unchanged.
 
 ## Vanilla state scan
 

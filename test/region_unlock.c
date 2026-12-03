@@ -3,6 +3,7 @@
 #include "test/seed_sweep.h"
 #include "plot_stage.h"
 #include "region_county.h"
+#include "region_plot.h"
 #include "region_route.h"
 #include "region_unlock.h"
 
@@ -21,7 +22,7 @@ TEST("RegionUnlock: Every key is a vanilla item of its own block, before the unl
             struct PlotSlot slot = GetVanillaPlotSlot(unlock.keys[i].kind, unlock.keys[i].ordinal);
 
             EXPECT_EQ(slot.block, block);
-            EXPECT_LT(4 * slot.block + slot.step, 4 * block + 3);
+            EXPECT_LT(MakePlotIndex(slot.block, slot.step), MakePlotIndex(block, PLOT_STEP_UNLOCK));
         }
     }
 }

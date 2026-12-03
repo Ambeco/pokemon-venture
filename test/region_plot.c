@@ -347,8 +347,8 @@ TEST("RegionPlot: The vanilla resolver reproduces the Emerald main-story-index t
         EXPECT_EQ(count, expectedHere);
         for (i = 0; i < count; i++)
         {
-            EXPECT_EQ(list[i].block, index >> 2);
-            EXPECT_EQ(list[i].step, index & 3);
+            EXPECT_EQ(list[i].block, GetPlotIndexBlock(index));
+            EXPECT_EQ(list[i].step, GetPlotIndexStep(index));
         }
         total += count;
     }

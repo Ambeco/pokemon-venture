@@ -333,7 +333,7 @@ TEST("CountyPlan: Rock Smash alone does not finish Mauville's slot 2 while Rydel
 
 TEST("CountyPlan: Finishing a county's current main-story slot through SetCountySlotStage advances the index once")
 {
-    u32 current = GetCountyHeader(MAUVILLE)->storyIdx * COUNTY_MAIN_SLOTS + 2;
+    u32 current = MakePlotIndex(GetCountyHeader(MAUVILLE)->storyIdx, 2);
 
     JumpToCountyMainSlot(MAUVILLE, 2);
     FlagSet(FLAG_BADGE03_GET);
@@ -347,7 +347,7 @@ TEST("CountyPlan: Finishing a county's current main-story slot through SetCounty
 
 TEST("CountyPlan: Finishing a main-story slot that is not current, or an off-chain chapter, leaves the index alone")
 {
-    u32 later = GetCountyHeader(MAUVILLE)->storyIdx * COUNTY_MAIN_SLOTS;
+    u32 later = MakePlotIndex(GetCountyHeader(MAUVILLE)->storyIdx, 0);
 
     VarSet(VAR_MAIN_STORY_INDEX, later);
     FlagSet(FLAG_BADGE03_GET);

@@ -19,7 +19,7 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 - Test builds have little IWRAM: put large static test buffers in EWRAM (`static EWRAM_DATA char buf[...]`), or the link fails with "IWRAM overflowed". EWRAM has only a few hundred bytes spare: share file-scope buffers between tests ("region `EWRAM' overflowed"). In a failed build log, `grep -aE 'error:|overflowed'` finds the cause among the `cc1` lines.
 - Test files can't use initialized `.data` (the test linker script discards it): use `EWRAM_DATA` for shared test globals. `Test_MgbaPrintf` has no width flags (`%08x` prints `8x`).
 - Full `make check -j4` takes over 10 minutes: when running it in the background, set its timeout to an hour.
-- `make check TESTS='Region'` runs just the region tests (about 45, a few minutes); `TESTS='Scene'` the scene runner's (about 66).
+- `make check TESTS='Region'` runs just the region tests (about 110, a few minutes); `TESTS='Scene'` the scene runner's (about 66).
 - To prove a refactor left a const table unchanged, compare `arm-none-eabi-objdump -s` over the symbol's `nm -S` range in `pokeemerald.elf` before and after `make` (dump the old one first).
 - To test an `assertf`, call `Test_ExpectedResult(TEST_RESULT_INVALID)` just before the failing call: the test ends there and counts as KNOWN_FAILING.
 - Builds warn `"VAR_..." redefined` from `include/constants/vars.h` (it redefines `vars_frlg.h` names; tech_debt.md): pre-existing, not your change.

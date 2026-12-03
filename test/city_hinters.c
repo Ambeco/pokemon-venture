@@ -374,11 +374,11 @@ TEST("CityHinters: A step-3 list with no host still points at its block's county
     static EWRAM_DATA u8 sFar[300], sClose[300], sCity[300];
     u32 index, host, county, found = 0;
 
-    for (index = 3; index < MAIN_STORY_INDEX_POSTGAME; index += 4)
+    for (index = PLOT_STEP_UNLOCK; index < MAIN_STORY_INDEX_POSTGAME; index += COUNTY_MAIN_SLOTS)
     {
         if (GetMainBeatHost(index, &host) || GetPlotListStage(index).blockingMask == 0)
             continue;
-        county = GetCountyByStoryIdx(index >> 2);
+        county = GetCountyByStoryIdx(GetPlotIndexBlock(index));
         if (!DoesCountyHaveCity(county))
             continue;
         WritePokemonCenterNews(sFar, index, (county + 1) % NUM_COUNTIES);
@@ -412,14 +412,14 @@ TEST("CityHinters: A step-3 key unlock in a county with a city is concrete news,
     static EWRAM_DATA u8 sFar[300], sClose[300];
     u32 index, host, found = 0;
 
-    for (index = 3; index < MAIN_STORY_INDEX_POSTGAME; index += 4)
+    for (index = PLOT_STEP_UNLOCK; index < MAIN_STORY_INDEX_POSTGAME; index += COUNTY_MAIN_SLOTS)
     {
         struct PlotUnlock unlock;
 
-        if (GetMainBeatHost(index, &host) || (index >> 2) > GetEliteFourStoryIdx())
+        if (GetMainBeatHost(index, &host) || GetPlotIndexBlock(index) > GetEliteFourStoryIdx())
             continue;
-        unlock = GetPlotBlockUnlock(index >> 2);
-        host = GetCountyByStoryIdx(index >> 2);
+        unlock = GetPlotBlockUnlock(GetPlotIndexBlock(index));
+        host = GetCountyByStoryIdx(GetPlotIndexBlock(index));
         if (unlock.type != PLOT_UNLOCK_KEYS || !DoesCountyHaveCity(host))
             continue;
         WritePokemonCenterNews(sFar, index, (host + 1) % NUM_COUNTIES);
@@ -495,7 +495,7 @@ TEST("CityHinters: The first undone blocking get is an item of the list, and a s
 
     for (index = 0; index < MAIN_STORY_INDEX_POSTGAME; index++)
     {
-        if ((index & 3) == 3)
+        if (GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
         {
             EXPECT(!GetFirstUndonePlotSlot(index, &first));
             continue;
@@ -583,7 +583,7 @@ TEST("CityHinters: A gym main-beat hint names the leader, the type and the HM it
     {
         u32 county;
 
-        if (!GetMainBeatHost(index, &host) || !DoesCountyHaveCity(host) || (index & 3) == 3)
+        if (!GetMainBeatHost(index, &host) || !DoesCountyHaveCity(host) || GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
             continue;
         ResolveVanillaPlotList(index, items, ARRAY_COUNT(items));
         if (items[0].kind != PLOT_KIND_GYM || items[0].hmOnly)
@@ -615,7 +615,7 @@ TEST("CityHinters: A non-gym main-beat hint carries no gym detail")
 
     for (index = 0; index < NUM_COUNTIES * 4; index++)
     {
-        if (!GetMainBeatHost(index, &host) || !DoesCountyHaveCity(host) || (index & 3) == 3)
+        if (!GetMainBeatHost(index, &host) || !DoesCountyHaveCity(host) || GetPlotIndexStep(index) == PLOT_STEP_UNLOCK)
             continue;
         ResolveVanillaPlotList(index, items, ARRAY_COUNT(items));
         if (items[0].kind == PLOT_KIND_GYM)
