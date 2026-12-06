@@ -20,7 +20,7 @@
 #include "region_tile.h"
 #include "chapter.h"
 
-#define LINES_PER_POOL   2
+#define LINES_PER_POOL   4
 
 struct TalkPool
 {
@@ -35,49 +35,49 @@ struct TutorialLine
 
 static const struct TalkPool sThemePools[NUM_CITY_THEMES] =
 {
-    [CITY_THEME_NONE] = {{COMPOUND_STRING("{HINT_CITY} is a quiet place."), COMPOUND_STRING("Nothing much happens in {HINT_CITY}.")}},
-    [CITY_THEME_START] = {{COMPOUND_STRING("Every TRAINER's journey starts in a small town like {HINT_CITY}."), COMPOUND_STRING("I've never left {HINT_CITY}, but one day I will.")}},
-    [CITY_THEME_SCARCE] = {{COMPOUND_STRING("Everything is hard to come by in {HINT_CITY}."), COMPOUND_STRING("We make do with very little here in {HINT_CITY}.")}},
-    [CITY_THEME_NATURE] = {{COMPOUND_STRING("The trees around {HINT_CITY} are wonderful this time of year."), COMPOUND_STRING("{HINT_CITY} is surrounded by nature. The air is so clean!")}},
-    [CITY_THEME_INDUSTRY] = {{COMPOUND_STRING("Machines hum all day in {HINT_CITY}. You get used to the noise."), COMPOUND_STRING("{HINT_CITY} runs on hard work.")}},
-    [CITY_THEME_TINY_ISLAND] = {{COMPOUND_STRING("There isn't much room on this island, but everyone knows everyone."), COMPOUND_STRING("The sea is all you see from {HINT_CITY}.")}},
-    [CITY_THEME_PORT] = {{COMPOUND_STRING("Ships come and go from {HINT_CITY} all day long."), COMPOUND_STRING("The harbor in {HINT_CITY} never sleeps.")}},
-    [CITY_THEME_ENTERTAINMENT] = {{COMPOUND_STRING("There is always something going on in {HINT_CITY}!"), COMPOUND_STRING("{HINT_CITY} is the place to be for fun and games.")}},
-    [CITY_THEME_HIGHLAND] = {{COMPOUND_STRING("The air is thin up here in {HINT_CITY}, but the view is worth it."), COMPOUND_STRING("{HINT_CITY} sits high above the rest of the region.")}},
-    [CITY_THEME_FARMLAND] = {{COMPOUND_STRING("The fields around {HINT_CITY} are golden this season."), COMPOUND_STRING("Most folks in {HINT_CITY} work the land.")}},
-    [CITY_THEME_HOT_SPRINGS] = {{COMPOUND_STRING("The hot springs of {HINT_CITY} soothe any ache."), COMPOUND_STRING("Steam drifts through {HINT_CITY} all year round.")}},
-    [CITY_THEME_TREETOP] = {{COMPOUND_STRING("Our homes in {HINT_CITY} are built high in the trees."), COMPOUND_STRING("You can see {HINT_CITY} from far away, up among the branches.")}},
-    [CITY_THEME_CAPITAL_COAST] = {{COMPOUND_STRING("{HINT_CITY} is where everything in the region comes together."), COMPOUND_STRING("The coast of {HINT_CITY} is lovely, and busy too.")}},
-    [CITY_THEME_CHERISH] = {{COMPOUND_STRING("{HINT_CITY} is a place to cherish."), COMPOUND_STRING("Take your time in {HINT_CITY}. There's no need to rush.")}},
-    [CITY_THEME_ANCIENT] = {{COMPOUND_STRING("{HINT_CITY} is older than anyone can remember."), COMPOUND_STRING("Ancient stories are told in {HINT_CITY}.")}},
-    [CITY_THEME_OCEAN_SUNRISE] = {{COMPOUND_STRING("The sun rises over the sea first in {HINT_CITY}."), COMPOUND_STRING("A sunrise in {HINT_CITY} is a sight to see.")}},
-    [CITY_THEME_LEAGUE] = {{COMPOUND_STRING("The strongest TRAINERS come to {HINT_CITY}."), COMPOUND_STRING("Everyone in {HINT_CITY} dreams of the POKéMON LEAGUE.")}},
+    [CITY_THEME_NONE] = {{COMPOUND_STRING("{HINT_CITY} is a quiet place."), COMPOUND_STRING("Nothing much happens in {HINT_CITY}."), COMPOUND_STRING("People pass through {HINT_CITY} and rarely stay."), COMPOUND_STRING("There's not a lot to see in {HINT_CITY}, but it's home.")}},
+    [CITY_THEME_START] = {{COMPOUND_STRING("Every TRAINER's journey starts in a small town like {HINT_CITY}."), COMPOUND_STRING("I've never left {HINT_CITY}, but one day I will."), COMPOUND_STRING("Kids in {HINT_CITY} all dream of getting their first POKéMON."), COMPOUND_STRING("{HINT_CITY} is small, but every big adventure has to start somewhere.")}},
+    [CITY_THEME_SCARCE] = {{COMPOUND_STRING("Everything is hard to come by in {HINT_CITY}."), COMPOUND_STRING("We make do with very little here in {HINT_CITY}."), COMPOUND_STRING("Supplies reach {HINT_CITY} slowly, so we never waste anything."), COMPOUND_STRING("Life in {HINT_CITY} is tough, but we look after each other.")}},
+    [CITY_THEME_NATURE] = {{COMPOUND_STRING("The trees around {HINT_CITY} are wonderful this time of year."), COMPOUND_STRING("{HINT_CITY} is surrounded by nature. The air is so clean!"), COMPOUND_STRING("Wild POKéMON wander right up to the edge of {HINT_CITY}."), COMPOUND_STRING("I could listen to the birds of {HINT_CITY} all day.")}},
+    [CITY_THEME_INDUSTRY] = {{COMPOUND_STRING("Machines hum all day in {HINT_CITY}. You get used to the noise."), COMPOUND_STRING("{HINT_CITY} runs on hard work."), COMPOUND_STRING("Half of {HINT_CITY} works at the factories."), COMPOUND_STRING("Smoke and steel, that's {HINT_CITY}. I wouldn't live anywhere else.")}},
+    [CITY_THEME_TINY_ISLAND] = {{COMPOUND_STRING("There isn't much room on this island, but everyone knows everyone."), COMPOUND_STRING("The sea is all you see from {HINT_CITY}."), COMPOUND_STRING("Every boat that reaches {HINT_CITY} is big news."), COMPOUND_STRING("You can walk around all of {HINT_CITY} in a few minutes.")}},
+    [CITY_THEME_PORT] = {{COMPOUND_STRING("Ships come and go from {HINT_CITY} all day long."), COMPOUND_STRING("The harbor in {HINT_CITY} never sleeps."), COMPOUND_STRING("Sailors from far away stop in {HINT_CITY} with strange stories."), COMPOUND_STRING("The smell of salt and fish is {HINT_CITY} to me.")}},
+    [CITY_THEME_ENTERTAINMENT] = {{COMPOUND_STRING("There is always something going on in {HINT_CITY}!"), COMPOUND_STRING("{HINT_CITY} is the place to be for fun and games."), COMPOUND_STRING("The lights of {HINT_CITY} stay on until morning."), COMPOUND_STRING("Bring plenty of spending money to {HINT_CITY}. You'll need it!")}},
+    [CITY_THEME_HIGHLAND] = {{COMPOUND_STRING("The air is thin up here in {HINT_CITY}, but the view is worth it."), COMPOUND_STRING("{HINT_CITY} sits high above the rest of the region."), COMPOUND_STRING("Clouds drift right through the streets of {HINT_CITY}."), COMPOUND_STRING("The climb up to {HINT_CITY} keeps everyone here fit.")}},
+    [CITY_THEME_FARMLAND] = {{COMPOUND_STRING("The fields around {HINT_CITY} are golden this season."), COMPOUND_STRING("Most folks in {HINT_CITY} work the land."), COMPOUND_STRING("Our crops in {HINT_CITY} feed half the region."), COMPOUND_STRING("We rise with the sun in {HINT_CITY}, and so do the POKéMON.")}},
+    [CITY_THEME_HOT_SPRINGS] = {{COMPOUND_STRING("The hot springs of {HINT_CITY} soothe any ache."), COMPOUND_STRING("Steam drifts through {HINT_CITY} all year round."), COMPOUND_STRING("People travel from all over to bathe in {HINT_CITY}."), COMPOUND_STRING("Winter is the best time for the springs of {HINT_CITY}.")}},
+    [CITY_THEME_TREETOP] = {{COMPOUND_STRING("Our homes in {HINT_CITY} are built high in the trees."), COMPOUND_STRING("You can see {HINT_CITY} from far away, up among the branches."), COMPOUND_STRING("Mind the rope bridges in {HINT_CITY}. The wind can be strong."), COMPOUND_STRING("Bird POKéMON are our best neighbors in {HINT_CITY}.")}},
+    [CITY_THEME_CAPITAL_COAST] = {{COMPOUND_STRING("{HINT_CITY} is where everything in the region comes together."), COMPOUND_STRING("The coast of {HINT_CITY} is lovely, and busy too."), COMPOUND_STRING("Every road in the region seems to lead to {HINT_CITY}."), COMPOUND_STRING("Big news always reaches {HINT_CITY} first.")}},
+    [CITY_THEME_CHERISH] = {{COMPOUND_STRING("{HINT_CITY} is a place to cherish."), COMPOUND_STRING("Take your time in {HINT_CITY}. There's no need to rush."), COMPOUND_STRING("Whoever visits {HINT_CITY} leaves feeling a little lighter."), COMPOUND_STRING("Some memories only make sense in {HINT_CITY}.")}},
+    [CITY_THEME_ANCIENT] = {{COMPOUND_STRING("{HINT_CITY} is older than anyone can remember."), COMPOUND_STRING("Ancient stories are told in {HINT_CITY}."), COMPOUND_STRING("The old stones of {HINT_CITY} have seen a lot of history."), COMPOUND_STRING("Scholars come to {HINT_CITY} to read what's carved in the ruins.")}},
+    [CITY_THEME_OCEAN_SUNRISE] = {{COMPOUND_STRING("The sun rises over the sea first in {HINT_CITY}."), COMPOUND_STRING("A sunrise in {HINT_CITY} is a sight to see."), COMPOUND_STRING("Wake early in {HINT_CITY}. The sea turns gold."), COMPOUND_STRING("They say a wish made at dawn in {HINT_CITY} comes true.")}},
+    [CITY_THEME_LEAGUE] = {{COMPOUND_STRING("The strongest TRAINERS come to {HINT_CITY}."), COMPOUND_STRING("Everyone in {HINT_CITY} dreams of the POKéMON LEAGUE."), COMPOUND_STRING("Only a TRAINER with a lot of BADGES even gets near {HINT_CITY}."), COMPOUND_STRING("The whole region watches what happens in {HINT_CITY}.")}},
 };
 
 // Indexed by the bit number of the BuildingRole.
 static const struct TalkPool sRolePools[NUM_BUILDING_ROLES] =
 {
-    [0] = {{COMPOUND_STRING("The POKéMON CENTER in {HINT_CITY} is always busy."), COMPOUND_STRING("Rest your POKéMON before heading out.")}},
-    [1] = {{COMPOUND_STRING("The MART in {HINT_CITY} has everything a TRAINER needs."), COMPOUND_STRING("Stock up on POTIONS before you go.")}},
-    [2] = {{COMPOUND_STRING("The GYM in {HINT_CITY} is a proving ground."), COMPOUND_STRING("Train hard before you challenge the GYM.")}},
-    [3] = {{COMPOUND_STRING("Only the best get this far."), COMPOUND_STRING("The LEAGUE is the end of the road for most TRAINERS.")}},
-    [4] = {{COMPOUND_STRING("Home is where your POKéMON are healed."), COMPOUND_STRING("Come back and rest any time.")}},
-    [5] = {{COMPOUND_STRING("Your things are safe on the PC."), COMPOUND_STRING("Don't leave POKéMON in the PC for too long. They get lonely.")}},
-    [6] = {{COMPOUND_STRING("The MARKET in {HINT_CITY} has bargains."), COMPOUND_STRING("Everything is fresh at the MARKET.")}},
-    [7] = {{COMPOUND_STRING("Many travelers stay at the MOTEL in {HINT_CITY}."), COMPOUND_STRING("A good night's sleep does wonders.")}},
-    [8] = {{COMPOUND_STRING("The HERB SHOP in {HINT_CITY} sells bitter remedies."), COMPOUND_STRING("Herbal medicine works, but it tastes awful.")}},
-    [9] = {{COMPOUND_STRING("Soak in the HOT SPRINGS. You'll feel like new."), COMPOUND_STRING("POKéMON love the hot springs too.")}},
-    [10] = {{COMPOUND_STRING("The HALL in {HINT_CITY} hosts all kinds of events."), COMPOUND_STRING("Something is always happening at the HALL.")}},
-    [11] = {{COMPOUND_STRING("The FAN CLUB in {HINT_CITY} is full of devoted members."), COMPOUND_STRING("Fans can talk about POKéMON for hours.")}},
-    [12] = {{COMPOUND_STRING("The kids at the SCHOOL in {HINT_CITY} study hard."), COMPOUND_STRING("Knowing your types wins battles.")}},
-    [13] = {{COMPOUND_STRING("They offer a useful service here."), COMPOUND_STRING("Ask the staff. They know their stuff.")}},
-    [14] = {{COMPOUND_STRING("This is a nice house, isn't it?"), COMPOUND_STRING("We've lived in {HINT_CITY} for years.")}},
-    [15] = {{COMPOUND_STRING("Enter a CONTEST at {HINT_CITY}'s CONTEST HALL and show off your POKéMON."), COMPOUND_STRING("Appeal is what wins a CONTEST.")}},
+    [0] = {{COMPOUND_STRING("The POKéMON CENTER in {HINT_CITY} is always busy."), COMPOUND_STRING("Rest your POKéMON before heading out."), COMPOUND_STRING("The NURSE here has never turned anyone away."), COMPOUND_STRING("Even a tough TRAINER needs a rest sometimes.")}},
+    [1] = {{COMPOUND_STRING("The MART in {HINT_CITY} has everything a TRAINER needs."), COMPOUND_STRING("Stock up on POTIONS before you go."), COMPOUND_STRING("Carry a few extra POKé BALLS. You never know."), COMPOUND_STRING("The clerk here gives good advice on what to buy.")}},
+    [2] = {{COMPOUND_STRING("The GYM in {HINT_CITY} is a proving ground."), COMPOUND_STRING("Train hard before you challenge the GYM."), COMPOUND_STRING("A GYM LEADER knows their type inside and out."), COMPOUND_STRING("Watching GYM battles is the best way to learn.")}},
+    [3] = {{COMPOUND_STRING("Only the best get this far."), COMPOUND_STRING("The LEAGUE is the end of the road for most TRAINERS."), COMPOUND_STRING("I've watched hundreds of TRAINERS try for the LEAGUE."), COMPOUND_STRING("Every CHAMPION was a beginner once.")}},
+    [4] = {{COMPOUND_STRING("Home is where your POKéMON are healed."), COMPOUND_STRING("Come back and rest any time."), COMPOUND_STRING("Our door is always open to tired travelers."), COMPOUND_STRING("A warm meal, a soft bed. What more could you want?")}},
+    [5] = {{COMPOUND_STRING("Your things are safe on the PC."), COMPOUND_STRING("Don't leave POKéMON in the PC for too long. They get lonely."), COMPOUND_STRING("Somebody made the PC system. I wonder who."), COMPOUND_STRING("I keep my favorite POKéMON on the PC and visit them.")}},
+    [6] = {{COMPOUND_STRING("The MARKET in {HINT_CITY} has bargains."), COMPOUND_STRING("Everything is fresh at the MARKET."), COMPOUND_STRING("Haggle a little at the MARKET. Everyone does."), COMPOUND_STRING("The best stalls in {HINT_CITY} open before dawn.")}},
+    [7] = {{COMPOUND_STRING("Many travelers stay at the MOTEL in {HINT_CITY}."), COMPOUND_STRING("A good night's sleep does wonders."), COMPOUND_STRING("The beds here are softer than they look."), COMPOUND_STRING("I meet TRAINERS from all over at this MOTEL.")}},
+    [8] = {{COMPOUND_STRING("The HERB SHOP in {HINT_CITY} sells bitter remedies."), COMPOUND_STRING("Herbal medicine works, but it tastes awful."), COMPOUND_STRING("My grandmother swore by herbs for every ailment."), COMPOUND_STRING("Don't mix herbs without asking the shopkeeper first.")}},
+    [9] = {{COMPOUND_STRING("Soak in the HOT SPRINGS. You'll feel like new."), COMPOUND_STRING("POKéMON love the hot springs too."), COMPOUND_STRING("The water here is hot enough to melt your troubles."), COMPOUND_STRING("Nothing beats a long soak after a long road.")}},
+    [10] = {{COMPOUND_STRING("The HALL in {HINT_CITY} hosts all kinds of events."), COMPOUND_STRING("Something is always happening at the HALL."), COMPOUND_STRING("I never miss an event at the HALL."), COMPOUND_STRING("They're setting up for something big at the HALL.")}},
+    [11] = {{COMPOUND_STRING("The FAN CLUB in {HINT_CITY} is full of devoted members."), COMPOUND_STRING("Fans can talk about POKéMON for hours."), COMPOUND_STRING("Our president loves hearing about your favorite POKéMON."), COMPOUND_STRING("Join the FAN CLUB! We have so much to talk about.")}},
+    [12] = {{COMPOUND_STRING("The kids at the SCHOOL in {HINT_CITY} study hard."), COMPOUND_STRING("Knowing your types wins battles."), COMPOUND_STRING("Our teacher says no POKéMON is weak, only misunderstood."), COMPOUND_STRING("Pay attention in class. There's a test on types tomorrow.")}},
+    [13] = {{COMPOUND_STRING("They offer a useful service here."), COMPOUND_STRING("Ask the staff. They know their stuff."), COMPOUND_STRING("People in {HINT_CITY} rely on this place."), COMPOUND_STRING("Don't be shy. They're happy to help.")}},
+    [14] = {{COMPOUND_STRING("This is a nice house, isn't it?"), COMPOUND_STRING("We've lived in {HINT_CITY} for years."), COMPOUND_STRING("Make yourself at home, but mind the POKéMON."), COMPOUND_STRING("Our house is small, but it's warm.")}},
+    [15] = {{COMPOUND_STRING("Enter a CONTEST at {HINT_CITY}'s CONTEST HALL and show off your POKéMON."), COMPOUND_STRING("Appeal is what wins a CONTEST."), COMPOUND_STRING("Raising a POKéMON for CONTESTS takes patience."), COMPOUND_STRING("The crowd at the CONTEST HALL can make or break you.")}},
 };
 
 static const struct TalkPool sThanksPool =
 {
-    {COMPOUND_STRING("Thanks to you, things are calmer in {HINT_CITY} these days."), COMPOUND_STRING("Everyone in {HINT_CITY} owes you one!")}
+    {COMPOUND_STRING("Thanks to you, things are calmer in {HINT_CITY} these days."), COMPOUND_STRING("Everyone in {HINT_CITY} owes you one!"), COMPOUND_STRING("We heard what you did. {HINT_CITY} won't forget it."), COMPOUND_STRING("It's thanks to TRAINERS like you that {HINT_CITY} is safe.")}
 };
 
 // How-to-play lines of vanilla's Oldale NPCs, by topic. A topic's carrier (GetTutorialCarrier) says one of its lines.
