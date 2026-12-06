@@ -2,7 +2,7 @@
 
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
-- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`).
+- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`); `scene.c` `RunStep` FACE_ORIGINAL indexes `sFaceScript[step->actor]` before any assert (only table scenes are tested).
   - In the table-scene step walk (`test/scene.c` `ExpectStepSlots`), require a door-kind trigger for any scene that uses `SCENE_ACTOR_ANCHOR` or a door or warp step.
   - Expose `sSceneTriggers` with its count from `scene.c` and test each row: `stageVar` equals its scene's, door kinds name an existing warp of the map, ENTER_MAP and EXIT leave `doorWarp` 0.
   - Give `struct Scene` the map its non-player local ids belong to (with an explicit "none"), assert it in `BeginScene`, and test each id is in that map's object templates and each trigger's map matches.
