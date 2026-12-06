@@ -209,6 +209,64 @@ TEST("Scene: Every scene id has a scene with steps and a name")
     }
 }
 
+struct SceneSlotVisits
+{
+    u32 branchSteps;
+    u32 walks;
+};
+
+static void ExpectSlot(const struct Scene *scene, u32 step, const char *field, u32 slot, bool32 anchorAllowed)
+{
+    if (slot < scene->numActors || (anchorAllowed && slot == SCENE_ACTOR_ANCHOR))
+        return;
+    Test_MgbaPrintf("scene %s: step %d of its list uses %s slot %d but numActors is %d; did you mean to add the actor to Scene.actors and numActors?", scene->name, step, field, slot, scene->numActors);
+    EXPECT(FALSE);
+}
+
+// Unused slot fields are 0 (the player), so every step can be checked whatever its kind.
+static void ExpectStepSlots(const struct Scene *scene, const struct SceneStep *steps, u32 numSteps, struct SceneSlotVisits *visits)
+{
+    u32 i, j;
+
+    for (i = 0; i < numSteps; i++)
+    {
+        const struct SceneStep *step = &steps[i];
+
+        ExpectSlot(scene, i, "actor", step->actor, FALSE);
+        ExpectSlot(scene, i, "chaser", step->chaser, FALSE);
+        ExpectSlot(scene, i, "target", step->target.actor, TRUE);
+        if (step->kind == SCENE_STEP_PARALLEL_WALK)
+            EXPECT(step->walks != NULL && step->numWalks <= SCENE_MAX_ACTORS);
+        for (j = 0; j < step->numWalks; j++)
+        {
+            ExpectSlot(scene, i, "walk actor", step->walks[j].actor, FALSE);
+            ExpectSlot(scene, i, "walk goal", step->walks[j].goal.actor, TRUE);
+            visits->walks++;
+        }
+        for (j = 0; j < step->numBranches; j++)
+        {
+            visits->branchSteps += step->branches[j].numSteps;
+            ExpectStepSlots(scene, step->branches[j].steps, step->branches[j].numSteps, visits);
+        }
+    }
+}
+
+TEST("Scene: Every table scene's steps, branches and walks only use listed actor slots")
+{
+    struct SceneSlotVisits visits = {0};
+    u32 id;
+
+    for (id = 0; id < SCENE_COUNT; id++)
+    {
+        const struct Scene *scene = GetScene(id);
+
+        ExpectStepSlots(scene, scene->steps, scene->numSteps, &visits);
+    }
+    // Guards against a walk that silently stops descending.
+    EXPECT_GT(visits.branchSteps, 0);
+    EXPECT_GT(visits.walks, 0);
+}
+
 // Both Route 103 rival scenes ask "battle or not yet"; the first branch fights whichever trainer the rival API picks.
 TEST("Scene: Each Route 103 rival scene asks a choice whose first branch fights the rival")
 {

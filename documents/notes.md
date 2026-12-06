@@ -93,6 +93,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-02 20:06: reviewed through `dd90db7153` (from `5acfc8444d`; main-beat hint split, no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md hand-decoded main-story-index paid off (next clear item in just-reviewed code; accessors in `region_plot.h`; e2e not run, stored state unchanged), +1 (accessor naming and `COUNTY_MAIN_SLOTS` home); remaining_work.md unchanged.
 - 2026-12-03 00:06: reviewed through `1019563f4b` (from `dd90db7153`; main-story-index accessors, no bugs; 2 nits fixed: tests still decoding by hand, one over-long comment; no running session in the folder to announce to); tech_debt.md and remaining_work.md unchanged.
 - 2026-12-03 08:07: reviewed through `c30d1a6cfd` (from `1019563f4b`; only a cleanup commit, so no review; no running session in the folder to announce to); no doc judged too big; tech_debt.md top item (scene actor ids, trigger table) planned as 6 sub-steps; remaining_work.md unchanged.
+- 2026-12-05 16:15: reviewed through `2ce171c136` (from `c30d1a6cfd`; only a documentation commit, so no review; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 1 paid off (table-scene actor-slot test in `test/scene.c`); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
