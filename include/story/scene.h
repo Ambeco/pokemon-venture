@@ -286,6 +286,9 @@ const struct SceneTrigger *SceneFindTrigger(const struct SceneTrigger *table, u3
 // SceneFindTrigger over the real trigger table (sSceneTriggers in data/scenes.h); only tests call it.
 const struct SceneTrigger *SceneFindTriggerAt(u32 mapGroup, u32 mapNum, s16 playerX, s16 playerY, bool32 mapJustLoaded);
 
+// The real trigger table (sSceneTriggers in data/scenes.h); only tests call it.
+const struct SceneTrigger *SceneGetTriggers(u32 *count);
+
 // SceneFindTrigger for the player on the current map. A hit sets the anchor of the next scene begun: its door, or
 // none for ENTER_MAP and EXIT (dropping any pending one). A miss leaves it alone.
 const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32 count, bool32 mapJustLoaded);

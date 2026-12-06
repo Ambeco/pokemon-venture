@@ -117,6 +117,12 @@ const struct SceneTrigger *SceneFindTriggerAt(u32 mapGroup, u32 mapNum, s16 play
     return SceneFindTrigger(sSceneTriggers, ARRAY_COUNT(sSceneTriggers), mapGroup, mapNum, playerX, playerY, mapJustLoaded);
 }
 
+const struct SceneTrigger *SceneGetTriggers(u32 *count)
+{
+    *count = ARRAY_COUNT(sSceneTriggers);
+    return sSceneTriggers;
+}
+
 void SceneNotifyMapLoaded(void)
 {
     sArrivalPending = TRUE;

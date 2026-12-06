@@ -267,6 +267,40 @@ TEST("Scene: Every table scene's steps, branches and walks only use listed actor
     EXPECT_GT(visits.walks, 0);
 }
 
+TEST("Scene: Every trigger row names its scene's stage var, and door kinds an existing warp of the map")
+{
+    u32 count, i;
+    const struct SceneTrigger *triggers = SceneGetTriggers(&count);
+
+    EXPECT_GT(count, 0);
+    for (i = 0; i < count; i++)
+    {
+        const struct SceneTrigger *trigger = &triggers[i];
+        const struct Scene *scene = GetScene(trigger->sceneId);
+
+        ASSUME(scene != NULL);
+        if (trigger->stageVar != scene->stageVar)
+        {
+            Test_MgbaPrintf("trigger row %d starts scene %s but watches stage var %d, not the scene's %d; did you mean to use %d?", i, scene->name, trigger->stageVar, scene->stageVar, scene->stageVar);
+            EXPECT(FALSE);
+        }
+        if (trigger->kind == SCENE_TRIGGER_ENTER_MAP || trigger->kind == SCENE_TRIGGER_EXIT)
+        {
+            EXPECT_EQ(trigger->doorWarp, 0);
+        }
+        else
+        {
+            const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(trigger->mapGroup, trigger->mapNum);
+
+            if (trigger->doorWarp >= header->events->warpCount)
+            {
+                Test_MgbaPrintf("trigger row %d: door warp %d but its map has %d warps; did you mean another doorWarp?", i, trigger->doorWarp, header->events->warpCount);
+                EXPECT(FALSE);
+            }
+        }
+    }
+}
+
 // Both Route 103 rival scenes ask "battle or not yet"; the first branch fights whichever trainer the rival API picks.
 TEST("Scene: Each Route 103 rival scene asks a choice whose first branch fights the rival")
 {
