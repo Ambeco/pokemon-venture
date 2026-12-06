@@ -213,6 +213,7 @@ struct SceneSlotVisits
 {
     u32 branchSteps;
     u32 walks;
+    bool32 usesAnchor; // per scene: set by any step that needs the trigger's door
 };
 
 static void ExpectSlot(const struct Scene *scene, u32 step, const char *field, u32 slot, bool32 anchorAllowed)
@@ -235,12 +236,17 @@ static void ExpectStepSlots(const struct Scene *scene, const struct SceneStep *s
         ExpectSlot(scene, i, "actor", step->actor, FALSE);
         ExpectSlot(scene, i, "chaser", step->chaser, FALSE);
         ExpectSlot(scene, i, "target", step->target.actor, TRUE);
+        if (step->target.actor == SCENE_ACTOR_ANCHOR || step->kind == SCENE_STEP_DOOR_OPEN
+         || step->kind == SCENE_STEP_DOOR_CLOSE || step->kind == SCENE_STEP_WARP)
+            visits->usesAnchor = TRUE;
         if (step->kind == SCENE_STEP_PARALLEL_WALK)
             EXPECT(step->walks != NULL && step->numWalks <= SCENE_MAX_ACTORS);
         for (j = 0; j < step->numWalks; j++)
         {
             ExpectSlot(scene, i, "walk actor", step->walks[j].actor, FALSE);
             ExpectSlot(scene, i, "walk goal", step->walks[j].goal.actor, TRUE);
+            if (step->walks[j].goal.actor == SCENE_ACTOR_ANCHOR)
+                visits->usesAnchor = TRUE;
             visits->walks++;
         }
         for (j = 0; j < step->numBranches; j++)
@@ -259,8 +265,22 @@ TEST("Scene: Every table scene's steps, branches and walks only use listed actor
     for (id = 0; id < SCENE_COUNT; id++)
     {
         const struct Scene *scene = GetScene(id);
+        u32 count, i;
+        const struct SceneTrigger *triggers = SceneGetTriggers(&count);
+        bool32 hasDoorTrigger = FALSE;
 
+        visits.usesAnchor = FALSE;
         ExpectStepSlots(scene, scene->steps, scene->numSteps, &visits);
+        for (i = 0; i < count; i++)
+        {
+            if (triggers[i].sceneId == id && triggers[i].kind != SCENE_TRIGGER_ENTER_MAP && triggers[i].kind != SCENE_TRIGGER_EXIT)
+                hasDoorTrigger = TRUE;
+        }
+        if (visits.usesAnchor && !hasDoorTrigger)
+        {
+            Test_MgbaPrintf("scene %s uses the anchor door but no door-kind trigger row starts it; did you mean a PROXIMITY, ON_DOOR or IN_FRONT_OF_DOOR row?", scene->name);
+            EXPECT(FALSE);
+        }
     }
     // Guards against a walk that silently stops descending.
     EXPECT_GT(visits.branchSteps, 0);
