@@ -325,6 +325,69 @@ TEST("Scene: Every trigger row names its scene's stage var, and door kinds an ex
     }
 }
 
+static bool32 MapHasObject(const struct MapHeader *header, u32 localId)
+{
+    u32 i;
+
+    for (i = 0; i < header->events->objectEventCount; i++)
+    {
+        if (header->events->objectEvents[i].localId == localId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("Scene: Every table scene with actors names the map that has their objects, and its triggers are on it")
+{
+    u32 id, slot, count, i, checked = 0;
+    const struct SceneTrigger *triggers = SceneGetTriggers(&count);
+
+    for (id = 0; id < SCENE_COUNT; id++)
+    {
+        const struct Scene *scene = GetScene(id);
+        const struct MapHeader *header;
+        u32 map;
+
+        if ((scene->numActors > 1) != (scene->map != SCENE_MAP_NONE))
+        {
+            Test_MgbaPrintf("scene %s has %d actors and map field %d; did you mean to set .map = SCENE_ON_MAP(...) exactly when it has actors besides the player?", scene->name, scene->numActors, scene->map);
+            EXPECT(FALSE);
+        }
+        if (scene->map == SCENE_MAP_NONE)
+            continue;
+        map = scene->map - 1;
+        header = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(map), MAP_NUM(map));
+        for (slot = 1; slot < scene->numActors; slot++)
+        {
+            if (!MapHasObject(header, scene->actors[slot]))
+            {
+                Test_MgbaPrintf("scene %s: actor slot %d has local id %d, which its map has no object for; did you mean another map or local id?", scene->name, slot, scene->actors[slot]);
+                EXPECT(FALSE);
+            }
+            checked++;
+        }
+        for (i = 0; i < count; i++)
+        {
+            if (triggers[i].sceneId == id && (triggers[i].mapGroup != MAP_GROUP(map) || triggers[i].mapNum != MAP_NUM(map)))
+            {
+                Test_MgbaPrintf("trigger row %d starts scene %s on map %d.%d, but the scene's actors are on map %d.%d; did you mean the scene's map?", i, scene->name, triggers[i].mapGroup, triggers[i].mapNum, MAP_GROUP(map), MAP_NUM(map));
+                EXPECT(FALSE);
+            }
+        }
+    }
+    EXPECT_GT(checked, 0);
+}
+
+TEST("Scene: beginning a scene on a map other than its actors' fails loudly")
+{
+    static const struct SceneStep steps[] = {SCENE_PAUSE(8)};
+    static const struct Scene elsewhere = {.name = "Elsewhere", .actors = {LOCALID_PLAYER, 1}, .numActors = 2, .map = SCENE_ON_MAP(MAP_ROUTE101), .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+
+    Test_LoadMapAt(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), 10, 12);
+    Test_ExpectedResult(TEST_RESULT_INVALID);
+    SceneBeginScene(&elsewhere);
+}
+
 // Both Route 103 rival scenes ask "battle or not yet"; the first branch fights whichever trainer the rival API picks.
 TEST("Scene: Each Route 103 rival scene asks a choice whose first branch fights the rival")
 {

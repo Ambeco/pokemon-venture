@@ -10,7 +10,8 @@
  *     setvar VAR_0x8004, SCENE_ID
  *     call Scene_EventScript_Run
  *
- * Actors are named by slot: slot 0 is always the player, the others are the local ids in Scene.actors. A step
+ * Actors are named by slot: slot 0 is always the player, the others are the local ids in Scene.actors. Those ids
+ * belong to Scene.map (SCENE_ON_MAP); beginning the scene on another map fails loudly and ends it. A step
  * of an unknown kind fails loudly, naming the kind, instead of doing nothing.
  * A walk or parallel_walk fails loudly when its goal is blocked or not reachable within the search window.
  *
@@ -185,11 +186,16 @@ struct SceneTrigger
     u8 doorFacing;  // enum Direction the anchor door faces; DIR_NONE (unset) counts as south
 };
 
+// Scene.map is offset by one so that unset means none (MAP_ values start at 0).
+#define SCENE_MAP_NONE 0
+#define SCENE_ON_MAP(mapId) ((mapId) + 1)
+
 struct Scene
 {
     const char *name; // for failure messages
     u8 actors[SCENE_MAX_ACTORS];      // local ids by slot; slot 0 is ignored (the player)
     u8 numActors;                     // slots in use, counting the player
+    u16 map;                          // whose local ids `actors` holds; SCENE_MAP_NONE for a player-only scene
     u16 stageVar;                     // advance writes here
     u8 numSteps;
     const struct SceneStep *steps;

@@ -97,6 +97,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-06 00:10: reviewed through `16796cd4e6` (from `2ce171c136`; slot test and four-line NPC pools, no findings, NpcTalk tests pass; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 2 paid off (`SceneGetTriggers`, trigger-row test); remaining_work.md unchanged.
 - 2026-12-06 08:20: reviewed through `cd4f27b7eb` (from `16796cd4e6`; trigger-row test, no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 3 paid off (door-kind trigger required for anchor scenes, in `test/scene.c`); remaining_work.md unchanged.
 - 2026-12-07 00:05: reviewed through `db1d29a8ff` (from `cd4f27b7eb`; 4 nits fixed: anchor check now rejects doorless rows, `SceneTriggerHasDoor`, test name, garbled bullet; no running session in the folder to announce to); tech_debt.md and remaining_work.md unchanged.
+- 2026-12-07 08:25: reviewed through `f668541316` (from `db1d29a8ff`; only a cleanup commit, so no review; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 4 paid off (`Scene.map`, asserted in `BeginScene`; e2e not run); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
