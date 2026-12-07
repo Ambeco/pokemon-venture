@@ -137,7 +137,7 @@ const struct SceneTrigger *SceneArmTrigger(const struct SceneTrigger *table, u32
     trigger = SceneFindTrigger(table, count, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, player->currentCoords.x, player->currentCoords.y, mapJustLoaded);
     if (trigger == NULL)
         return NULL;
-    if (trigger->kind == SCENE_TRIGGER_ENTER_MAP || trigger->kind == SCENE_TRIGGER_EXIT)
+    if (!SceneTriggerHasDoor(trigger->kind))
     {
         sNextAnchor.set = FALSE;
     }

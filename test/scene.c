@@ -257,7 +257,7 @@ static void ExpectStepSlots(const struct Scene *scene, const struct SceneStep *s
     }
 }
 
-TEST("Scene: Every table scene's steps, branches and walks only use listed actor slots")
+TEST("Scene: Every table scene only uses listed actor slots, and an anchor scene only door triggers")
 {
     struct SceneSlotVisits visits = {0};
     u32 id;
@@ -267,18 +267,22 @@ TEST("Scene: Every table scene's steps, branches and walks only use listed actor
         const struct Scene *scene = GetScene(id);
         u32 count, i;
         const struct SceneTrigger *triggers = SceneGetTriggers(&count);
-        bool32 hasDoorTrigger = FALSE;
+        u32 doorRows = 0, doorlessRows = 0;
 
         visits.usesAnchor = FALSE;
         ExpectStepSlots(scene, scene->steps, scene->numSteps, &visits);
         for (i = 0; i < count; i++)
         {
-            if (triggers[i].sceneId == id && triggers[i].kind != SCENE_TRIGGER_ENTER_MAP && triggers[i].kind != SCENE_TRIGGER_EXIT)
-                hasDoorTrigger = TRUE;
+            if (triggers[i].sceneId != id)
+                continue;
+            if (SceneTriggerHasDoor(triggers[i].kind))
+                doorRows++;
+            else
+                doorlessRows++;
         }
-        if (visits.usesAnchor && !hasDoorTrigger)
+        if (visits.usesAnchor && (doorRows == 0 || doorlessRows != 0))
         {
-            Test_MgbaPrintf("scene %s uses the anchor door but no door-kind trigger row starts it; did you mean a PROXIMITY, ON_DOOR or IN_FRONT_OF_DOOR row?", scene->name);
+            Test_MgbaPrintf("scene %s uses the anchor door but has %d door-kind and %d doorless trigger rows; did you mean only PROXIMITY, ON_DOOR or IN_FRONT_OF_DOOR rows?", scene->name, doorRows, doorlessRows);
             EXPECT(FALSE);
         }
     }
@@ -304,7 +308,7 @@ TEST("Scene: Every trigger row names its scene's stage var, and door kinds an ex
             Test_MgbaPrintf("trigger row %d starts scene %s but watches stage var %d, not the scene's %d; did you mean to use %d?", i, scene->name, trigger->stageVar, scene->stageVar, scene->stageVar);
             EXPECT(FALSE);
         }
-        if (trigger->kind == SCENE_TRIGGER_ENTER_MAP || trigger->kind == SCENE_TRIGGER_EXIT)
+        if (!SceneTriggerHasDoor(trigger->kind))
         {
             EXPECT_EQ(trigger->doorWarp, 0);
         }
