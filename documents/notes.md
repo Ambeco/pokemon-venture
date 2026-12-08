@@ -51,7 +51,6 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - Headless tests cannot run `Std_ObtainItem` (never returns; likely `showitemdescription` or the fanfare wait without VBlank) or a real battle: give scenes are stepped from C, battle steps only check the configured params.
 - `ScriptContext_IsEnabled` is false while a script waits on a menu: scene tests run a fixed frame budget and stop on `gSpecialVar_Result == SCENE_RESULT_END`; list menus read `newAndRepeatedKeys` (`Test_PressKeys` sets it). Test builds are short of EWRAM: walk paths share one `sWalkDirs` buffer.
 - Rejected: debug "checkpoints" (snapshot flags and vars per key item or badge, restore from a menu); emulator save states already do this, and an in-ROM save file needs new save-sector handling.
-- `test/e2e` `Lilycove City: the hinter Man3` failed at the box frame pixels (text identical) on 2026-11-15, while the Mossdeep tests passed; not investigated.
 - Two-state vars to flags: `map_script_2` and `coord_event` can test only a var, so a var that guards one stays a var unless the map's on-transition script copies the flag into `VAR_TEMP_0` (done for `SS_TIDAL_SCOTT_STATE`, `HAS_ENTERED_BATTLE_FRONTIER`; temp vars are cleared before on-transition runs). The remaining two-state vars are in vars.md. Renumbering shifted every minigame/engine/legacy var address, so old saves misread them. `make check` does not run these scripts: play the SS Tidal Scott scene, the Battle Frontier gate greeting, the Latios/Latias TV choice and the Route 128 Kyogre scene (`FLAG_KYOGRE_AWAKENED_SCENE`) once in the emulator. Legacy vars above `ROUTE128_STATE` shifted down one address, so old saves misread them.
 
 ## Chapter ports
@@ -98,6 +97,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-06 08:20: reviewed through `cd4f27b7eb` (from `16796cd4e6`; trigger-row test, no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 3 paid off (door-kind trigger required for anchor scenes, in `test/scene.c`); remaining_work.md unchanged.
 - 2026-12-07 00:05: reviewed through `db1d29a8ff` (from `cd4f27b7eb`; 4 nits fixed: anchor check now rejects doorless rows, `SceneTriggerHasDoor`, test name, garbled bullet; no running session in the folder to announce to); tech_debt.md and remaining_work.md unchanged.
 - 2026-12-07 08:25: reviewed through `f668541316` (from `db1d29a8ff`; only a cleanup commit, so no review; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item sub-step 4 paid off (`Scene.map`, asserted in `BeginScene`; e2e not run); remaining_work.md unchanged.
+- 2026-12-07 16:16: reviewed through `013d2c4ab5` (from `f668541316`; 1 nit fixed in `40852fcb6d`: `SCENE_MAP_ID`; no design/responsibility/dependency findings; e2e 33/34, only the known Lilycove golden, no Littleroot scene recipe exists; no running session in the folder to announce to); tech_debt.md e2e line reworded; remaining_work.md unchanged.
 
 ## Vanilla state scan
 
