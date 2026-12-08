@@ -355,7 +355,7 @@ TEST("Scene: Every table scene with actors names the map that has their objects,
         }
         if (scene->map == SCENE_MAP_NONE)
             continue;
-        map = scene->map - 1;
+        map = SCENE_MAP_ID(scene->map);
         header = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(map), MAP_NUM(map));
         for (slot = 1; slot < scene->numActors; slot++)
         {

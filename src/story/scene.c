@@ -194,7 +194,7 @@ static bool32 IsOnSceneMap(const struct Scene *scene)
 
     if (scene->map == SCENE_MAP_NONE)
         return TRUE;
-    map = scene->map - 1;
+    map = SCENE_MAP_ID(scene->map);
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
 }
 
@@ -203,7 +203,7 @@ static void BeginScene(const struct Scene *scene)
     if (scene != NULL)
     {
         assertf(IsOnSceneMap(scene), "scene %s began on map %d.%d, but its actors are on map %d.%d; did you mean to start it there, or to change Scene.map?",
-                scene->name, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, MAP_GROUP((scene->map - 1)), MAP_NUM((scene->map - 1)))
+                scene->name, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, MAP_GROUP(SCENE_MAP_ID(scene->map)), MAP_NUM(SCENE_MAP_ID(scene->map)))
         {
             scene = NULL;
         }

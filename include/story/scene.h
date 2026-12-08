@@ -189,6 +189,7 @@ struct SceneTrigger
 // Scene.map is offset by one so that unset means none (MAP_ values start at 0).
 #define SCENE_MAP_NONE 0
 #define SCENE_ON_MAP(mapId) ((mapId) + 1)
+#define SCENE_MAP_ID(sceneMap) ((sceneMap) - 1) // the MAP_ value; not for SCENE_MAP_NONE
 
 struct Scene
 {
