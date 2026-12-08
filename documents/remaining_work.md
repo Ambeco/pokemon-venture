@@ -150,7 +150,7 @@
 ### Milestone 1: NPC texts shuffled, still hinting the current arcs and chapter
 
 - Builds on Milestone 1a's accessor and descriptor, so it needs no redesign when chapters are ported.
-- Grow the text pools in `src/story/npc_talk.c` (four hand lines per theme and role, one thank-you pool, three gym shapes, plus the extracted Kanto lines): theme-specific lines per building role, thank-yous that depend on the arc state, and far references (see Milestone 1a). Check the pool lines (including the `\p` paragraph breaks of extracted ones) in-game once.
+- Grow the text pools in `src/story/npc_talk.c` (four hand lines per theme and role but two per Kanto theme, one thank-you pool, three gym shapes, plus the extracted lines): theme-specific lines per building role, thank-yous that depend on the arc state, and far references (see Milestone 1a). Check the pool lines (including the `\p` paragraph breaks of extracted ones) in-game once.
 - Extracted Kanto and Hoenn text (`Kanto.md`; `tools/misc/extract_npc_talk.py` extracts plain-talk NPCs only):
   - Delete the now-unused text labels of the Emerald NPCs converted to `generic_npc_talk` (their texts live in the extracted pools or were dropped on review), after checking that nothing else reads them.
   - Place a Pokémon-and-owner pair (`NpcMonTalk`) as one generic NPC with a follower in generated maps (Milestone 8), and add the cry NPCs of the deferred roles.

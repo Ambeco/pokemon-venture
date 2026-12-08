@@ -165,6 +165,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tools/misc/extract_npc_talk.py reads an old commit
 
       - name: Install binutils
         run: |

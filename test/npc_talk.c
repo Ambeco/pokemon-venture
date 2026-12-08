@@ -182,6 +182,43 @@ TEST("NpcTalk: Every Pokémon has a cry line, an owner line only if it has one, 
     EXPECT_NE(PickNpcMonTalk(SPECIES_ZIGZAGOON, 0), PickNpcMonTalk(SPECIES_ZIGZAGOON, 1));
 }
 
+static bool32 IsBabbleText(const u8 *text)
+{
+    u32 i;
+
+    for (i = 0; i < GetNpcBabblePoolSize(); i++)
+    {
+        ExpandHintTemplate(sExpected, GetNpcBabbleLine(i), LILYCOVE, &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+        BreakStringForFieldMessage(sExpected);
+        if (StringCompare(text, sExpected) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+TEST("NpcTalk: Some city and route NPCs babble, saying a babble line")
+{
+    struct RegionTilePos pos;
+    u32 localId, inCity = 0, onRoute = 0;
+
+    EXPECT_EQ(FindSpecialLocationByMapSec(MAPSEC_ROUTE_117, &pos), TRUE);
+    for (localId = 0; localId < 32; localId++)
+    {
+        if (WriteGenericNpcTalk(gStringVar4, LILYCOVE, 0, localId, 20) == NPC_TALK_BABBLE)
+        {
+            inCity++;
+            EXPECT(IsBabbleText(gStringVar4));
+        }
+        if (WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, localId, 20) == NPC_TALK_BABBLE)
+        {
+            onRoute++;
+            EXPECT(IsBabbleText(gStringVar4));
+        }
+    }
+    EXPECT_GT(inCity, 0);
+    EXPECT_GT(onRoute, 0);
+}
+
 // TRUE iff `text` is a line of the topic as an NPC whose nearest city is hintCounty's says it.
 static bool32 IsTopicText(const u8 *text, u32 topic, u32 hintCounty)
 {

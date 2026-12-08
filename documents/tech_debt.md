@@ -66,7 +66,10 @@ One line per item, roughly highest priority first. Delete an item when it is pai
 - Hinter bindings are literals (`chapter_hinter slot, beat, selector`) in the hand-edited city `scripts.inc` files (Lilycove, Rustboro, Dewford, Mauville, Slateport); a `numHinters` or chapter-slot change silently desyncs them and only the per-NPC talk tests in `test/pokemon_center_news.c` notice; each also repeats the same fall-through-to-`generic_npc_talk` block (one macro could hold it).
 - `tools/misc/vanilla_state_scan.py`: `main()` writes all three reports inline (`closure` nested in it), nothing tests the script, and its depth limit leaves 25 entry scripts' hints incomplete.
 - `documents/vanilla_state/` holds ~1.5 MB of generated output among the hand-written docs: decide whether to keep it there, move it, or generate it on demand.
-- `npc_talk.c` holds the pools, the tutorial carrier deal and the route-cell lookup in one file; the deal wants its own module.
+- `npc_talk.c` holds the pools, the tutorial carrier deal, the route-cell lookup and the `NpcMonTalk` follower records (unused by talk picking) in one file; the deal and the records want their own modules.
+- `extract_npc_talk.py` slogans: the seven Sevii ones name their island ("Friends Gather at Knot Island") in any TINY_ISLAND city, whose NPCs also quote different mottos; decide whether to drop or rewrite them.
+- Extracted babble assumes surroundings (sea, ships, caves, flowers) a city may lack, and contest-hall "MC:" lines are one contest's speaker; `DROP_LABELS` review needed.
+- `extract_npc_talk.py`: reads Hoenn texts by `git archive` of an old commit (so `make check` needs full history), and `all_texts` keys owners by label suffix, so a duplicate suffix silently picks the last map's text.
 - `ShowRouteNpcTalk`/`FindSpecialLocationByMapSec`: a route NPC finds its tile only through a special location's MAPSEC (Route 117); there is no map-to-tile table.
 - `emerald_tiles.h`: `SpecialTile` initializer macros (`SPECIAL`, `LANDMARK`, `SUBURBAN_*`) multiply with every new per-place flag; positional fields.
 - `WriteRouteNpcTalk`: the hash input packs county, localId, mainIndex, x and y by shifts (`x << 23 | y << 28`) that overlap once x >= 32, y >= 16 or mainIndex >= 128; hash the fields separately.

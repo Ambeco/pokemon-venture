@@ -28,21 +28,10 @@ struct TalkPool
     const u8 *lines[LINES_PER_POOL];
 };
 
-struct TutorialLine
+// A line of a flat table that several keys share (topic, theme or building role).
+struct KeyedLine
 {
-    u32 topic;
-    const u8 *line;
-};
-
-struct ExtractedRoleLine
-{
-    u32 role;
-    const u8 *line;
-};
-
-struct ExtractedThemeLine
-{
-    u32 theme;
+    u32 key;
     const u8 *line;
 };
 
@@ -105,7 +94,7 @@ static const struct TalkPool sThanksPool =
 };
 
 // How-to-play lines of vanilla's Oldale NPCs, by topic. A topic's carrier (GetTutorialCarrier) says one of its lines.
-static const struct TutorialLine sTutorialLines[] =
+static const struct KeyedLine sTutorialLines[] =
 {
     {TUTORIAL_TOPIC_PARTY_ORDER, COMPOUND_STRING("When a POKéMON battle starts, the one at the left of the list goes out first. Try switching around the order of your POKéMON. It could give you an advantage.")},
     {TUTORIAL_TOPIC_LEVELLING, COMPOUND_STRING("When POKéMON battle, they eventually level up and become stronger.")},
@@ -149,44 +138,24 @@ static u32 GetPoolSize(const struct TalkPool *pool)
     return n;
 }
 
-static u32 CountExtractedThemeLines(u32 theme)
+static u32 CountKeyedLines(const struct KeyedLine *lines, u32 count, u32 key)
 {
     u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sExtractedThemeLines); i++)
-        n += sExtractedThemeLines[i].theme == theme;
+    for (i = 0; i < count; i++)
+        n += lines[i].key == key;
     return n;
 }
 
-static const u8 *GetExtractedThemeLine(u32 theme, u32 index)
+// The index-th line of the key, or NULL past its last.
+static const u8 *GetKeyedLine(const struct KeyedLine *lines, u32 count, u32 key, u32 index)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sExtractedThemeLines); i++)
+    for (i = 0; i < count; i++)
     {
-        if (sExtractedThemeLines[i].theme == theme && index-- == 0)
-            return sExtractedThemeLines[i].line;
-    }
-    return NULL;
-}
-
-static u32 CountExtractedRoleLines(u32 role)
-{
-    u32 i, n = 0;
-
-    for (i = 0; i < ARRAY_COUNT(sExtractedRoleLines); i++)
-        n += sExtractedRoleLines[i].role == role;
-    return n;
-}
-
-static const u8 *GetExtractedRoleLine(u32 role, u32 index)
-{
-    u32 i;
-
-    for (i = 0; i < ARRAY_COUNT(sExtractedRoleLines); i++)
-    {
-        if (sExtractedRoleLines[i].role == role && index-- == 0)
-            return sExtractedRoleLines[i].line;
+        if (lines[i].key == key && index-- == 0)
+            return lines[i].line;
     }
     return NULL;
 }
@@ -241,7 +210,7 @@ const struct NpcMonTalk *PickNpcMonTalk(u32 species, u32 pick)
 
 u32 GetNpcThemePoolSize(u32 theme)
 {
-    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) + CountExtractedThemeLines(theme) : 0;
+    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) + CountKeyedLines(sExtractedThemeLines, ARRAY_COUNT(sExtractedThemeLines), theme) : 0;
 }
 
 const u8 *GetNpcThemeLine(u32 theme, u32 pick)
@@ -254,7 +223,7 @@ const u8 *GetNpcThemeLine(u32 theme, u32 pick)
     }
     pick %= size;
     own = GetPoolSize(&sThemePools[theme]);
-    return pick < own ? sThemePools[theme].lines[pick] : GetExtractedThemeLine(theme, pick - own);
+    return pick < own ? sThemePools[theme].lines[pick] : GetKeyedLine(sExtractedThemeLines, ARRAY_COUNT(sExtractedThemeLines), theme, pick - own);
 }
 
 // Bit number of a single BuildingRole bit, or NUM_BUILDING_ROLES when role is not exactly one known bit.
@@ -274,7 +243,7 @@ u32 GetNpcRolePoolSize(u32 role)
 {
     u32 n = GetRoleIndex(role);
 
-    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) + CountExtractedRoleLines(role) : 0;
+    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) + CountKeyedLines(sExtractedRoleLines, ARRAY_COUNT(sExtractedRoleLines), role) : 0;
 }
 
 const u8 *GetNpcRoleLine(u32 role, u32 pick)
@@ -287,7 +256,7 @@ const u8 *GetNpcRoleLine(u32 role, u32 pick)
     }
     pick %= size;
     own = GetPoolSize(&sRolePools[GetRoleIndex(role)]);
-    return pick < own ? sRolePools[GetRoleIndex(role)].lines[pick] : GetExtractedRoleLine(role, pick - own);
+    return pick < own ? sRolePools[GetRoleIndex(role)].lines[pick] : GetKeyedLine(sExtractedRoleLines, ARRAY_COUNT(sExtractedRoleLines), role, pick - own);
 }
 
 u32 GetNpcTutorialLineCount(void)
@@ -301,7 +270,7 @@ const u8 *GetNpcTutorialLine(u32 index, u32 *topic)
     {
         index = 0;
     }
-    *topic = sTutorialLines[index].topic;
+    *topic = sTutorialLines[index].key;
     return sTutorialLines[index].line;
 }
 
@@ -390,21 +359,13 @@ static u32 GetRouteTopic(u32 x, u32 y)
 // The pick-th line of the topic.
 static const u8 *PickTutorialLine(u32 topic, u32 pick)
 {
-    u32 i, n = 0;
+    u32 n = CountKeyedLines(sTutorialLines, ARRAY_COUNT(sTutorialLines), topic);
 
-    for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
-        n += sTutorialLines[i].topic == topic;
     assertf(n != 0, "tutorial topic %d has no line; did you mean to add one to sTutorialLines?", topic)
     {
         return sTutorialLines[0].line;
     }
-    pick %= n;
-    for (i = 0; i < ARRAY_COUNT(sTutorialLines); i++)
-    {
-        if (sTutorialLines[i].topic == topic && pick-- == 0)
-            return sTutorialLines[i].line;
-    }
-    return sTutorialLines[0].line;
+    return GetKeyedLine(sTutorialLines, ARRAY_COUNT(sTutorialLines), topic, pick % n);
 }
 
 u32 GetNpcThanksPoolSize(void)
