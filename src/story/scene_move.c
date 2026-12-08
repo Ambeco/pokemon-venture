@@ -45,11 +45,11 @@ static bool32 CanWalkerStep(void *context, s16 x, s16 y, enum Direction dir)
 
 u8 GetActorLocalId(const struct Scene *scene, u32 slot)
 {
-    assertf(slot < scene->numActors, "scene %s uses actor slot %d but lists only %d actors; did you mean to add it to Scene.actors and numActors?", scene->name, slot, scene->numActors)
+    assertf(slot <= scene->numNpcs, "scene %s uses actor slot %d but lists only %d actors besides the player; did you mean to add it to Scene.npcs and numNpcs?", scene->name, slot, scene->numNpcs)
     {
         return LOCALID_PLAYER;
     }
-    return slot == SCENE_ACTOR_PLAYER ? LOCALID_PLAYER : scene->actors[slot];
+    return slot == SCENE_ACTOR_PLAYER ? LOCALID_PLAYER : scene->npcs[slot - 1];
 }
 
 struct ObjectEvent *GetActorObject(const struct Scene *scene, u32 slot)

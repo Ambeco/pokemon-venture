@@ -205,7 +205,7 @@ TEST("Scene: Every scene id has a scene with steps and a name")
         ASSUME(scene != NULL);
         EXPECT(scene->numSteps > 0);
         EXPECT(scene->name != NULL);
-        EXPECT(scene->numActors >= 1 && scene->numActors <= SCENE_MAX_ACTORS);
+        EXPECT(scene->numNpcs <= SCENE_MAX_NPCS);
     }
 }
 
@@ -218,9 +218,9 @@ struct SceneSlotVisits
 
 static void ExpectSlot(const struct Scene *scene, u32 step, const char *field, u32 slot, bool32 anchorAllowed)
 {
-    if (slot < scene->numActors || (anchorAllowed && slot == SCENE_ACTOR_ANCHOR))
+    if (slot <= scene->numNpcs || (anchorAllowed && slot == SCENE_ACTOR_ANCHOR))
         return;
-    Test_MgbaPrintf("scene %s: step %d of its list uses %s slot %d but numActors is %d; did you mean to add the actor to Scene.actors and numActors?", scene->name, step, field, slot, scene->numActors);
+    Test_MgbaPrintf("scene %s: step %d of its list uses %s slot %d but numNpcs is %d; did you mean to add the actor to Scene.npcs and numNpcs?", scene->name, step, field, slot, scene->numNpcs);
     EXPECT(FALSE);
 }
 
@@ -348,20 +348,20 @@ TEST("Scene: Every table scene with actors names the map that has their objects,
         const struct MapHeader *header;
         u32 map;
 
-        if ((scene->numActors > 1) != (scene->map != SCENE_MAP_NONE))
+        if ((scene->numNpcs > 0) != (scene->map != SCENE_MAP_NONE))
         {
-            Test_MgbaPrintf("scene %s has %d actors and map field %d; did you mean to set .map = SCENE_ON_MAP(...) exactly when it has actors besides the player?", scene->name, scene->numActors, scene->map);
+            Test_MgbaPrintf("scene %s has %d actors besides the player and map field %d; did you mean to set .map = SCENE_ON_MAP(...) exactly when it has some?", scene->name, scene->numNpcs, scene->map);
             EXPECT(FALSE);
         }
         if (scene->map == SCENE_MAP_NONE)
             continue;
         map = SCENE_MAP_ID(scene->map);
         header = Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(map), MAP_NUM(map));
-        for (slot = 1; slot < scene->numActors; slot++)
+        for (slot = 1; slot <= scene->numNpcs; slot++)
         {
-            if (!MapHasObject(header, scene->actors[slot]))
+            if (!MapHasObject(header, scene->npcs[slot - 1]))
             {
-                Test_MgbaPrintf("scene %s: actor slot %d has local id %d, which its map has no object for; did you mean another map or local id?", scene->name, slot, scene->actors[slot]);
+                Test_MgbaPrintf("scene %s: actor slot %d has local id %d, which its map has no object for; did you mean another map or local id?", scene->name, slot, scene->npcs[slot - 1]);
                 EXPECT(FALSE);
             }
             checked++;
@@ -381,7 +381,7 @@ TEST("Scene: Every table scene with actors names the map that has their objects,
 TEST("Scene: beginning a scene on a map other than its actors' fails loudly")
 {
     static const struct SceneStep steps[] = {SCENE_PAUSE(8)};
-    static const struct Scene elsewhere = {.name = "Elsewhere", .actors = {LOCALID_PLAYER, 1}, .numActors = 2, .map = SCENE_ON_MAP(MAP_ROUTE101), .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    static const struct Scene elsewhere = {.name = "Elsewhere", .npcs = {1}, .numNpcs = 1, .map = SCENE_ON_MAP(MAP_ROUTE101), .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     Test_LoadMapAt(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), 10, 12);
     Test_ExpectedResult(TEST_RESULT_INVALID);
@@ -987,8 +987,6 @@ static void LoadTestMap(void)
     static const struct Scene sceneName = \
     { \
         .name = #sceneName, \
-        .actors = {LOCALID_PLAYER}, \
-        .numActors = 1, \
         .stageVar = VAR_TEMP_1, \
         .numSteps = ARRAY_COUNT(stepsArray), \
         .steps = stepsArray, \
@@ -1246,7 +1244,7 @@ TEST("Scene: give with a full bag runs its bag-full branch and then ends the sce
     u32 item = 0, quantity = 0;
     struct SceneBranch full[] = {SCENE_BRANCH(NULL, sSetFlag1)};
     struct SceneStep steps[] = {SCENE_GIVE_OR_ELSE(ITEM_POTION, 1, full), SCENE_SET_FLAG(FLAG_TEMP_5), SCENE_ADVANCE(1)};
-    struct Scene scene = {.name = "GiveFullBranch", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "GiveFullBranch", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     StepGiveSceneByHand(&scene, FALSE, &item, &quantity);
@@ -1261,7 +1259,7 @@ TEST("Scene: a full-bag give inside a yes branch ends the whole scene: nothing a
     struct SceneStep inner[] = {SCENE_GIVE(ITEM_POTION, 1), SCENE_SET_FLAG(FLAG_TEMP_4)};
     struct SceneBranch branches[] = {SCENE_BRANCH(NULL, inner), SCENE_EMPTY_BRANCH(NULL)};
     struct SceneStep steps[] = {SCENE_ASK_YES_NO(sTestQuestion, branches), SCENE_SET_FLAG(FLAG_TEMP_5), SCENE_ADVANCE(1)};
-    struct Scene scene = {.name = "GiveFullNested", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "GiveFullNested", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     StepGiveSceneByHand(&scene, FALSE, &item, &quantity);
@@ -1276,7 +1274,7 @@ TEST("Scene: give with a received item and a bag-full branch skips the branch")
     u32 item = 0, quantity = 0;
     struct SceneBranch full[] = {SCENE_BRANCH(NULL, sSetFlag1)};
     struct SceneStep steps[] = {SCENE_GIVE_OR_ELSE(ITEM_POTION, 1, full), SCENE_SET_FLAG(FLAG_TEMP_5), SCENE_ADVANCE(1)};
-    struct Scene scene = {.name = "GiveFullBranchReceived", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "GiveFullBranchReceived", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     StepGiveSceneByHand(&scene, TRUE, &item, &quantity);
@@ -1289,7 +1287,7 @@ TEST("Scene: custom runs its script as a subroutine and the scene carries on aft
 {
     const u8 *script = OVERWORLD_SCRIPT(setvar VAR_TEMP_2, 7; return);
     struct SceneStep steps[] = {SCENE_CUSTOM(script), SCENE_SET_FLAG(FLAG_TEMP_5)};
-    struct Scene scene = {.name = "Custom", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "Custom", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     VarSet(VAR_TEMP_2, 0);
@@ -1303,7 +1301,7 @@ TEST("Scene: custom runs its script as a subroutine and the scene carries on aft
 TEST("Scene: a trainer battle step configures a single no-intro battle against its trainer and waits")
 {
     struct SceneStep steps[] = {SCENE_BATTLE_TRAINER(TRAINER_ROXANNE_1, sTestDefeatText), SCENE_SET_FLAG(FLAG_TEMP_5)};
-    struct Scene scene = {.name = "TrainerBattle", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "TrainerBattle", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     RunSceneUntilWait(&scene);
@@ -1317,7 +1315,7 @@ TEST("Scene: a trainer battle step configures a single no-intro battle against i
 TEST("Scene: a wild battle step creates the wild Pokémon and waits")
 {
     struct SceneStep steps[] = {SCENE_BATTLE_WILD(SPECIES_RALTS, 7), SCENE_SET_FLAG(FLAG_TEMP_5)};
-    struct Scene scene = {.name = "WildBattle", .actors = {LOCALID_PLAYER}, .numActors = 1, .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
+    struct Scene scene = {.name = "WildBattle", .stageVar = VAR_TEMP_1, .numSteps = ARRAY_COUNT(steps), .steps = steps};
 
     LoadTestMap();
     RunSceneUntilWait(&scene);

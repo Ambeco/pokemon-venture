@@ -41,8 +41,8 @@ static const struct SceneStep sLittlerootNeedPokemonSteps[] =
 static const struct Scene sLittlerootNeedPokemon =
 {
     .name = "LittlerootNeedPokemon",
-    .actors = {LOCALID_PLAYER, LOCALID_LITTLEROOT_TWIN},
-    .numActors = 2,
+    .npcs = {LOCALID_LITTLEROOT_TWIN},
+    .numNpcs = 1,
     .map = SCENE_ON_MAP(MAP_LITTLEROOT_TOWN),
     .stageVar = SCENE_SAVE_BIRCH_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sLittlerootNeedPokemonSteps),
@@ -68,8 +68,8 @@ static const struct SceneStep sLittlerootTwinAsksSteps[] =
 static const struct Scene sLittlerootTwinAsks =
 {
     .name = "LittlerootTwinAsks",
-    .actors = {LOCALID_PLAYER, LOCALID_LITTLEROOT_TWIN},
-    .numActors = 2,
+    .npcs = {LOCALID_LITTLEROOT_TWIN},
+    .numNpcs = 1,
     .map = SCENE_ON_MAP(MAP_LITTLEROOT_TOWN),
     .stageVar = SCENE_SAVE_BIRCH_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sLittlerootTwinAsksSteps),
@@ -122,8 +122,8 @@ static const struct SceneStep sLittlerootArriveFemaleSteps[] = LITTLEROOT_ARRIVA
 static const struct Scene sLittlerootArriveMale =
 {
     .name = "LittlerootArriveMale",
-    .actors = {LOCALID_PLAYER, LOCALID_LITTLEROOT_MOM},
-    .numActors = 2,
+    .npcs = {LOCALID_LITTLEROOT_MOM},
+    .numNpcs = 1,
     .map = SCENE_ON_MAP(MAP_LITTLEROOT_TOWN),
     .stageVar = SCENE_MOVING_IN_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sLittlerootArriveMaleSteps),
@@ -133,8 +133,8 @@ static const struct Scene sLittlerootArriveMale =
 static const struct Scene sLittlerootArriveFemale =
 {
     .name = "LittlerootArriveFemale",
-    .actors = {LOCALID_PLAYER, LOCALID_LITTLEROOT_MOM},
-    .numActors = 2,
+    .npcs = {LOCALID_LITTLEROOT_MOM},
+    .numNpcs = 1,
     .map = SCENE_ON_MAP(MAP_LITTLEROOT_TOWN),
     .stageVar = SCENE_MOVING_IN_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sLittlerootArriveFemaleSteps),
@@ -168,8 +168,8 @@ static const struct SceneStep sRoute101RescueSteps[] =
 static const struct Scene sRoute101Rescue =
 {
     .name = "Route101Rescue",
-    .actors = {LOCALID_PLAYER, LOCALID_ROUTE101_BIRCH, LOCALID_ROUTE101_ZIGZAGOON},
-    .numActors = 3,
+    .npcs = {LOCALID_ROUTE101_BIRCH, LOCALID_ROUTE101_ZIGZAGOON},
+    .numNpcs = 2,
     .map = SCENE_ON_MAP(MAP_ROUTE101),
     .stageVar = SCENE_SAVE_BIRCH_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sRoute101RescueSteps),
@@ -208,8 +208,8 @@ static const struct SceneStep sRoute101BagSteps[] =
 static const struct Scene sRoute101Bag =
 {
     .name = "Route101Bag",
-    .actors = {LOCALID_PLAYER, LOCALID_ROUTE101_BIRCH, LOCALID_ROUTE101_ZIGZAGOON},
-    .numActors = 3,
+    .npcs = {LOCALID_ROUTE101_BIRCH, LOCALID_ROUTE101_ZIGZAGOON},
+    .numNpcs = 2,
     .map = SCENE_ON_MAP(MAP_ROUTE101),
     .stageVar = SCENE_SAVE_BIRCH_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sRoute101BagSteps),
@@ -264,8 +264,6 @@ static const struct SceneStep sLabStarterSteps[] =
 static const struct Scene sLabStarter =
 {
     .name = "LabStarter",
-    .actors = {LOCALID_PLAYER},
-    .numActors = 1,
     .stageVar = SCENE_SAVE_BIRCH_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sLabStarterSteps),
     .steps = sLabStarterSteps,
@@ -307,8 +305,6 @@ static const struct SceneStep sMossdeepSuperRodSteps[] =
 static const struct Scene sMossdeepSuperRod =
 {
     .name = "MossdeepSuperRod",
-    .actors = {LOCALID_PLAYER},
-    .numActors = 1,
     .stageVar = SCENE_MOSSDEEP_SUPER_ROD_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sMossdeepSuperRodSteps),
     .steps = sMossdeepSuperRodSteps,
@@ -348,8 +344,6 @@ static const struct SceneStep sceneName##Steps[] = \
 static const struct Scene sceneName = \
 { \
     .name = #sceneName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_RIVAL_DEX_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(sceneName##Steps), \
     .steps = sceneName##Steps, \
@@ -395,8 +389,6 @@ static const struct SceneStep sDewfordOldRodSteps[] =
 static const struct Scene sDewfordOldRod =
 {
     .name = "DewfordOldRod",
-    .actors = {LOCALID_PLAYER},
-    .numActors = 1,
     .stageVar = SCENE_DEWFORD_OLD_ROD_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sDewfordOldRodSteps),
     .steps = sDewfordOldRodSteps,
@@ -438,8 +430,6 @@ static const struct SceneStep sRoute118GoodRodSteps[] =
 static const struct Scene sRoute118GoodRod =
 {
     .name = "Route118GoodRod",
-    .actors = {LOCALID_PLAYER},
-    .numActors = 1,
     .stageVar = SCENE_ROUTE118_GOOD_ROD_BEAT_VAR,
     .numSteps = ARRAY_COUNT(sRoute118GoodRodSteps),
     .steps = sRoute118GoodRodSteps,
@@ -468,8 +458,6 @@ static const struct SceneStep sceneName##Steps[] = \
 static const struct Scene sceneName = \
 { \
     .name = #sceneName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_ROUTE110_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(sceneName##Steps), \
     .steps = sceneName##Steps, \
@@ -486,8 +474,6 @@ static const struct SceneStep sceneName##Steps[] = \
 static const struct Scene sceneName = \
 { \
     .name = #sceneName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_ROUTE110_ITEMFINDER_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(sceneName##Steps), \
     .steps = sceneName##Steps, \
@@ -521,8 +507,6 @@ extern const u8 Route119_Text_BrendanExplainFly[];
 static const struct Scene sceneName = \
 { \
     .name = #sceneName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_ROUTE119_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(sceneName##Steps), \
     .steps = sceneName##Steps, \
@@ -585,8 +569,6 @@ static const struct SceneStep firstName##Steps[] = {SCENE_ASK_YES_NO(firstAsk, f
 static const struct Scene firstName = \
 { \
     .name = #firstName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_LILYCOVE_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(firstName##Steps), \
     .steps = firstName##Steps, \
@@ -595,8 +577,6 @@ static const struct SceneStep againName##Steps[] = {SCENE_ASK_YES_NO(againAsk, f
 static const struct Scene againName = \
 { \
     .name = #againName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_LILYCOVE_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(againName##Steps), \
     .steps = againName##Steps, \
@@ -648,8 +628,6 @@ static const struct SceneStep firstName##Steps[] = {SCENE_ASK_YES_NO(firstAsk, f
 static const struct Scene firstName = \
 { \
     .name = #firstName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_RUSTBORO_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(firstName##Steps), \
     .steps = firstName##Steps, \
@@ -658,8 +636,6 @@ static const struct SceneStep againName##Steps[] = {SCENE_ASK_YES_NO(againAsk, f
 static const struct Scene againName = \
 { \
     .name = #againName, \
-    .actors = {LOCALID_PLAYER}, \
-    .numActors = 1, \
     .stageVar = SCENE_RUSTBORO_RIVAL_BEAT_VAR, \
     .numSteps = ARRAY_COUNT(againName##Steps), \
     .steps = againName##Steps, \

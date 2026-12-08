@@ -10,7 +10,7 @@
  *     setvar VAR_0x8004, SCENE_ID
  *     call Scene_EventScript_Run
  *
- * Actors are named by slot: slot 0 is always the player, the others are the local ids in Scene.actors. Those ids
+ * Actors are named by slot: slot 0 is always the player, the others are the local ids in Scene.npcs. Those ids
  * belong to Scene.map (SCENE_ON_MAP); beginning the scene on another map fails loudly and ends it. A step
  * of an unknown kind fails loudly, naming the kind, instead of doing nothing.
  * A walk or parallel_walk fails loudly when its goal is blocked or not reachable within the search window.
@@ -37,6 +37,7 @@
 #include "constants/scenes.h"
 
 #define SCENE_MAX_ACTORS 4          // slot 0 (the player) plus three
+#define SCENE_MAX_NPCS (SCENE_MAX_ACTORS - 1)
 #define SCENE_MAX_PATH 40           // longest walk, in steps
 #define SCENE_WINDOW_HALF_WIDTH 8   // search window around the walker: the screen (15x10) plus a margin
 #define SCENE_WINDOW_HALF_HEIGHT 6
@@ -48,7 +49,7 @@ enum SceneActorSlot
     SCENE_ACTOR_1,
     SCENE_ACTOR_2,
     SCENE_ACTOR_3,
-    SCENE_ACTOR_ANCHOR = SCENE_MAX_ACTORS, // only in a target; not a slot of Scene.actors
+    SCENE_ACTOR_ANCHOR = SCENE_MAX_ACTORS, // only in a target; not a slot with a local id
 };
 
 enum SceneSide
@@ -194,9 +195,9 @@ struct SceneTrigger
 struct Scene
 {
     const char *name; // for failure messages
-    u8 actors[SCENE_MAX_ACTORS];      // local ids by slot; slot 0 is ignored (the player)
-    u8 numActors;                     // slots in use, counting the player
-    u16 map;                          // whose local ids `actors` holds; SCENE_MAP_NONE for a player-only scene
+    u8 npcs[SCENE_MAX_NPCS];          // local ids of slots 1 and up (npcs[slot - 1])
+    u8 numNpcs;                       // actors besides the player
+    u16 map;                          // whose local ids `npcs` holds; SCENE_MAP_NONE for a player-only scene
     u16 stageVar;                     // advance writes here
     u8 numSteps;
     const struct SceneStep *steps;
