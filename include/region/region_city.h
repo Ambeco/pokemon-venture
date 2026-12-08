@@ -48,6 +48,16 @@ enum CityTheme
     CITY_THEME_ANCIENT,
     CITY_THEME_OCEAN_SUNRISE,
     CITY_THEME_LEAGUE,
+    // Kanto's mainland slogans (Kanto.md); the start town and the Sevii islands reuse START and TINY_ISLAND.
+    CITY_THEME_EVERGREEN,
+    CITY_THEME_STONE,
+    CITY_THEME_WATERSIDE,
+    CITY_THEME_SUNSET_PORT,
+    CITY_THEME_NOBLE,
+    CITY_THEME_RAINBOW,
+    CITY_THEME_PASSION,
+    CITY_THEME_COMMERCE,
+    CITY_THEME_FIERY,
     NUM_CITY_THEMES,
 };
 

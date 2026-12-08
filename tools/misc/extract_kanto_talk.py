@@ -36,12 +36,13 @@ ROLE_SUFFIXES = [
 OUTDOOR_MAP = re.compile(r'^([A-Za-z]+(City|Town|Island)|Route\d+)$|^Route\d+_\w+Entrance_[12]F$')
 ISLAND_OR_CITY = re.compile(r'^[A-Za-z]+(City|Town|Island)$')
 
-# City or island to the Emerald theme its slogan fits; unlisted cities give no theme lines.
+# City or island to its theme. A slogan gets its own Kanto theme unless it means the same as an existing one
+# (the start town, the Sevii islands); unlisted cities give no theme lines.
 CITY_THEMES = {
-    'PalletTown': 'CITY_THEME_START', 'ViridianCity': 'CITY_THEME_NATURE', 'PewterCity': 'CITY_THEME_HIGHLAND',
-    'VermilionCity': 'CITY_THEME_PORT', 'LavenderTown': 'CITY_THEME_ANCIENT',
-    'CeladonCity': 'CITY_THEME_ENTERTAINMENT', 'FuchsiaCity': 'CITY_THEME_NATURE',
-    'SaffronCity': 'CITY_THEME_INDUSTRY', 'CinnabarIsland': 'CITY_THEME_TINY_ISLAND',
+    'PalletTown': 'CITY_THEME_START', 'ViridianCity': 'CITY_THEME_EVERGREEN', 'PewterCity': 'CITY_THEME_STONE',
+    'CeruleanCity': 'CITY_THEME_WATERSIDE', 'VermilionCity': 'CITY_THEME_SUNSET_PORT',
+    'LavenderTown': 'CITY_THEME_NOBLE', 'CeladonCity': 'CITY_THEME_RAINBOW', 'FuchsiaCity': 'CITY_THEME_PASSION',
+    'SaffronCity': 'CITY_THEME_COMMERCE', 'CinnabarIsland': 'CITY_THEME_FIERY',
     'OneIsland': 'CITY_THEME_TINY_ISLAND', 'TwoIsland': 'CITY_THEME_TINY_ISLAND',
     'ThreeIsland': 'CITY_THEME_TINY_ISLAND', 'FourIsland': 'CITY_THEME_TINY_ISLAND',
     'FiveIsland': 'CITY_THEME_TINY_ISLAND', 'SixIsland': 'CITY_THEME_TINY_ISLAND',
@@ -58,6 +59,14 @@ NAMES = {
     'BROCK', 'MISTY', 'SURGE', 'ERIKA', 'KOGA', 'SABRINA', 'BLAINE', 'GIOVANNI', 'OAK', 'BILL', 'FUJI', 'LORELEI',
     'BRUNO', 'AGATHA', 'LANCE', 'SILPH', 'ROCKET', 'KANTO', 'SEVII', 'LEAGUE', 'ELITE', 'CHAMPION', 'SAFARI',
     'WARDEN', 'TAMORI', 'KINDLE', 'EMBER', 'ERIK', 'SARA', 'COPYCAT', 'CAPTAIN', 'JOURNAL', 'CYCLING', 'BOSS',
+}
+# Species to the text label (after `_Text_`) of the NPC within 3 tiles of its cry NPC who is its owner.
+# Reviewed with the neighbours of every cry NPC; unlisted species have an unrelated or story-bound neighbour.
+OWNERS = {
+    'SPECIES_POLIWRATH': 'MyTrustedPalPoliwrath', 'SPECIES_WIGGLYTUFF': 'AlwaysTravelWithWigglytuff',
+    'SPECIES_MACHOKE': 'MachokeHasStrengthToMoveRocks', 'SPECIES_MACHOP': 'BuildingOnThisLand',
+    'SPECIES_PSYDUCK': 'MonsNiceToHug', 'SPECIES_SPEAROW': 'NicknamingIsFun',
+    'SPECIES_PIKACHU': 'AdmirePikachusTail', 'SPECIES_SEEL': 'AdoreMySeel',
 }
 # Hand-reviewed drops: the text label after `_Text_`, to the reason.
 DROP_LABELS = {
@@ -76,6 +85,9 @@ DROP_LABELS = {
     'OldLadyLivesOutOnCape': 'a specific cape', 'EventsDependingOnConnections': 'Sevii islands',
     'EnormousVolcanoOnIsland': 'a specific volcano', 'RareIceMonsInCave': 'a specific cave',
 }
+
+
+CRY_TEXT = re.compile(r'^[A-Z♀♂\' .-]+: (.+)$')
 
 
 def parse_texts(lines):
@@ -145,13 +157,13 @@ def read_npcs(root):
             body = body_commands(lines, labels[sc])
             if any(c.split()[0] not in TALK_OK for c in body):
                 continue
-            msgs = [c for c in body if c.startswith('msgbox')]
-            if len(msgs) != 1:
-                continue
-            label = re.match(r'msgbox\s+(\w+)', msgs[0]).group(1)
-            if label not in texts:
-                continue
             cry = [re.match(r'playmoncry\s+(\w+)', c).group(1) for c in body if c.startswith('playmoncry')]
+            msgs = [re.match(r'msgbox\s+(\w+)', c).group(1) for c in body if c.startswith('msgbox')]
+            if cry:  # a cry NPC may add narration after the cry; its cry text is the "SPECIES: ..." one
+                msgs = [m for m in msgs if m in texts and CRY_TEXT.match(flatten(texts[m]))]
+            if len(msgs) != 1 or msgs[0] not in texts:
+                continue
+            label = msgs[0]
             yield name, label, texts[label], (cry[0] if cry else None)
 
 
@@ -176,7 +188,7 @@ def classify(root):
     for map_name, label, raw, species in read_npcs(root):
         text = flatten(raw)
         if species is not None:
-            if re.match(r'^[A-Z♀♂\' .-]+: (.+)$', text) and species not in mons:
+            if CRY_TEXT.match(text) and '\\p' not in text and species not in mons:  # one paragraph: the others are mimicry or story
                 mons[species], cry_maps[species] = text, map_name
             continue
         short = label.split('_Text_')[-1]
@@ -202,16 +214,27 @@ def classify(root):
     return kept, dropped, mons, cry_maps, clean
 
 
-def pair_owners(kept, mons, cry_maps, clean):
-    """The owner line of a cried species: a clean text of the cry NPC's own map that names it. Kept lines used leave the pools."""
-    owners, used = {}, set()
-    for species in sorted(mons):
-        word = re.compile(r'\b%s\b' % re.escape(species_word(species)))
-        for map_name, label, text in sorted(clean, key=lambda c: c[1]):
-            if map_name == cry_maps[species] and word.search(text):
-                owners[species] = text
-                used.add(text)
-                break
+def all_texts(root):
+    out = {}
+    for d in sorted(glob.glob(os.path.join(root, 'data/maps/*_Frlg'))):
+        try:
+            lines = open(d + '/scripts.inc', encoding='utf-8').read().split('\n')
+        except OSError:
+            continue
+        for label, raw in parse_texts(lines).items():
+            out[label.split('_Text_')[-1]] = flatten(raw)
+    return out
+
+
+def pair_owners(kept, mons, root):
+    """The owner line of each species in OWNERS (hand-picked from the NPCs within 3 tiles of its cry NPC), which leaves the pools."""
+    texts = all_texts(root)
+    owners = {}
+    for species, suffix in OWNERS.items():
+        assert suffix in texts, 'OWNERS names no text %s; did you mean a label after _Text_?' % suffix
+        if species in mons:
+            owners[species] = texts[suffix]
+    used = set(owners.values())
     return owners, [k for k in kept if k[1] not in used]
 
 
@@ -249,7 +272,7 @@ def main():
     args = ap.parse_args()
     root = repo_root()
     kept, dropped, mons, cry_maps, clean = classify(root)
-    owners, kept = pair_owners(kept, mons, cry_maps, clean)
+    owners, kept = pair_owners(kept, mons, root)
     text = render(kept, mons, owners, read_slogans(root))
     if args.report:
         for role, t, m, label in sorted(kept):

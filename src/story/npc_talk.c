@@ -67,6 +67,15 @@ static const struct TalkPool sThemePools[NUM_CITY_THEMES] =
     [CITY_THEME_ANCIENT] = {{COMPOUND_STRING("{HINT_CITY} is older than anyone can remember."), COMPOUND_STRING("Ancient stories are told in {HINT_CITY}."), COMPOUND_STRING("The old stones of {HINT_CITY} have seen a lot of history."), COMPOUND_STRING("Scholars come to {HINT_CITY} to read what's carved in the ruins.")}},
     [CITY_THEME_OCEAN_SUNRISE] = {{COMPOUND_STRING("The sun rises over the sea first in {HINT_CITY}."), COMPOUND_STRING("A sunrise in {HINT_CITY} is a sight to see."), COMPOUND_STRING("Wake early in {HINT_CITY}. The sea turns gold."), COMPOUND_STRING("They say a wish made at dawn in {HINT_CITY} comes true.")}},
     [CITY_THEME_LEAGUE] = {{COMPOUND_STRING("The strongest TRAINERS come to {HINT_CITY}."), COMPOUND_STRING("Everyone in {HINT_CITY} dreams of the POKéMON LEAGUE."), COMPOUND_STRING("Only a TRAINER with a lot of BADGES even gets near {HINT_CITY}."), COMPOUND_STRING("The whole region watches what happens in {HINT_CITY}.")}},
+    [CITY_THEME_EVERGREEN] = {{COMPOUND_STRING("{HINT_CITY} stays green all year round."), COMPOUND_STRING("The leaves in {HINT_CITY} never seem to fall.")}},
+    [CITY_THEME_STONE] = {{COMPOUND_STRING("Gray stone is everywhere in {HINT_CITY}, and we like it that way."), COMPOUND_STRING("The buildings of {HINT_CITY} look carved out of the rock itself.")}},
+    [CITY_THEME_WATERSIDE] = {{COMPOUND_STRING("Blue water runs through {HINT_CITY} wherever you look."), COMPOUND_STRING("Flowers bloom along the water in {HINT_CITY}.")}},
+    [CITY_THEME_SUNSET_PORT] = {{COMPOUND_STRING("Watch the sunset from the docks of {HINT_CITY}. You won't forget it."), COMPOUND_STRING("Every evening the sea turns orange in {HINT_CITY}.")}},
+    [CITY_THEME_NOBLE] = {{COMPOUND_STRING("{HINT_CITY} is a quiet, dignified town."), COMPOUND_STRING("People speak softly in {HINT_CITY}, out of respect.")}},
+    [CITY_THEME_RAINBOW] = {{COMPOUND_STRING("Every color of the rainbow shows up in {HINT_CITY}."), COMPOUND_STRING("Dreams get made, and spent, in {HINT_CITY}.")}},
+    [CITY_THEME_PASSION] = {{COMPOUND_STRING("Everyone in {HINT_CITY} puts their heart into what they do."), COMPOUND_STRING("Pink blossoms and warm hearts, that's {HINT_CITY}.")}},
+    [CITY_THEME_COMMERCE] = {{COMPOUND_STRING("Money changes hands all day in {HINT_CITY}."), COMPOUND_STRING("If it can be sold, you'll find it in {HINT_CITY}.")}},
+    [CITY_THEME_FIERY] = {{COMPOUND_STRING("The heat in {HINT_CITY} never lets up."), COMPOUND_STRING("People in {HINT_CITY} burn with ambition.")}},
 };
 
 // Indexed by the bit number of the BuildingRole.
