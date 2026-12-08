@@ -158,7 +158,7 @@ TEST("NpcTalk: Babble lines fit the message box")
 
 TEST("NpcTalk: Every Pokémon has a cry line, an owner line only if it has one, and is found by species")
 {
-    u32 i;
+    u32 i, pick;
 
     EXPECT_GE(GetNpcMonTalkCount(), 1);
     for (i = 0; i < GetNpcMonTalkCount(); i++)
@@ -170,9 +170,16 @@ TEST("NpcTalk: Every Pokémon has a cry line, an owner line only if it has one, 
         EXPECT(DoesLineFit(talk->cryLine));
         if (talk->ownerLine != NULL)
             EXPECT(DoesLineFit(talk->ownerLine));
-        EXPECT_EQ(FindNpcMonTalk(talk->species), talk);
+        EXPECT_GE(CountNpcMonTalk(talk->species), 1);
+        EXPECT_EQ(PickNpcMonTalk(talk->species, 0)->species, talk->species);
     }
-    EXPECT_EQ(FindNpcMonTalk(SPECIES_NONE), NULL);
+    EXPECT_EQ(CountNpcMonTalk(SPECIES_NONE), 0);
+    EXPECT_EQ(PickNpcMonTalk(SPECIES_NONE, 0), NULL);
+    // A pick wraps around the species' entries and visits each of them (Zigzagoon has several cries).
+    EXPECT_GE(CountNpcMonTalk(SPECIES_ZIGZAGOON), 2);
+    for (pick = 0; pick < CountNpcMonTalk(SPECIES_ZIGZAGOON); pick++)
+        EXPECT_EQ(PickNpcMonTalk(SPECIES_ZIGZAGOON, pick), PickNpcMonTalk(SPECIES_ZIGZAGOON, pick + CountNpcMonTalk(SPECIES_ZIGZAGOON)));
+    EXPECT_NE(PickNpcMonTalk(SPECIES_ZIGZAGOON, 0), PickNpcMonTalk(SPECIES_ZIGZAGOON, 1));
 }
 
 // TRUE iff `text` is a line of the topic as an NPC whose nearest city is hintCounty's says it.

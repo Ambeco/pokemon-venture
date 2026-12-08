@@ -34,19 +34,19 @@ struct TutorialLine
     const u8 *line;
 };
 
-struct KantoRoleLine
+struct ExtractedRoleLine
 {
     u32 role;
     const u8 *line;
 };
 
-struct KantoThemeLine
+struct ExtractedThemeLine
 {
     u32 theme;
     const u8 *line;
 };
 
-#include "data/npc_talk_kanto.h"
+#include "data/npc_talk_extracted.h"
 
 static const struct TalkPool sThemePools[NUM_CITY_THEMES] =
 {
@@ -149,87 +149,99 @@ static u32 GetPoolSize(const struct TalkPool *pool)
     return n;
 }
 
-static u32 CountKantoThemeLines(u32 theme)
+static u32 CountExtractedThemeLines(u32 theme)
 {
     u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sKantoThemeLines); i++)
-        n += sKantoThemeLines[i].theme == theme;
+    for (i = 0; i < ARRAY_COUNT(sExtractedThemeLines); i++)
+        n += sExtractedThemeLines[i].theme == theme;
     return n;
 }
 
-static const u8 *GetKantoThemeLine(u32 theme, u32 index)
+static const u8 *GetExtractedThemeLine(u32 theme, u32 index)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sKantoThemeLines); i++)
+    for (i = 0; i < ARRAY_COUNT(sExtractedThemeLines); i++)
     {
-        if (sKantoThemeLines[i].theme == theme && index-- == 0)
-            return sKantoThemeLines[i].line;
+        if (sExtractedThemeLines[i].theme == theme && index-- == 0)
+            return sExtractedThemeLines[i].line;
     }
     return NULL;
 }
 
-static u32 CountKantoRoleLines(u32 role)
+static u32 CountExtractedRoleLines(u32 role)
 {
     u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sKantoRoleLines); i++)
-        n += sKantoRoleLines[i].role == role;
+    for (i = 0; i < ARRAY_COUNT(sExtractedRoleLines); i++)
+        n += sExtractedRoleLines[i].role == role;
     return n;
 }
 
-static const u8 *GetKantoRoleLine(u32 role, u32 index)
+static const u8 *GetExtractedRoleLine(u32 role, u32 index)
 {
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(sKantoRoleLines); i++)
+    for (i = 0; i < ARRAY_COUNT(sExtractedRoleLines); i++)
     {
-        if (sKantoRoleLines[i].role == role && index-- == 0)
-            return sKantoRoleLines[i].line;
+        if (sExtractedRoleLines[i].role == role && index-- == 0)
+            return sExtractedRoleLines[i].line;
     }
     return NULL;
 }
 
 u32 GetNpcBabblePoolSize(void)
 {
-    return ARRAY_COUNT(sKantoBabbleLines);
+    return ARRAY_COUNT(sExtractedBabbleLines);
 }
 
 const u8 *GetNpcBabbleLine(u32 pick)
 {
-    return sKantoBabbleLines[pick % ARRAY_COUNT(sKantoBabbleLines)];
+    return sExtractedBabbleLines[pick % ARRAY_COUNT(sExtractedBabbleLines)];
 }
 
 u32 GetNpcMonTalkCount(void)
 {
-    return ARRAY_COUNT(sKantoMonTalk);
+    return ARRAY_COUNT(sExtractedMonTalk);
 }
 
 const struct NpcMonTalk *GetNpcMonTalk(u32 index)
 {
-    assertf(index < ARRAY_COUNT(sKantoMonTalk), "Pokémon talk %d >= %d", index, ARRAY_COUNT(sKantoMonTalk))
+    assertf(index < ARRAY_COUNT(sExtractedMonTalk), "Pokémon talk %d >= %d", index, ARRAY_COUNT(sExtractedMonTalk))
     {
         index = 0;
     }
-    return &sKantoMonTalk[index];
+    return &sExtractedMonTalk[index];
 }
 
-const struct NpcMonTalk *FindNpcMonTalk(u32 species)
+u32 CountNpcMonTalk(u32 species)
 {
-    u32 i;
+    u32 i, n = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sKantoMonTalk); i++)
+    for (i = 0; i < ARRAY_COUNT(sExtractedMonTalk); i++)
+        n += sExtractedMonTalk[i].species == species;
+    return n;
+}
+
+const struct NpcMonTalk *PickNpcMonTalk(u32 species, u32 pick)
+{
+    u32 i, n = CountNpcMonTalk(species);
+
+    if (n == 0)
+        return NULL;
+    pick %= n;
+    for (i = 0; i < ARRAY_COUNT(sExtractedMonTalk); i++)
     {
-        if (sKantoMonTalk[i].species == species)
-            return &sKantoMonTalk[i];
+        if (sExtractedMonTalk[i].species == species && pick-- == 0)
+            return &sExtractedMonTalk[i];
     }
     return NULL;
 }
 
 u32 GetNpcThemePoolSize(u32 theme)
 {
-    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) + CountKantoThemeLines(theme) : 0;
+    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) + CountExtractedThemeLines(theme) : 0;
 }
 
 const u8 *GetNpcThemeLine(u32 theme, u32 pick)
@@ -242,7 +254,7 @@ const u8 *GetNpcThemeLine(u32 theme, u32 pick)
     }
     pick %= size;
     own = GetPoolSize(&sThemePools[theme]);
-    return pick < own ? sThemePools[theme].lines[pick] : GetKantoThemeLine(theme, pick - own);
+    return pick < own ? sThemePools[theme].lines[pick] : GetExtractedThemeLine(theme, pick - own);
 }
 
 // Bit number of a single BuildingRole bit, or NUM_BUILDING_ROLES when role is not exactly one known bit.
@@ -262,7 +274,7 @@ u32 GetNpcRolePoolSize(u32 role)
 {
     u32 n = GetRoleIndex(role);
 
-    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) + CountKantoRoleLines(role) : 0;
+    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) + CountExtractedRoleLines(role) : 0;
 }
 
 const u8 *GetNpcRoleLine(u32 role, u32 pick)
@@ -275,7 +287,7 @@ const u8 *GetNpcRoleLine(u32 role, u32 pick)
     }
     pick %= size;
     own = GetPoolSize(&sRolePools[GetRoleIndex(role)]);
-    return pick < own ? sRolePools[GetRoleIndex(role)].lines[pick] : GetKantoRoleLine(role, pick - own);
+    return pick < own ? sRolePools[GetRoleIndex(role)].lines[pick] : GetExtractedRoleLine(role, pick - own);
 }
 
 u32 GetNpcTutorialLineCount(void)

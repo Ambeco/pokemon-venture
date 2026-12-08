@@ -35,8 +35,9 @@ enum NpcTalkKind
     NPC_TALK_BABBLE,
 };
 
-// What a Pokémon says (`cryLine`, "SPECIES: cry") and, for a few species, what its owner says (`ownerLine`, else
-// NULL). A generated map places the pair as one generic NPC with a follower; nothing places them yet.
+// What a Pokémon says (`cryLine`, "SPECIES: cry") and, for some, what its owner says (`ownerLine`, else NULL).
+// A species has one entry per distinct cry (Emerald has six Zigzagoon cries), each with its own optional owner. A
+// generated map places the pair as one generic NPC with a follower; nothing places them yet.
 struct NpcMonTalk
 {
     u16 species;
@@ -46,10 +47,11 @@ struct NpcMonTalk
 
 u32 GetNpcMonTalkCount(void);
 const struct NpcMonTalk *GetNpcMonTalk(u32 index);
-const struct NpcMonTalk *FindNpcMonTalk(u32 species); // NULL for a species with none
+u32 CountNpcMonTalk(u32 species); // 0 for a species with none
+const struct NpcMonTalk *PickNpcMonTalk(u32 species, u32 pick); // entry pick % count, or NULL when there is none
 
 // Pools, for tests and tools. Sizes are 0 for an index without a pool. A theme or role pool is its hand-written
-// lines, then the Kanto ones extracted by tools/misc/extract_kanto_talk.py; the babble pool (lines that name no
+// lines, then the Kanto and Hoenn ones extracted by tools/misc/extract_npc_talk.py; the babble pool (lines that name no
 // place, said by any NPC with no better text) is all extracted.
 u32 GetNpcBabblePoolSize(void);
 const u8 *GetNpcBabbleLine(u32 pick);
