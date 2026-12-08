@@ -81,7 +81,7 @@ DROP_LABELS = {
 def parse_texts(lines):
     texts, cur = {}, None
     for l in lines:
-        m = re.match(r'^(\w+)::\s*$', l)
+        m = re.match(r'^(\w+)::?\s*$', l)
         if m:
             cur = m.group(1)
             continue
