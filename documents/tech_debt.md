@@ -70,6 +70,7 @@ One line per item, roughly highest priority first. Delete an item when it is pai
 - `extract_npc_talk.py` slogans: the seven Sevii ones name their island ("Friends Gather at Knot Island") in any TINY_ISLAND city, whose NPCs also quote different mottos; decide whether to drop or rewrite them.
 - Extracted babble assumes surroundings (sea, ships, caves, flowers) a city may lack, and contest-hall "MC:" lines are one contest's speaker; `DROP_LABELS` review needed.
 - `extract_npc_talk.py`: reads Hoenn texts by `git archive` of an old commit (so `make check` needs full history), and `all_texts` keys owners by label suffix, so a duplicate suffix silently picks the last map's text.
+- `test/npc_talk.c` "Every pool line fits": checks only themes some Emerald city has, so the nine Kanto themes' lines and mottos are never width-checked.
 - `ShowRouteNpcTalk`/`FindSpecialLocationByMapSec`: a route NPC finds its tile only through a special location's MAPSEC (Route 117); there is no map-to-tile table.
 - `emerald_tiles.h`: `SpecialTile` initializer macros (`SPECIAL`, `LANDMARK`, `SUBURBAN_*`) multiply with every new per-place flag; positional fields.
 - `WriteRouteNpcTalk`: the hash input packs county, localId, mainIndex, x and y by shifts (`x << 23 | y << 28`) that overlap once x >= 32, y >= 16 or mainIndex >= 128; hash the fields separately.
