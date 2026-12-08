@@ -154,7 +154,7 @@
 - Kanto text (`Kanto.md`; `tools/misc/extract_kanto_talk.py` extracts plain-talk NPCs only):
   - Place a Pokémon-and-owner pair (`NpcMonTalk`) as one generic NPC with a follower in generated maps (Milestone 8), and add the cry NPCs of the deferred roles.
   - Extract the menu-logic NPCs (Fan Club, Name Rater, Rydel-like shops) and give the deferred roles' texts pools once their roles exist.
-  - Cerulean's sign slogan has no theme (no `CITY_THEMES` entry in the tool); Cinnabar's and Fuchsia's use the nearest fit (island, nature).
+  - Add a waterside city theme (design_region.md, city themes; the generator's placement rules need a water constraint) for Cerulean: its slogans are gen 1-3 "A Mysterious, Blue Aura Surrounds It", gen 4 "The Floral Lagoon City" and the HGSS description "A beautiful city with flowing water and blooming flowers." Cerulean's FR/LG NPCs say nothing about blue, flowers or water, so write those theme lines by hand and add the city to `CITY_THEMES` in the tool; Cinnabar's and Fuchsia's slogans use the nearest fit (island, nature).
 - Suburban route tiles (`design_region.md`, "Suburban route tiles"; `design_city_npcs.md`, "Suburban routes"):
   - Wire `GetRegionTileGrassPercent` into the generated route maps' grass, and make suburban tiles' NPCs non-battling (`TILE_SUBURBAN`; nothing reads either until route maps are generated, and the hardcoded Emerald maps keep their grass and trainers).
   - Bind the route NPCs of generated maps to `generic_route_npc_talk`; today only Route 117's woman is bound, and `ShowRouteNpcTalk` finds its tile by the map's special-location MAPSEC (a plain route like Route 104 has none, so it asserts).
