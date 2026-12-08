@@ -76,4 +76,4 @@ In the pool now (use the Emerald layout; Kanto supplies texts):
 
 Deferred (each needs a new tileset or maps, so they wait until generated maps free space): Celadon Restaurant (`gTileset_RestaurantHotel`), Celadon Condominiums (`gTileset_Condominiums`), Saffron Dojo (`gTileset_PewterGym`), Silph Co., Pokémon Tower, the Mansion, the Safari Zone office and the Power Plant.
 
-Open: the Fan Club's and Name Rater's texts, and the other generic Kanto NPC and sign texts, still need extracting by the build tool (see "What the ROM can carry").
+The generic texts are extracted (design_city_npcs.md, "NPC dialogue"). Open: only plain-talk NPCs are read, so the Fan Club's and Name Rater's texts (they have menu logic) and the deferred roles' texts are not in the pools yet.

@@ -8,6 +8,7 @@
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
 #include "constants/script_commands.h"
+#include "constants/species.h"
 #include "data.h"
 #include "battle_main.h"
 #include "event_data.h"
@@ -138,6 +139,41 @@ TEST("NpcTalk: Every pool line fits the message box with every city's name")
 
 // The test build has little spare EWRAM: talk goes to gStringVar4, and this is the one buffer for what it is compared with.
 static EWRAM_DATA u8 sExpected[256];
+
+static bool32 DoesLineFit(const u8 *line)
+{
+    ExpandHintTemplate(sExpected, line, LILYCOVE, &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+    BreakStringForFieldMessage(sExpected);
+    return GetWidestLineWidth(sExpected) <= 208;
+}
+
+TEST("NpcTalk: Babble lines fit the message box")
+{
+    u32 i;
+
+    EXPECT_GE(GetNpcBabblePoolSize(), 1);
+    for (i = 0; i < GetNpcBabblePoolSize(); i++)
+        EXPECT(DoesLineFit(GetNpcBabbleLine(i)));
+}
+
+TEST("NpcTalk: Every Pokémon has a cry line, an owner line only if it has one, and is found by species")
+{
+    u32 i;
+
+    EXPECT_GE(GetNpcMonTalkCount(), 1);
+    for (i = 0; i < GetNpcMonTalkCount(); i++)
+    {
+        const struct NpcMonTalk *talk = GetNpcMonTalk(i);
+
+        EXPECT(talk->species != SPECIES_NONE);
+        EXPECT(talk->cryLine != NULL);
+        EXPECT(DoesLineFit(talk->cryLine));
+        if (talk->ownerLine != NULL)
+            EXPECT(DoesLineFit(talk->ownerLine));
+        EXPECT_EQ(FindNpcMonTalk(talk->species), talk);
+    }
+    EXPECT_EQ(FindNpcMonTalk(SPECIES_NONE), NULL);
+}
 
 // TRUE iff `text` is a line of the topic as an NPC whose nearest city is hintCounty's says it.
 static bool32 IsTopicText(const u8 *text, u32 topic, u32 hintCounty)

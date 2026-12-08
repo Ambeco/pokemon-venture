@@ -6,6 +6,7 @@
 #include "data.h"
 #include "battle_main.h"
 #include "constants/pokemon.h"
+#include "constants/species.h"
 #include "constants/identity_salts.h"
 #include "main_beats.h"
 #include "identity_seed.h"
@@ -32,6 +33,20 @@ struct TutorialLine
     u32 topic;
     const u8 *line;
 };
+
+struct KantoRoleLine
+{
+    u32 role;
+    const u8 *line;
+};
+
+struct KantoThemeLine
+{
+    u32 theme;
+    const u8 *line;
+};
+
+#include "data/npc_talk_kanto.h"
 
 static const struct TalkPool sThemePools[NUM_CITY_THEMES] =
 {
@@ -125,20 +140,100 @@ static u32 GetPoolSize(const struct TalkPool *pool)
     return n;
 }
 
+static u32 CountKantoThemeLines(u32 theme)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sKantoThemeLines); i++)
+        n += sKantoThemeLines[i].theme == theme;
+    return n;
+}
+
+static const u8 *GetKantoThemeLine(u32 theme, u32 index)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sKantoThemeLines); i++)
+    {
+        if (sKantoThemeLines[i].theme == theme && index-- == 0)
+            return sKantoThemeLines[i].line;
+    }
+    return NULL;
+}
+
+static u32 CountKantoRoleLines(u32 role)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sKantoRoleLines); i++)
+        n += sKantoRoleLines[i].role == role;
+    return n;
+}
+
+static const u8 *GetKantoRoleLine(u32 role, u32 index)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sKantoRoleLines); i++)
+    {
+        if (sKantoRoleLines[i].role == role && index-- == 0)
+            return sKantoRoleLines[i].line;
+    }
+    return NULL;
+}
+
+u32 GetNpcBabblePoolSize(void)
+{
+    return ARRAY_COUNT(sKantoBabbleLines);
+}
+
+const u8 *GetNpcBabbleLine(u32 pick)
+{
+    return sKantoBabbleLines[pick % ARRAY_COUNT(sKantoBabbleLines)];
+}
+
+u32 GetNpcMonTalkCount(void)
+{
+    return ARRAY_COUNT(sKantoMonTalk);
+}
+
+const struct NpcMonTalk *GetNpcMonTalk(u32 index)
+{
+    assertf(index < ARRAY_COUNT(sKantoMonTalk), "Pokémon talk %d >= %d", index, ARRAY_COUNT(sKantoMonTalk))
+    {
+        index = 0;
+    }
+    return &sKantoMonTalk[index];
+}
+
+const struct NpcMonTalk *FindNpcMonTalk(u32 species)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sKantoMonTalk); i++)
+    {
+        if (sKantoMonTalk[i].species == species)
+            return &sKantoMonTalk[i];
+    }
+    return NULL;
+}
+
 u32 GetNpcThemePoolSize(u32 theme)
 {
-    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) : 0;
+    return theme < NUM_CITY_THEMES ? GetPoolSize(&sThemePools[theme]) + CountKantoThemeLines(theme) : 0;
 }
 
 const u8 *GetNpcThemeLine(u32 theme, u32 pick)
 {
-    u32 size = GetNpcThemePoolSize(theme);
+    u32 size = GetNpcThemePoolSize(theme), own;
 
     assertf(size != 0, "city theme %d has no talk lines; did you mean to add its pool to sThemePools?", theme)
     {
         return sThemePools[CITY_THEME_NONE].lines[0];
     }
-    return sThemePools[theme].lines[pick % size];
+    pick %= size;
+    own = GetPoolSize(&sThemePools[theme]);
+    return pick < own ? sThemePools[theme].lines[pick] : GetKantoThemeLine(theme, pick - own);
 }
 
 // Bit number of a single BuildingRole bit, or NUM_BUILDING_ROLES when role is not exactly one known bit.
@@ -158,18 +253,20 @@ u32 GetNpcRolePoolSize(u32 role)
 {
     u32 n = GetRoleIndex(role);
 
-    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) : 0;
+    return n < NUM_BUILDING_ROLES ? GetPoolSize(&sRolePools[n]) + CountKantoRoleLines(role) : 0;
 }
 
 const u8 *GetNpcRoleLine(u32 role, u32 pick)
 {
-    u32 size = GetNpcRolePoolSize(role);
+    u32 size = GetNpcRolePoolSize(role), own;
 
     assertf(size != 0, "building role 0x%x has no talk lines; did you mean to pass one BuildingRole bit, or to add its pool to sRolePools?", role)
     {
         return sRolePools[0].lines[0];
     }
-    return sRolePools[GetRoleIndex(role)].lines[pick % size];
+    pick %= size;
+    own = GetPoolSize(&sRolePools[GetRoleIndex(role)]);
+    return pick < own ? sRolePools[GetRoleIndex(role)].lines[pick] : GetKantoRoleLine(role, pick - own);
 }
 
 u32 GetNpcTutorialLineCount(void)
@@ -409,6 +506,11 @@ u32 WriteGenericNpcTalk(u8 *dst, u32 county, u32 role, u32 localId, u32 mainInde
         WriteExpanded(dst, GetNpcRoleLine(role, h >> 8), county);
         return NPC_TALK_ROLE;
     }
+    if ((h >> 12) % 3 == 0)
+    {
+        WriteExpanded(dst, GetNpcBabbleLine(h >> 8), county);
+        return NPC_TALK_BABBLE;
+    }
     WriteExpanded(dst, GetNpcThemeLine(GetCountyCityTheme(county), h >> 8), county);
     return NPC_TALK_THEME;
 }
@@ -431,6 +533,11 @@ u32 WriteRouteNpcTalk(u8 *dst, u32 x, u32 y, u32 localId, u32 mainIndex)
     {
         WriteExpanded(dst, GetNpcThanksLine(h >> 8), hintCounty);
         return NPC_TALK_THANKS;
+    }
+    if ((h >> 12) % 3 == 0)
+    {
+        WriteExpanded(dst, GetNpcBabbleLine(h >> 8), hintCounty);
+        return NPC_TALK_BABBLE;
     }
     WriteExpanded(dst, GetNpcThemeLine(GetCountyCityTheme(poolCounty), h >> 8), hintCounty);
     return NPC_TALK_THEME;

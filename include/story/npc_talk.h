@@ -14,7 +14,8 @@
  * 1. Thank-you: once the main-story-index is past every beat the county hosts, some NPCs thank the player.
  * 2. Gym talk: an NPC in a GYM names the leader and type and gives a tip for that type.
  * 3. Building talk: an NPC in a building says a line of that building role's pool.
- * 4. Theme talk: an NPC outdoors (or one in four of those in buildings) says a line of the city's theme pool.
+ * 4. Babble: one in three of the rest says a line of the babble pool (no place or story named).
+ * 5. Theme talk: an NPC outdoors (or one in four of those in buildings) says a line of the city's theme pool.
  *
  * Arc hints are not here: each Pokémon Center's news NPC (`Common_EventScript_PokemonCenterNews`) gives them.
  *
@@ -31,9 +32,27 @@ enum NpcTalkKind
     NPC_TALK_GYM,
     NPC_TALK_ROLE,
     NPC_TALK_THEME,
+    NPC_TALK_BABBLE,
 };
 
-// Pools, for tests and tools. Sizes are 0 for an index without a pool.
+// What a Pokémon says (`cryLine`, "SPECIES: cry") and, for a few species, what its owner says (`ownerLine`, else
+// NULL). A generated map places the pair as one generic NPC with a follower; nothing places them yet.
+struct NpcMonTalk
+{
+    u16 species;
+    const u8 *ownerLine;
+    const u8 *cryLine;
+};
+
+u32 GetNpcMonTalkCount(void);
+const struct NpcMonTalk *GetNpcMonTalk(u32 index);
+const struct NpcMonTalk *FindNpcMonTalk(u32 species); // NULL for a species with none
+
+// Pools, for tests and tools. Sizes are 0 for an index without a pool. A theme or role pool is its hand-written
+// lines, then the Kanto ones extracted by tools/misc/extract_kanto_talk.py; the babble pool (lines that name no
+// place, said by any NPC with no better text) is all extracted.
+u32 GetNpcBabblePoolSize(void);
+const u8 *GetNpcBabbleLine(u32 pick);
 u32 GetNpcThemePoolSize(u32 theme);
 const u8 *GetNpcThemeLine(u32 theme, u32 pick);
 u32 GetNpcRolePoolSize(u32 role); // role is one BuildingRole bit

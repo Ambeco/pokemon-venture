@@ -43,11 +43,14 @@ An NPC with no story text of its own calls `generic_npc_talk role` (`data/script
 1. Thank-you: once the main-story-index is past every beat the county hosts, one NPC in three says a thank-you.
 2. Gym talk: an NPC in a GYM (with a type) names the leader and type in one of three sentence shapes, then a tip for the type (`sGymTypeTips`: which types are strong against it).
 3. Building talk: an NPC in a building says a line from the pool of its role, except one in four, who uses the theme pool.
-4. Theme talk: an NPC outdoors says a line from the pool of the city's theme.
+4. Babble: one in three of the NPCs that would get theme talk says a line from the babble pool instead (lines that name no place or story, so any NPC can say them).
+5. Theme talk: an NPC outdoors says a line from the pool of the city's theme.
 
 Generic NPCs give no arc hints: every Pokémon Center has one news NPC (always the center, so players know where to look; the starting town has no center and needs none, its tutorial being obvious), bound with `goto Common_EventScript_PokemonCenterNews` (see "News" above). `tools/misc/check_pokemon_center_news.py`, run by `make check`, fails when a city's `_PokemonCenter_1F` has no NPC without a hide flag bound that way.
 
 Pools are C strings (the test build cannot link script text), expanded through `ExpandHintTemplate` so lines may use `{HINT_CITY}`. They carry no manual line breaks, because the line breaker leaves hand-broken text alone and a hand-broken line overflows once the city name expands. A role or theme without lines asserts, rather than falling back to silence. Far hints naming a direction, far references to other counties and the per-state thank-you variants are not written yet.
+
+Kanto's generic texts extend the pools: `tools/misc/extract_kanto_talk.py` (checked by `make check`) writes `src/data/npc_talk_kanto.h` from the FR/LG maps' plain-talk NPCs (one `msgbox`, no flag or var logic). A role pool is its hand lines then the extracted ones of the same role (by map suffix); the babble pool is extracted outdoor and gatehouse lines; the city and island sign slogans become theme lines ("The motto of {HINT_CITY} is: ..."). Special locations, named houses and any text naming a Kanto place or character are dropped (the tool's `DROP_LABELS` holds the hand-reviewed rest; stage-dependent NPCs are chapter hints, not babble). Cry NPCs ("SPECIES: cry") become `NpcMonTalk` records, with the owner's line when a text in the same map names the species; the plan is for a generated map to place the owner and Pokémon as one generic NPC with a follower, which nothing does yet.
 
 ## Suburban routes
 

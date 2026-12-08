@@ -150,11 +150,11 @@
 ### Milestone 1: NPC texts shuffled, still hinting the current arcs and chapter
 
 - Builds on Milestone 1a's accessor and descriptor, so it needs no redesign when chapters are ported.
-- Grow the text pools in `src/story/npc_talk.c` (two lines per theme and role, one thank-you pool, three gym shapes): more lines per pool, theme-specific lines per building role, thank-yous that depend on the arc state, and far references (see Milestone 1a). Check the pool lines in-game once.
-- Kanto text extraction (`Kanto.md`, "What the ROM can carry"): a build tool copies Kanto's generic texts out of `data/maps/*_Frlg/scripts.inc` into their own data file, which the pools above draw from alongside Hoenn's.
-  - City and island sign slogans (17) go into the city table as themes.
-  - Building-role talk (fan club, name rater, school, bike shop, museum, ...) and generic NPC and sign texts need classifying by role and theme, which is this milestone's pool design.
-  - Only the Emerald-reusable roles are extracted; skip story texts and the deferred roles.
+- Grow the text pools in `src/story/npc_talk.c` (four hand lines per theme and role, one thank-you pool, three gym shapes, plus the extracted Kanto lines): theme-specific lines per building role, thank-yous that depend on the arc state, and far references (see Milestone 1a). Check the pool lines (including the `\p` paragraph breaks of extracted ones) in-game once.
+- Kanto text (`Kanto.md`; `tools/misc/extract_kanto_talk.py` extracts plain-talk NPCs only):
+  - Place a Pokémon-and-owner pair (`NpcMonTalk`) as one generic NPC with a follower in generated maps (Milestone 8), and add the cry NPCs of the deferred roles.
+  - Extract the menu-logic NPCs (Fan Club, Name Rater, Rydel-like shops) and give the deferred roles' texts pools once their roles exist.
+  - Cerulean's sign slogan has no theme (no `CITY_THEMES` entry in the tool); Cinnabar's and Fuchsia's use the nearest fit (island, nature).
 - Suburban route tiles (`design_region.md`, "Suburban route tiles"; `design_city_npcs.md`, "Suburban routes"):
   - Wire `GetRegionTileGrassPercent` into the generated route maps' grass, and make suburban tiles' NPCs non-battling (`TILE_SUBURBAN`; nothing reads either until route maps are generated, and the hardcoded Emerald maps keep their grass and trainers).
   - Bind the route NPCs of generated maps to `generic_route_npc_talk`; today only Route 117's woman is bound, and `ShowRouteNpcTalk` finds its tile by the map's special-location MAPSEC (a plain route like Route 104 has none, so it asserts).
