@@ -1020,6 +1020,25 @@ TEST_SCENE(sYesNoScene, sYesNoSteps);
 static const struct SceneStep sFaceAnchorFrontSteps[] = {SCENE_FACE(SCENE_ACTOR_PLAYER, SCENE_ACTOR_ANCHOR, SCENE_SIDE_FRONT)};
 TEST_SCENE(sFaceAnchorFrontScene, sFaceAnchorFrontSteps);
 
+static const struct SceneStep sFaceOriginalUnlistedSteps[] = {SCENE_FACE_ORIGINAL(SCENE_ACTOR_ANCHOR)};
+TEST_SCENE(sFaceOriginalUnlistedScene, sFaceOriginalUnlistedSteps);
+static const struct SceneStep sJumpUnlistedSteps[] = {SCENE_JUMP(SCENE_ACTOR_1)};
+TEST_SCENE(sJumpUnlistedScene, sJumpUnlistedSteps);
+static const struct SceneStep sHopUnlistedSteps[] = {SCENE_HOP(SCENE_ACTOR_ANCHOR, DIR_SOUTH)};
+TEST_SCENE(sHopUnlistedScene, sHopUnlistedSteps);
+
+TEST("Scene: a movement step for an actor the scene does not list fails loudly")
+{
+    const struct Scene *scene = NULL;
+
+    PARAMETRIZE { scene = &sFaceOriginalUnlistedScene; }
+    PARAMETRIZE { scene = &sJumpUnlistedScene; }
+    PARAMETRIZE { scene = &sHopUnlistedScene; }
+    LoadTestMap();
+    Test_ExpectedResult(TEST_RESULT_INVALID); // a failed assertf ends the test here
+    RunSceneUntilWait(scene);
+}
+
 TEST("Scene: an armed trigger's door facing reaches the next scene's anchor")
 {
     u32 group = MAP_GROUP(MAP_LITTLEROOT_TOWN), num = MAP_NUM(MAP_LITTLEROOT_TOWN);

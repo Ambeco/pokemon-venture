@@ -15,7 +15,6 @@ struct SceneAnchor
 };
 
 extern struct SceneAnchor sAnchor; // the running scene's
-extern u8 sFaceScript[SCENE_MAX_ACTORS][2];
 extern const char *const sStepKindNames[SCENE_STEP_KIND_COUNT];
 
 static inline s32 AbsDiff(s32 a, s32 b)
@@ -30,8 +29,9 @@ void GetTargetTile(const struct Scene *scene, const struct SceneTarget *target, 
 bool32 StartWalks(const struct Scene *scene, const struct SceneStep *step, u32 stepIndex);
 bool32 StartChaseLoop(const struct Scene *scene, const struct SceneStep *step, u32 stepIndex);
 bool32 StartFace(const struct Scene *scene, const struct SceneStep *step);
-void StartJump(const struct Scene *scene, const struct SceneStep *step);
-void StartHop(const struct Scene *scene, const struct SceneStep *step);
+bool32 StartFaceOriginal(const struct Scene *scene, const struct SceneStep *step);
+bool32 StartJump(const struct Scene *scene, const struct SceneStep *step);
+bool32 StartHop(const struct Scene *scene, const struct SceneStep *step);
 void PlaceActor(const struct Scene *scene, const struct SceneStep *step);
 
 #endif // GUARD_SCENE_INTERNAL_H

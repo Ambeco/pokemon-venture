@@ -16,7 +16,6 @@
 #include "overworld.h"
 #include "script.h"
 #include "script_menu.h"
-#include "script_movement.h"
 #include "script_pokemon_util.h"
 #include "sound.h"
 #include "rival.h"
@@ -24,7 +23,6 @@
 #include "text.h"
 #include "constants/battle_setup.h"
 #include "constants/event_objects.h"
-#include "constants/event_object_movement.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
@@ -54,7 +52,6 @@ void SceneSetStage(u16 stageVar, u32 value)
 
 #include "data/scenes.h"
 
-EWRAM_DATA u8 sFaceScript[SCENE_MAX_ACTORS][2] = {0};
 struct SceneFrame
 {
     const struct SceneStep *steps;
@@ -423,16 +420,12 @@ static u32 RunStep(const struct Scene *scene, const struct SceneStep *step)
     case SCENE_STEP_FACE:
         return StartFace(scene, step) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_FACE_ORIGINAL:
-        sFaceScript[step->actor][0] = MOVEMENT_ACTION_FACE_ORIGINAL_DIRECTION;
-        sFaceScript[step->actor][1] = MOVEMENT_ACTION_STEP_END;
-        ScriptMovement_StartObjectMovementScript(GetActorLocalId(scene, step->actor), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sFaceScript[step->actor]);
-        return SCENE_RESULT_WAIT_MOVEMENT;
+        return StartFaceOriginal(scene, step) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_WALK:
     case SCENE_STEP_PARALLEL_WALK:
         return StartWalks(scene, step, STEP_NUMBER()) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_JUMP:
-        StartJump(scene, step);
-        return SCENE_RESULT_WAIT_MOVEMENT;
+        return StartJump(scene, step) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_SAY:
         StringExpandPlaceholders(gStringVar4, step->text);
         return SCENE_RESULT_SAY;
@@ -480,8 +473,7 @@ static u32 RunStep(const struct Scene *scene, const struct SceneStep *step)
     case SCENE_STEP_CHASE_LOOP:
         return StartChaseLoop(scene, step, STEP_NUMBER()) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_HOP:
-        StartHop(scene, step);
-        return SCENE_RESULT_WAIT_MOVEMENT;
+        return StartHop(scene, step) ? SCENE_RESULT_WAIT_MOVEMENT : SCENE_RESULT_NEXT;
     case SCENE_STEP_DOOR_OPEN:
     case SCENE_STEP_DOOR_CLOSE:
     {

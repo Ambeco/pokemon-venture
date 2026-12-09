@@ -2,7 +2,7 @@
 
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
-- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`); `scene.c` `RunStep` FACE_ORIGINAL indexes `sFaceScript[step->actor]` before any assert (only table scenes are tested).
+- Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`).
   - Decide whether to add id typedefs and whether the now-tested trigger table stays hand-written or is generated from `map.json`; then delete this item.
 - County var slices: `GetCountyVarSlice(county)` swaps Littleroot/Oldale with slices 0/1, so "county id" and "slice" silently differ; legacy var block cannot shrink from the middle.
 - `IdentityRng` and salts take bare numbers (`include/constants/identity_salts.h`); easy to pass the wrong kind of id.

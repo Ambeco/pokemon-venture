@@ -15,6 +15,7 @@
 static EWRAM_DATA u8 sWalkDirs[SCENE_MAX_PATH] = {0}; // one walker's path at a time
 static EWRAM_DATA u8 sWalkScript[SCENE_MAX_ACTORS][SCENE_MAX_PATH + 3] = {0};
 static EWRAM_DATA u8 sJumpScript[SCENE_MAX_ACTORS][5] = {0};
+static EWRAM_DATA u8 sFaceScript[SCENE_MAX_ACTORS][2] = {0};
 struct WalkSearch
 {
     struct ObjectEvent *mover;
@@ -43,13 +44,21 @@ static bool32 CanWalkerStep(void *context, s16 x, s16 y, enum Direction dir)
     return other < OBJECT_EVENTS_COUNT && (search->ignoredObjects & (1u << other)) != 0;
 }
 
-u8 GetActorLocalId(const struct Scene *scene, u32 slot)
+// Check before indexing a per-slot script buffer: an unlisted slot (SCENE_ACTOR_ANCHOR) is past their end.
+static bool32 HasActorSlot(const struct Scene *scene, u32 slot)
 {
     assertf(slot <= scene->numNpcs, "scene %s uses actor slot %d but lists only %d actors besides the player; did you mean to add it to Scene.npcs and numNpcs?", scene->name, slot, scene->numNpcs)
     {
-        return LOCALID_PLAYER;
+        return FALSE;
     }
-    return slot == SCENE_ACTOR_PLAYER ? LOCALID_PLAYER : scene->npcs[slot - 1];
+    return TRUE;
+}
+
+u8 GetActorLocalId(const struct Scene *scene, u32 slot)
+{
+    if (!HasActorSlot(scene, slot) || slot == SCENE_ACTOR_PLAYER)
+        return LOCALID_PLAYER;
+    return scene->npcs[slot - 1];
 }
 
 struct ObjectEvent *GetActorObject(const struct Scene *scene, u32 slot)
@@ -233,38 +242,61 @@ bool32 StartChaseLoop(const struct Scene *scene, const struct SceneStep *step, u
     return ok;
 }
 
+static void StartFaceAction(const struct Scene *scene, u32 slot, u8 action)
+{
+    sFaceScript[slot][0] = action;
+    sFaceScript[slot][1] = MOVEMENT_ACTION_STEP_END;
+    ScriptMovement_StartObjectMovementScript(GetActorLocalId(scene, slot), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sFaceScript[slot]);
+}
+
 bool32 StartFace(const struct Scene *scene, const struct SceneStep *step)
 {
-    struct ObjectEvent *object = GetActorObject(scene, step->actor);
+    struct ObjectEvent *object;
     s16 x, y;
     enum Direction dir;
 
+    if (!HasActorSlot(scene, step->actor))
+        return FALSE;
+    object = GetActorObject(scene, step->actor);
     GetTargetTile(scene, &step->target, &x, &y);
     dir = SceneDirectionToward(object->currentCoords.x, object->currentCoords.y, x, y);
     if (dir == DIR_NONE)
         return FALSE;
-    sFaceScript[step->actor][0] = GetFaceDirectionMovementAction(dir);
-    sFaceScript[step->actor][1] = MOVEMENT_ACTION_STEP_END;
-    ScriptMovement_StartObjectMovementScript(GetActorLocalId(scene, step->actor), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sFaceScript[step->actor]);
+    StartFaceAction(scene, step->actor, GetFaceDirectionMovementAction(dir));
     return TRUE;
 }
 
-void StartJump(const struct Scene *scene, const struct SceneStep *step)
+bool32 StartFaceOriginal(const struct Scene *scene, const struct SceneStep *step)
 {
-    u8 *script = sJumpScript[step->actor];
+    if (!HasActorSlot(scene, step->actor))
+        return FALSE;
+    StartFaceAction(scene, step->actor, MOVEMENT_ACTION_FACE_ORIGINAL_DIRECTION);
+    return TRUE;
+}
 
+bool32 StartJump(const struct Scene *scene, const struct SceneStep *step)
+{
+    u8 *script;
+
+    if (!HasActorSlot(scene, step->actor))
+        return FALSE;
+    script = sJumpScript[step->actor];
     *script++ = MOVEMENT_ACTION_DELAY_8;
     *script++ = MOVEMENT_ACTION_DISABLE_JUMP_LANDING_GROUND_EFFECT;
     *script++ = GetJumpInPlaceMovementAction(GetActorObject(scene, step->actor)->facingDirection);
     *script++ = MOVEMENT_ACTION_DELAY_8;
     *script = MOVEMENT_ACTION_STEP_END;
     ScriptMovement_StartObjectMovementScript(GetActorLocalId(scene, step->actor), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sJumpScript[step->actor]);
+    return TRUE;
 }
 
-void StartHop(const struct Scene *scene, const struct SceneStep *step)
+bool32 StartHop(const struct Scene *scene, const struct SceneStep *step)
 {
-    u8 *script = sJumpScript[step->actor]; // a hop and a jump are never in flight for one actor together
+    u8 *script;
 
+    if (!HasActorSlot(scene, step->actor))
+        return FALSE;
+    script = sJumpScript[step->actor]; // a hop and a jump are never in flight for one actor together
     PlaySE(SE_LEDGE);
     *script++ = GetJumpMovementAction(step->direction);
     *script++ = MOVEMENT_ACTION_DELAY_16;
@@ -272,6 +304,7 @@ void StartHop(const struct Scene *scene, const struct SceneStep *step)
     *script++ = MOVEMENT_ACTION_DELAY_16;
     *script = MOVEMENT_ACTION_STEP_END;
     ScriptMovement_StartObjectMovementScript(GetActorLocalId(scene, step->actor), gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sJumpScript[step->actor]);
+    return TRUE;
 }
 
 void PlaceActor(const struct Scene *scene, const struct SceneStep *step)
