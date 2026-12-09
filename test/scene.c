@@ -1027,16 +1027,27 @@ TEST_SCENE(sJumpUnlistedScene, sJumpUnlistedSteps);
 static const struct SceneStep sHopUnlistedSteps[] = {SCENE_HOP(SCENE_ACTOR_ANCHOR, DIR_SOUTH)};
 TEST_SCENE(sHopUnlistedScene, sHopUnlistedSteps);
 
-TEST("Scene: a movement step for an actor the scene does not list fails loudly")
+// One test per step kind: the failed assertf ends the test, so parameters after the first would not run.
+static void ExpectUnlistedActorFails(const struct Scene *scene)
 {
-    const struct Scene *scene = NULL;
-
-    PARAMETRIZE { scene = &sFaceOriginalUnlistedScene; }
-    PARAMETRIZE { scene = &sJumpUnlistedScene; }
-    PARAMETRIZE { scene = &sHopUnlistedScene; }
     LoadTestMap();
-    Test_ExpectedResult(TEST_RESULT_INVALID); // a failed assertf ends the test here
+    Test_ExpectedResult(TEST_RESULT_INVALID);
     RunSceneUntilWait(scene);
+}
+
+TEST("Scene: face_original for an actor the scene does not list fails loudly")
+{
+    ExpectUnlistedActorFails(&sFaceOriginalUnlistedScene);
+}
+
+TEST("Scene: jump for an actor the scene does not list fails loudly")
+{
+    ExpectUnlistedActorFails(&sJumpUnlistedScene);
+}
+
+TEST("Scene: hop for an actor the scene does not list fails loudly")
+{
+    ExpectUnlistedActorFails(&sHopUnlistedScene);
 }
 
 TEST("Scene: an armed trigger's door facing reaches the next scene's anchor")
