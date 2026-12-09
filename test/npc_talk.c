@@ -107,17 +107,21 @@ TEST("NpcTalk: Roles that are no single building bit have no pool")
 TEST("NpcTalk: Every pool line fits the message box with every city's name")
 {
     static EWRAM_DATA u8 sText[300];
-    u32 county, n, pick;
+    u32 county, n, pick, theme;
 
     for (county = 0; county < NUM_COUNTIES; county++)
     {
         if (!DoesCountyHaveCity(county))
             continue;
-        for (pick = 0; pick < GetNpcThemePoolSize(GetCountyCityTheme(county)); pick++)
+        // Every theme, not just the county's own: Kanto's themes are never a county's here.
+        for (theme = 0; theme < NUM_CITY_THEMES; theme++)
         {
-            ExpandHintTemplate(sText, GetNpcThemeLine(GetCountyCityTheme(county), pick), county, &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
-            BreakStringForFieldMessage(sText);
-            EXPECT_LE(GetWidestLineWidth(sText), 208);
+            for (pick = 0; pick < GetNpcThemePoolSize(theme); pick++)
+            {
+                ExpandHintTemplate(sText, GetNpcThemeLine(theme, pick), county, &(struct BeatAnchor){BEAT_ANCHOR_NPC, ROUTE_ID_NONE, ROUTE_ID_NONE, BEAT_LOCATION_NONE, 0});
+                BreakStringForFieldMessage(sText);
+                EXPECT_LE(GetWidestLineWidth(sText), 208);
+            }
         }
         for (n = 0; n < NUM_BUILDING_ROLES; n++)
         {
