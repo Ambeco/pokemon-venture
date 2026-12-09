@@ -503,8 +503,9 @@ u32 WriteRouteNpcTalk(u8 *dst, u32 x, u32 y, u32 localId, u32 mainIndex)
     u32 hintCounty = GetNearestCityCounty(x, y);
     u32 poolCounty = DoesCountyHaveCity(routeCounty) ? routeCounty : hintCounty;
     u32 topic = IsTutorialPhase(mainIndex) ? GetRouteTopic(x, y) : NUM_TUTORIAL_TOPICS;
-    // The cell joins the hash so two routes of one county do not talk alike.
-    u32 h = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, routeCounty | (localId << 8) | (mainIndex << 16) | (x << 23) | (y << 28));
+    // The cell is hashed first so two routes of one county do not talk alike.
+    u32 cellSeed = IdentityHash(GetPlayerIdentitySeed(), NPC_SALT_TALK, (x << 16) | y);
+    u32 h = IdentityHash(cellSeed, NPC_SALT_TALK, routeCounty | (localId << 8) | (mainIndex << 16));
 
     if (topic != NUM_TUTORIAL_TOPICS)
     {
