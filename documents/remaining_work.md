@@ -73,7 +73,6 @@
   - Add the stored accessor backend for main-line lists (the host county's chain, Milestone 3).
   - Add the full story-reference resolver with its build tool (only `{HINT_ANCHOR}` exists, via `ExpandHintTemplate`).
   - Bind the new ports' hinter NPCs for generated maps (Lilycove's, Rustboro's, Dewford's, Mauville's and Slateport's are bound by hand).
-  - Keep a multi-word place name on one line when breaking a hint (seen in the emulator: the Lilycove rival's news splits "LILYCOVE / CITY"; `BreakStringForFieldMessage`, `line_break.h`).
   - Check the blocking/reported-only classification in `src/data/region/emerald_plot_gets.h` (Emerald.md, "Step predicates"); it errs toward reported-only where unsure.
 
 #### Placeholders and far references
@@ -255,7 +254,6 @@
 
 - Budget CPU and RAM for regeneration; decide what to cache (a county's route plan costs roughly 100k cycles, a rough estimate from the test timeouts, and is replanned per lookup).
 - Convert the region invariant tests (`test/region_*.c`) to `FOR_EACH_SWEEP_SEED` once the generator reads the seed.
-- Rewrite `README.md` as the fork's own README.
 - End-to-end tests: once map generation exists, add an in-ROM test (`Test_LoadMap` on a generated map, fixed identity seed, check hinters bound from the plan) and a fixed-seed e2e recipe for a generated region; also cover `addobject` scripts in-ROM.
 
 ## Unscheduled work

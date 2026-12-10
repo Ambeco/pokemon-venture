@@ -1,53 +1,39 @@
-# About `pokeemerald-expansion`
+# Pokémon Venture
 
-![Gif that shows debugging functionality that is unique to pokeemerald-expansion such as rerolling Trainer ID, Cheat Start, PC from Debug Menu, Debug PC Fill, Pokémon Sprite Visualizer, Debug Warp to Map, and Battle Debug Menu](https://github.com/user-attachments/assets/cf9dfbee-4c6b-4bca-8e0a-07f116ef891c) ![Gif that shows overworld functionality that is unique to pokeemerald-expansion such as indoor running, BW2 style map popups, overworld followers, DNA Splicers, Gen 1 style fishing, OW Item descriptions, Quick Run from Battle, Use Last Ball, Wild Double Battles, and Catch from EXP](https://github.com/user-attachments/assets/383af243-0904-4d41-bced-721492fbc48e) ![Gif that shows off a number of modern Pokémon battle mechanics happening in the pokeemerald-expansion engine: 2 vs 1 battles, modern Pokémon, items, moves, abilities, fully customizable opponents and partners, Trainer Slides, and generational gimmicks](https://github.com/user-attachments/assets/50c576bc-415e-4d66-a38f-ad712f3316be)
+This is a fork of [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/README.md) that procedurally generates a Pokémon region, its story and its Pokémon, so each playthrough is a new adventure with the feel of a mainline game.
 
-<!-- If you want to re-record or change these gifs, here are some notes that I used: https://files.catbox.moe/05001g.md -->
+## 1. Project idea and reason
 
-**`pokeemerald-expansion`** is a GBA ROM hack base that equips developers with a comprehensive toolkit for creating Pokémon ROM hacks. **`pokeemerald-expansion`** is built on top of [pret's `pokeemerald`](https://github.com/pret/pokeemerald) decompilation project. **It is not a playable Pokémon game on its own.**
+Randomizers shuffle a fixed game; Venture generates the game. A seed produces a region of cities, routes and special locations, a main story whose chapters are placed and ordered so it is always completable, and NPCs who hint at where to go next, so the player never needs a walkthrough. Types, encounters, moves and trainers are meant to be generated too.
 
-# [Features](FEATURES.md)
+The mod is being built hardcode-first: the region is Emerald's Hoenn divided into a 6x4 county grid, and each piece (NPC talk, chapters, story arcs, McGuffins, city placement, terrain) is abstracted and then randomized in stages, with the game playable and the tests green at every step.
 
-**`pokeemerald-expansion`** offers hundreds of features from various [core series Pokémon games](https://bulbapedia.bulbagarden.net/wiki/Core_series), along with popular quality-of-life enhancements designed to streamline development and improve the player experience. A full list of those features can be found in [`FEATURES.md`](FEATURES.md).
+## 2. How to use this project
 
-# [Credits](CREDITS.md)
+- It is a work in progress and plays like Pokémon Emerald with a growing set of generated parts (shuffled NPC talk, chapter-driven hints, story-state hints from Pokémon Center news NPCs).
+- Build the ROM by following [`INSTALL.md`](INSTALL.md) (the repo is developed under WSL), then run `make`; the result is `pokeemerald.gba`.
+- Randomizations sit behind `RANDOMIZE_*` bits (`include/constants/randomization.h`, defaults in `include/config/randomization.h`); with a bit off, that part uses vanilla Emerald data.
+- Everything else pokeemerald-expansion offers (features, config, documentation) still applies: see its [`FEATURES.md`](FEATURES.md) and [documentation](https://rh-hideout.github.io/pokeemerald-expansion/).
 
- [![](https://img.shields.io/github/all-contributors/rh-hideout/pokeemerald-expansion/upcoming)](CREDITS.md)
+## 3. Design overview
 
-If you use **`pokeemerald-expansion`**, please credit **RHH (Rom Hacking Hideout)**. Optionally, include the version number for clarity.
+- `documents/design.md` is the index: layered generation, the development order, and links to the topic files (region, data, Pokémon, story, chapters, scenes, city NPCs, dev).
+- Contributing:
+  - `make check -j` runs the test suite (filter with `make check TESTS="Region"`); `make e2e` runs the emulator end-to-end tests in `test/e2e` and needs a built ROM.
+  - `Folders` is the main branch; `master` mirrors upstream. Push only when the tests pass.
+  - See `CLAUDE.md` for environment gotchas.
 
-```
-Based off RHH's pokeemerald-expansion 1.16.0 https://github.com/rh-hideout/pokeemerald-expansion/
-```
+## 4. Remaining work
 
-Please consider [crediting all contributors](CREDITS.md) involved in the project!
+- Finish the hardcoded foundation: county chapter storage in packed vars, trainer memory, route and special-location rules.
+- Port the remaining special-location chapters and gyms to the chapter descriptor, then shuffle chapters across cities.
+- Generate arc cutscenes, rival teams, types, encounters, moves and trainers.
+- Generate buildings, route terrain, city placement, county story order and terrain.
 
-# Choosing `pokeemerald` or **`pokeemerald-expansion`**
+Details are in `documents/remaining_work.md`.
 
-- **`pokeemerald-expansion`** supports multiplayer functionality with other games built on **`pokeemerald-expansion`**. It is not compatible with official Pokémon games.
-- If compatibility with official games is important, use [`pokeemerald`](https://github.com/pret/pokeemerald). Otherwise, we recommend using **`pokeemerald-expansion`**.
-- **`pokeemerald-expansion`** incorporates regular updates from `pokeemerald`, including bug fixes and documentation improvements.
+## 5. Credits
 
-# [Getting Started](INSTALL.md)
+Designed and overseen by [Ambeco](https://github.com/Ambeco), and coded mostly by Claude.
 
-❗❗ **Important**: Do not use GitHub's "Download Zip" option as it will not include commit history. This is necessary if you want to update or merge other feature branches.
-
-If you're new to git and GitHub, [Team Aqua's Asset Repo](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/) has a [guide to forking and cloning the repository](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/The-Basics-of-GitHub). Then you can follow one of the following guides:
-
-## 📥 [Installing **`pokeemerald-expansion`**](INSTALL.md)
-## 🏗️ [Building **`pokeemerald-expansion`**](INSTALL.md#Building-pokeemerald-expansion)
-## 🚚 [Migrating from **`pokeemerald`**](INSTALL.md#Migrating-from-pokeemerald)
-## 🚀 [Updating **`pokeemerald-expansion`**](INSTALL.md#Updating-pokeemerald-expansion)
-
-# [Documentation](https://rh-hideout.github.io/pokeemerald-expansion/)
-
-For detailed documentation, visit the [pokeemerald-expansion documentation page](https://rh-hideout.github.io/pokeemerald-expansion/).
-
-# [Contributions](CONTRIBUTING.md)
-If you are looking to [report a bug](CONTRIBUTING.md#Bug-Report), [open a pull request](CONTRIBUTING.md#Pull-Requests), or [request a feature](CONTRIBUTING.md#Feature-Request), our [`CONTRIBUTING.md`](CONTRIBUTING.md) has guides for each.
-
-# [Community](https://discord.gg/6CzjAG6GZk)
-
-[![](https://dcbadge.limes.pink/api/server/6CzjAG6GZk)](https://discord.gg/6CzjAG6GZk)
-
-Our community uses the [ROM Hacking Hideout (RHH) Discord server](https://discord.gg/6CzjAG6GZk) to communicate and organize. Most of our discussions take place there, and we welcome anybody to join us!
+Built on RHH's [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion/), which is built on [pret's pokeemerald](https://github.com/pret/pokeemerald); see [`CREDITS.md`](CREDITS.md).
