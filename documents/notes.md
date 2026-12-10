@@ -108,6 +108,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-08 16:40: reviewed through `c8528740e9` (from `2a71f4794f`; implicit-player-slot refactor, no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item's unchecked actor-slot indexing paid off (`ed5420a481`; full check passes, e2e only the known Lilycove golden, ROM copied), e2e line widened (`loadROM` timeout), scene line gains the `GetActorObject` player fallback; remaining_work.md unchanged.
 - 2026-12-09 00:10: reviewed through `c77e969273` (only the last run's refactor plus cleanup/documentation commits, so no review); no doc judged too big; tech_debt.md route-NPC talk hash packing paid off (cell and fields hashed in two steps; `NpcTalk` tests pass, full check not run); remaining_work.md unchanged.
 - 2026-12-09 08:10: reviewed through `d0c008c7b5` (route-NPC hash split, no findings; no running session in the folder); no doc judged too big; tech_debt.md Kanto-theme width-check item paid off (the pool-fit test now loops every theme; `NpcTalk` tests pass, full check not run); remaining_work.md unchanged.
+- 2026-12-09 16:30: reviewed through `5c75825382` (from `d0c008c7b5`; only the last run's test refactor, so no review); no doc judged too big; tech_debt.md city_hinters.c test-split item narrowed (main-beat hint tests moved to `test/main_beat_hints.c`, `MainBeatHints:` and `CityHinters:` tests pass); remaining_work.md unchanged.
 
 ## Vanilla state scan
 
