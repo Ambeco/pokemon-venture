@@ -21,8 +21,3 @@ MossdeepCity_PokemonCenter_2F_EventScript_RecordCorner::
 MossdeepCity_PokemonCenter_2F_EventScript_Woman5::
 	generic_npc_talk 1 @ pokemon_center
 
-MossdeepCity_PokemonCenter_2F_Text_Woman5:
-	.string "If I win a whole lot of link battles\n"
-	.string "and show everyone how good I am,\l"
-	.string "I might get a fan following!$"
-

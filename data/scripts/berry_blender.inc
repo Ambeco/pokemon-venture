@@ -55,13 +55,6 @@ BerryBlender_Text_DontHavePokeblockCase:
 	.string "You should get a {POKEBLOCK} CASE and then\n"
 	.string "come see me.$"
 
-BerryBlender_Text_LetsGetBlendingAlready:
-	.string "Let's get blending already!$"
-
-BerryBlender_Text_WhatKindOfPokeblockWillIGet:
-	.string "I wonder what kind of {POKEBLOCK} I'll get?\n"
-	.string "This is so exciting!$"
-
 BerryBlender_Text_WantToBlendPokeblocksWithUs:
 	.string "Hi, there! Did you want to blend some\n"
 	.string "{POKEBLOCK}S with us?$"

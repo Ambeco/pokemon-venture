@@ -73,7 +73,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 
 ## Extracted NPC text
 
-- `extract_npc_talk.py` reads Hoenn from vanilla commit `a043d16cde` (`git archive`, in memory) because converting NPCs to `generic_npc_talk` (`2f31005855`) left their texts as unused labels; vanilla has 540 plain-talk NPCs, 321 free of names. Emerald text labels end in `:`, Kanto's in `::`; FR/LG object scripts keep the text in `scripts.inc`, as Emerald does.
+- `extract_npc_talk.py` reads Hoenn from vanilla commit `a043d16cde` (`git archive`, in memory) because converting NPCs to `generic_npc_talk` (`2f31005855`) removed their texts (the dead labels were deleted afterwards; `PetalburgCity_Text_AreYouRookieTrainer` stays, still used); vanilla has 540 plain-talk NPCs, 321 free of names. Emerald text labels end in `:`, Kanto's in `::`; FR/LG object scripts keep the text in `scripts.inc`, as Emerald does.
 - Owners are hand-picked per cry NPC from a listing of every NPC within 3 tiles (`OWNERS`): matching by text or by map picked wrong people (Cubone's, Pikachu's). Emerald has several cry NPCs per species with different cries, so the mon map has one entry per distinct cry.
 
 ## Scheduled review runs

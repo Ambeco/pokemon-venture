@@ -20,10 +20,6 @@ RustboroCity_Flat2_2F_EventScript_GavePremierBall::
 	release
 	end
 
-RustboroCity_Flat2_2F_Text_DevonWasTinyInOldDays:
-	.string "Way back in the old days, DEVON was just\n"
-	.string "a teeny, tiny company.$"
-
 RustboroCity_Flat2_2F_Text_MyDaddyMadeThisYouCanHaveIt:
 	.string "My daddy's working at the CORPORATION.\p"
 	.string "My daddy made this!\n"
