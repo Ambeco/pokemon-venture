@@ -124,7 +124,7 @@ TEST("RegionDump: Map rows are 28 cells plus 5 county gaps, and separators are b
 
 TEST("RegionDump: Map glyph counts match the tile accessors")
 {
-    u32 row, i, cities = 0, routes = 0, expectCities = 0, expectRoutes = 0, id;
+    u32 row, i, cities = 0, routes = 0, suburbs = 0, expectCities = 0, expectRoutes = 0, expectSuburbs = 0, id;
 
     Dump();
     for (row = 1; row < 1 + REGION_H + COUNTY_ROWS - 1; row++)
@@ -133,20 +133,26 @@ TEST("RegionDump: Map glyph counts match the tile accessors")
         {
             cities += sLines[row][i] == 'C' || sLines[row][i] == '@';
             routes += sLines[row][i] == '#';
+            suburbs += sLines[row][i] == 's';
         }
     }
     for (id = 0; id < NUM_COUNTIES; id++)
     {
         expectCities += DoesCountyHaveCity(id);
-        // A route tile shared with an outside-city location draws as a special location, not '#'.
+        // A route tile shared with an outside-city location draws as a special location, not '#' or 's'.
         for (i = 0; i < GetCountyRouteTileCount(id); i++)
         {
             struct RegionTilePos pos = GetCountyRouteTile(id, i);
-            expectRoutes += (GetRegionTileFlags(pos.x, pos.y) & ~TILE_SUBURBAN) == TILE_ROUTE;
+            u32 flags = GetRegionTileFlags(pos.x, pos.y);
+
+            expectRoutes += flags == TILE_ROUTE;
+            expectSuburbs += flags == (TILE_ROUTE | TILE_SUBURBAN);
         }
     }
     EXPECT_EQ(cities, expectCities);
     EXPECT_EQ(routes, expectRoutes);
+    EXPECT_EQ(suburbs, expectSuburbs);
+    EXPECT_GT(suburbs, 0);
 }
 
 TEST("RegionDump: County lines carry roles and the empty county reports none")

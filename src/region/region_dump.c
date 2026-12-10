@@ -124,6 +124,8 @@ static char CellChar(u32 x, u32 y)
         return 'C';
     if (flags & TILE_SPECIAL)
         return 'S';
+    if (flags & TILE_SUBURBAN)
+        return 's';
     if (flags & TILE_ROUTE)
         return '#';
     return '.';
