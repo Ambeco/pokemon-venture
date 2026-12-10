@@ -42,4 +42,6 @@ Procedurally generated Pokémon region mod on top of pokeemerald-expansion. Read
 - The Grep tool silently matches nothing for brace globs like `{A,B}/scripts.inc` on this path: use `**/scripts.inc` or one path per call.
 - `git push` from WSL hangs (no HTTPS credentials there): push from Windows with `$env:GIT_TERMINAL_PROMPT='0'; git -C '\\wsl.localhost\Ubuntu\home\mooin\decomps\pokemon-venture' -c safe.directory=* push -u origin Folders`.
 - Run `git status`/`log`/`commit` through WSL (`wsl -d Ubuntu --cd ... --exec git ...`), not Windows git on the share: it takes over 2 minutes, goes to the background and leaves `.git/index.lock` that blocks the commit until it exits.
+- The region tile grid (`REGION_W` x `REGION_H`) is not the region-map screen layout (`sRegionMap_MapSectionLayout`): never map a MAPSEC to a tile through the layout. Plain routes resolve through `sEmeraldPlainRoutes` (`FindPlainRouteByMapSec`).
+- Checking many labels for references: one `git grep -w -e A -e B ...` call, not one per label (183 separate greps took over 10 minutes beside a build).
 - After the ROM (`pokeemerald.gba`, from `make`) is rebuilt and the tests pass, copy it over `C:/Users/mooin/Dropbox/roms/GBA/pokemon-venture.gba` (the user plays from there; it is outside the repo, so mention the copy in the closing message).
