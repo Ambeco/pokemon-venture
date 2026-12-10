@@ -3,7 +3,11 @@
 One line per item, roughly highest priority first. Delete an item when it is paid off.
 
 - Scenes bind actors by raw local ids per `struct Scene` and the trigger table is hand-written; ids are bare u8/u16 with no types (`include/story/scene.h`, `src/data/scenes.h`); `GetActorObject` falls back to the player, so `hide`/`walk`/`chase_loop` on a bad slot act on them.
-  - Decide whether to add id typedefs and whether the now-tested trigger table stays hand-written or is generated from `map.json`; then delete this item.
+  - Slots are already `enum SceneActorSlot` and `Scene.npcs` holds the local ids; what is left is the plain `u8` slot fields and the unguarded `GetActorObject` fallback. Steps, one commit each:
+  - Add a `LocalId`-style typedef (`u8`) for `Scene.npcs`, `GetActorLocalId` and `SceneTrigger` ids, so a slot and a local id no longer share a type (`include/story/scene.h`, `src/story/scene_move.c`).
+  - Type the `actor`/`chaser`/`target.actor` fields as `u8` aliased `SceneActorId` with a compile-time range assert in the `SCENE_*` macros (`include/story/scene.h`).
+  - Make `GetActorObject` fail the scene instead of returning the player on a missing actor (`src/story/scene_move.c`), with a test that expects the assert (`test/scene.c`, one `TEST`, `Test_ExpectedResult`).
+  - Decide generated vs hand-written trigger table: if the table stays hand-written, delete this sub-bullet and the "hand-written" clause above; if generated, add a `tools/misc` script reading `map.json` and a test comparing it with `sSceneTriggers`.
 - County var slices: `GetCountyVarSlice(county)` swaps Littleroot/Oldale with slices 0/1, so "county id" and "slice" silently differ; legacy var block cannot shrink from the middle.
 - `IdentityRng` and salts take bare numbers (`include/constants/identity_salts.h`); easy to pass the wrong kind of id.
 - Scripts using `switch` clobber `VAR_0x8000` (broke `give`; `SceneLoadGive` now reloads it): `custom` scene scripts have an unexpected side effect, guarded only by `tools/misc/check_scene_custom.py`.
