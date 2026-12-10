@@ -253,6 +253,26 @@ u32 GetNearestCityCounty(u32 x, u32 y)
     return best;
 }
 
+bool32 FindPlainRouteByMapSec(u32 mapSec, struct RegionTilePos *pos)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sEmeraldPlainRoutes); i++)
+    {
+        const struct PlainRoute *route = &sEmeraldPlainRoutes[i];
+
+        if (route->mapSec != mapSec)
+            continue;
+        assertf(GetCountyRouteHalfTileCount(route->countyA, route->countyB) != 0, "plain route MAPSEC %d lists counties %d and %d, which have no route between them; did you mean a neighboring county?", mapSec, route->countyA, route->countyB)
+        {
+            return FALSE;
+        }
+        *pos = GetCountyRouteHalfTile(route->countyA, route->countyB, 0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 FindSpecialLocationByMapSec(u32 mapSec, struct RegionTilePos *pos)
 {
     u32 id, i;

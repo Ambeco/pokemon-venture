@@ -38,6 +38,21 @@ struct CountyTiles
     struct SpecialTile specials[MAX_SPECIAL_LOCATIONS_PER_COUNTY];
 };
 
+// Plain routes with no special location, by the two counties whose route they are; only those with NPCs bound
+// to the route talk need an entry (FindPlainRouteByMapSec).
+struct PlainRoute
+{
+    u8 mapSec;
+    u8 countyA;
+    u8 countyB;
+};
+
+static const struct PlainRoute sEmeraldPlainRoutes[] =
+{
+    {MAPSEC_ROUTE_101, COUNTY_ID(1, 3), COUNTY_ID(1, 2)},
+    {MAPSEC_ROUTE_102, COUNTY_ID(1, 2), COUNTY_ID(0, 2)},
+};
+
 // Indexed by COUNTY_ID(x, y). County (3,2) is deliberately empty (Emerald.md).
 static const struct CountyTiles sEmeraldTiles[NUM_COUNTIES] =
 {

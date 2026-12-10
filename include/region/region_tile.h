@@ -124,6 +124,10 @@ u32 GetNearestCityCounty(u32 x, u32 y);
 // a plain route's MAPSEC, which no location has.
 bool32 FindSpecialLocationByMapSec(u32 mapSec, struct RegionTilePos *pos);
 
+// First cell of the listed plain route (Routes 101 and 102) with this MAPSEC, on its first county's half. FALSE
+// for any other MAPSEC. Stand-in for a plain route's own tile until generated maps carry it.
+bool32 FindPlainRouteByMapSec(u32 mapSec, struct RegionTilePos *pos);
+
 // TRUE iff the county has population > 0.
 bool32 DoesCountyHaveCity(u32 countyId);
 

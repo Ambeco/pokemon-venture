@@ -32,6 +32,9 @@ extern const u8 RustboroCity_EventScript_TwinGeneric[];
 extern const u8 Common_EventScript_GenericNpcTalk[];
 extern const u8 Common_EventScript_GenericRouteNpcTalk[];
 extern const u8 Route117_EventScript_Woman[];
+extern const u8 Route101_EventScript_Youngster[];
+extern const u8 Route101_EventScript_Boy[];
+extern const u8 Route102_EventScript_Boy[];
 
 // The field message window's text area is 208 px wide (lines end at a newline, scroll or clear control code).
 static s32 GetWidestLineWidth(const u8 *str)
@@ -470,6 +473,53 @@ TEST("NpcTalk: The route talk special writes the talk for the map's route cell, 
     for (i = 0; i < 4; i++)
         target |= Route117_EventScript_Woman[1 + i] << (8 * i);
     EXPECT_EQ(target, (u32)Common_EventScript_GenericRouteNpcTalk);
+}
+
+static bool32 IsBoundToRouteTalk(const u8 *script)
+{
+    u32 i, target = 0;
+
+    if (script[0] != SCR_OP_GOTO)
+        return FALSE;
+    for (i = 0; i < 4; i++)
+        target |= script[1 + i] << (8 * i);
+    return target == (u32)Common_EventScript_GenericRouteNpcTalk;
+}
+
+TEST("NpcTalk: Routes 101 and 102 are listed plain routes with a tile, and an unlisted route or a special location is not")
+{
+    struct RegionTilePos pos;
+
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_101, &pos), TRUE);
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_102, &pos), TRUE);
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_104, &pos), FALSE);
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_117, &pos), FALSE);
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_OLDALE_TOWN, &pos), FALSE);
+}
+
+TEST("NpcTalk: Routes 101 and 102's tutorial NPCs run the route talk and say their route's topic early on")
+{
+    static const struct { u32 mapSec; u32 topic; } sRoutes[] = {
+        {MAPSEC_ROUTE_101, TUTORIAL_TOPIC_GRASS},
+        {MAPSEC_ROUTE_102, TUTORIAL_TOPIC_HEALING},
+    };
+    struct MapHeader saved = gMapHeader;
+    u32 i;
+
+    EXPECT_EQ(IsBoundToRouteTalk(Route101_EventScript_Youngster), TRUE);
+    EXPECT_EQ(IsBoundToRouteTalk(Route101_EventScript_Boy), TRUE);
+    EXPECT_EQ(IsBoundToRouteTalk(Route102_EventScript_Boy), TRUE);
+    for (i = 0; i < ARRAY_COUNT(sRoutes); i++)
+    {
+        struct RegionTilePos pos;
+
+        EXPECT_EQ(FindPlainRouteByMapSec(sRoutes[i].mapSec, &pos), TRUE);
+        gMapHeader.regionMapSectionId = sRoutes[i].mapSec;
+        gSpecialVar_LastTalked = 3;
+        RUN_OVERWORLD_SCRIPT(special ShowRouteNpcTalk;);
+        EXPECT(IsTopicText(gStringVar4, sRoutes[i].topic, GetNearestCityCounty(pos.x, pos.y)));
+    }
+    gMapHeader = saved;
 }
 
 TEST("NpcTalk: Every gym city's gym talk, in all three shapes, fits the message box")

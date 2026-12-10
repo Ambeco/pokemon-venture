@@ -527,14 +527,18 @@ u32 WriteRouteNpcTalk(u8 *dst, u32 x, u32 y, u32 localId, u32 mainIndex)
 }
 
 // Script special: the talking NPC is gSpecialVar_LastTalked and the map's MAPSEC names an outside-city special
-// location (design_city_npcs.md, "Suburban routes"). Puts the text in gStringVar4; VAR_RESULT is always TRUE.
+// location, or a plain route the region map shows (design_city_npcs.md, "Suburban routes"). Puts the text in
+// gStringVar4; VAR_RESULT is always TRUE.
 void ShowRouteNpcTalk(void)
 {
     struct RegionTilePos pos = {0, 0};
 
-    assertf(FindSpecialLocationByMapSec(gMapHeader.regionMapSectionId, &pos), "MAPSEC %d names no outside-city special location, so a route NPC there has no region tile; did you mean generic_npc_talk in a city, or to place a special location on this route?", gMapHeader.regionMapSectionId)
+    if (!FindSpecialLocationByMapSec(gMapHeader.regionMapSectionId, &pos))
     {
-        pos.x = pos.y = 0;
+        assertf(FindPlainRouteByMapSec(gMapHeader.regionMapSectionId, &pos), "MAPSEC %d is neither an outside-city special location nor a listed plain route, so a route NPC there has no region tile; did you mean generic_npc_talk in a city, or to add the route to sEmeraldPlainRoutes?", gMapHeader.regionMapSectionId)
+        {
+            pos.x = pos.y = 0;
+        }
     }
     WriteRouteNpcTalk(gStringVar4, pos.x, pos.y, gSpecialVar_LastTalked, GetMainStoryIndex());
     gSpecialVar_Result = TRUE;
