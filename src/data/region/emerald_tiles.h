@@ -51,6 +51,8 @@ static const struct PlainRoute sEmeraldPlainRoutes[] =
 {
     {MAPSEC_ROUTE_101, COUNTY_ID(1, 3), COUNTY_ID(1, 2)},
     {MAPSEC_ROUTE_102, COUNTY_ID(1, 2), COUNTY_ID(0, 2)},
+    // Emerald's Route 103 leads nowhere the tables route; it stands in for Oldale's end of the route from Littleroot.
+    {MAPSEC_ROUTE_103, COUNTY_ID(1, 2), COUNTY_ID(1, 3)},
 };
 
 // Indexed by COUNTY_ID(x, y). County (3,2) is deliberately empty (Emerald.md).

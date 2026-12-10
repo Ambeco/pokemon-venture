@@ -35,6 +35,7 @@ extern const u8 Route117_EventScript_Woman[];
 extern const u8 Route101_EventScript_Youngster[];
 extern const u8 Route101_EventScript_Boy[];
 extern const u8 Route102_EventScript_Boy[];
+extern const u8 Route103_EventScript_Boy[];
 
 // The field message window's text area is 208 px wide (lines end at a newline, scroll or clear control code).
 static s32 GetWidestLineWidth(const u8 *str)
@@ -486,22 +487,32 @@ static bool32 IsBoundToRouteTalk(const u8 *script)
     return target == (u32)Common_EventScript_GenericRouteNpcTalk;
 }
 
-TEST("NpcTalk: Routes 101 and 102 are listed plain routes with a tile, and an unlisted route or a special location is not")
+TEST("NpcTalk: Routes 101 to 103 are listed plain routes with a tile, and an unlisted route or a special location is not")
 {
     struct RegionTilePos pos;
 
     EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_101, &pos), TRUE);
     EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_102, &pos), TRUE);
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_103, &pos), TRUE);
     EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_104, &pos), FALSE);
     EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_117, &pos), FALSE);
     EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_OLDALE_TOWN, &pos), FALSE);
 }
 
-TEST("NpcTalk: Routes 101 and 102's tutorial NPCs run the route talk and say their route's topic early on")
+TEST("NpcTalk: Route 103 stands for the second county's end of the route from the start county")
+{
+    struct RegionTilePos pos;
+
+    EXPECT_EQ(FindPlainRouteByMapSec(MAPSEC_ROUTE_103, &pos), TRUE);
+    EXPECT_EQ(GetCountyFromRegionCell(pos.x, pos.y), GetCountyByStoryIdx(1));
+}
+
+TEST("NpcTalk: Routes 101 to 103's tutorial NPCs run the route talk and say their route's topic early on")
 {
     static const struct { u32 mapSec; u32 topic; } sRoutes[] = {
         {MAPSEC_ROUTE_101, TUTORIAL_TOPIC_GRASS},
         {MAPSEC_ROUTE_102, TUTORIAL_TOPIC_HEALING},
+        {MAPSEC_ROUTE_103, TUTORIAL_TOPIC_GRASS},
     };
     struct MapHeader saved = gMapHeader;
     u32 i;
@@ -509,6 +520,7 @@ TEST("NpcTalk: Routes 101 and 102's tutorial NPCs run the route talk and say the
     EXPECT_EQ(IsBoundToRouteTalk(Route101_EventScript_Youngster), TRUE);
     EXPECT_EQ(IsBoundToRouteTalk(Route101_EventScript_Boy), TRUE);
     EXPECT_EQ(IsBoundToRouteTalk(Route102_EventScript_Boy), TRUE);
+    EXPECT_EQ(IsBoundToRouteTalk(Route103_EventScript_Boy), TRUE);
     for (i = 0; i < ARRAY_COUNT(sRoutes); i++)
     {
         struct RegionTilePos pos;

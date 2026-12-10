@@ -168,7 +168,7 @@ Route103_Movement_WatchRivalExitFacingEastOrWest:
 	step_end
 
 Route103_EventScript_Boy::
-	msgbox Route103_Text_ShouldHaveBroughtPotion, MSGBOX_NPC
+	generic_route_npc_talk
 	end
 
 Route103_EventScript_Man::
@@ -331,10 +331,6 @@ Route103_Text_BrendanTimeToHeadBack:
 	.string "{PLAYER}, I get the feeling that you\n"
 	.string "could befriend any POKéMON with ease.\p"
 	.string "We should head back to the LAB.$"
-
-Route103_Text_ShouldHaveBroughtPotion:
-	.string "My POKéMON is staggeringly tired…\n"
-	.string "I should have brought a POTION…$"
 
 Route103_Text_ShortcutToOldale:
 	.string "If you cross the sea from here,\n"
