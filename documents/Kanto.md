@@ -30,6 +30,28 @@ The slogans are the city sign texts in the repo (`<City>_Text_CitySign` in `data
 | Six Island | Fortune Island of Aged Wisdom | island |
 | Seven Island | Quest Island of Infinity | island |
 
+### Sprite sets
+
+From each town's `map.json` and layout: every town uses `gTileset_General_Frlg` as primary plus its own secondary tileset (`gTileset_<Town>`). Outdoor NPC sprites drop the `OBJ_EVENT_GFX_` prefix; story characters, item balls and HM obstacles are left out.
+
+| Theme | Secondary tileset | Outdoor NPC sprites |
+| --- | --- | --- |
+| START | PalletTown | FAT_MAN_FRLG, WOMAN_1_FRLG |
+| EVERGREEN | ViridianCity | BOY, FAT_MAN_FRLG, OLD_MAN_1, WOMAN_3_FRLG, YOUNGSTER_FRLG |
+| STONE | PewterCity | BOY, BUG_CATCHER_FRLG, FAT_MAN_FRLG, LASS_FRLG, MAN, SCIENTIST |
+| WATERSIDE | CeruleanCity | BALDING_MAN, COOLTRAINER_M, LASS_FRLG, LITTLE_BOY_FRLG, POLICEMAN, WOMAN_1_FRLG, YOUNGSTER_FRLG; SLOWBRO |
+| SUNSET_PORT | VermilionCity | OLD_MAN_1, OLD_MAN_2, SAILOR_FRLG x2, SCIENTIST, WOMAN_1_FRLG; MACHOP |
+| NOBLE | LavenderTown | BOY, LITTLE_GIRL_FRLG, WORKER_M |
+| RAINBOW | CeladonCity | BOY, FAT_MAN_FRLG, LITTLE_GIRL_FRLG, OLD_MAN_1 x2, OLD_MAN_2, SCIENTIST, WOMAN_2_FRLG; POLIWRATH |
+| PASSION | FuchsiaCity | BUG_CATCHER_FRLG, FAT_MAN_FRLG, LASS_FRLG, LITTLE_BOY_FRLG, OLD_MAN_1, YOUNGSTER_FRLG; Safari Pokémon statues (CHANSEY, KANGASKHAN, LAPRAS, SLOWPOKE, VOLTORB) |
+| COMMERCE | SaffronCity | BOY, CRUSH_GIRL, LASS_FRLG, MAN, WORKER_M, YOUNGSTER_FRLG; PIDGEOT (ROCKET_M x8 are story) |
+| FIERY | CinnabarIsland | OLD_MAN_1, WOMAN_2_FRLG |
+| TINY_ISLAND | SeviiIslands123 (One-Three), SeviiIslands45 (Four-Five), SeviiIslands67 (Six-Seven) | BEAUTY_FRLG, BIKER, BOY, BUG_CATCHER_FRLG, CLERK, COOLTRAINER_M, FAT_MAN_FRLG, FISHER, HIKER_FRLG, LITTLE_BOY_FRLG, LITTLE_GIRL_FRLG, MAN, OLD_MAN_1, OLD_WOMAN_FRLG, POKE_MANIAC_FRLG, SAILOR_FRLG, SCIENTIST, WOMAN_1_FRLG; DODUO, NIDORAN_F/M, PSYDUCK |
+
+- A town's secondary tileset holds its unique buildings and ground, so it is the theme's look; a generated town of the theme would need its building metatiles split from the town-specific landmarks (gym, Game Corner, Silph Co.), which is not done.
+- TINY_ISLAND spans three Sevii tilesets: pick one per generated island (by seed), or settle on one.
+- The NPC lists are small samples (3 to 11 sprites); a theme's sprite set probably needs a shared Kanto base pool plus these as its bias.
+
 ## Gyms
 
 | Ordinal | City | Type | Leader |
