@@ -249,23 +249,24 @@ Biome terrain and art:
 
 A layout loads one primary and one secondary tileset (`include/field/fieldmap.h`: 1024 metatiles, 1024 tiles, 13 BG palettes in all; Emerald splits them 512/512/6 and 512/512/7). A generated city's tilesets are assembled at map load from layers placed in fixed slots, so a city's plan never depends on its biome, theme or special locations. The split follows the palettes, since they bind first (below):
 
-- Primary tileset: the biome-neutral part of Emerald's `General` (UI-adjacent pieces, signs, fences, common doors) plus the special-location kits. Its ~6 palettes are shared: each kit is repainted onto them.
-  - Special-location kits: each location gets ~16 metatiles and a mini-map saying how they are arranged; a city holds as many kits as the slots `General` leaves free.
-- Secondary tileset: themed metatiles plus biome decorations (grass, trees, ground, ledges, water), all drawn with the theme's 7 palettes.
-  - Theme slots in fixed patterns, so the city planner places "building type 0" by pattern position, not by tileset. Example: building type 0 is 15 slots, a 3x3 roof nine-patch plus a 3x2 front (left/center/right, top and bottom rows); the next slots a 2x2 impassable decoration, and so on.
-  - Biome decorations in their own fixed slots, swapped per biome.
-- Palette roles: every palette slot has a fixed concept (e.g. 0 path, 1 plant, 2 water, 3 building, 4 building highlight, 5 building shadow, 6 neon), in both tilesets. A theme supplies the colors per role, so biome decorations drawn against "plant" and "water" fit any theme, and kits drawn against the primary's roles fit any city.
-- Biome tint: a per-biome transform applied to every palette at load; it can tint per role (plants more than buildings).
+- Primary tileset: buildings, signs and ordinary city things (including a few decorations) plus the special-location kits, so kits (mostly buildings) can reuse their tiles and metatiles. Fixed metatile behaviors will be hard for kits; not designed yet.
+  - Buildings in fixed patterns, so the city planner places "building type 0" by pattern position, not by tileset. Example: building type 0 is 15 slots, a 3x3 roof nine-patch plus a 3x2 front (left/center/right, top and bottom rows).
+  - Special-location kits: each location gets ~16 metatiles and a mini-map saying how they are arranged; a city holds as many kits as the ordinary slots leave free.
+- Secondary tileset: decorations, including theme decorations and the biome decorations (grass, trees, ground, ledges, water), in fixed patterns (e.g. a 2x2 impassable decoration). Their behaviors (walkability, animations) are fixed per slot, the same in every theme. The biome swaps only ~16 decoration metatiles, none of them animated.
+- Palette purposes and materials (cities): each of the 13 map BG palettes has a fixed purpose (ground/path/rocks, vegetation, small building, industrial building, shop, roof, ...), and each color index within it a fixed material, often in light/dark pairs (a small building: wall, dark wall, glass, reflecting glass, frame, dark frame, ...). Any 8x8 tile can use any of the 13 palettes whichever tileset it is in, so buildings and kits in the primary use the theme's colors too.
+- The theme fills every color of all 13 palettes; the biome then slightly tints all 13 at load. Cities stay predictable to plan and draw (art is drawn against purposes and materials) while looking different per theme and biome, and kits and decorations reuse the same palettes.
 
 Most of `General` is nature that varies by biome, so moving that to the secondary frees primary slots for kits. In effect the engine emulates many simultaneous tilesets (general, biome, theme, several locations) through slot conventions and a RAM-built tileset record. Runtime feasibility, from the engine's shape (unverified in code): tile graphics are copied to VRAM at map load and tile animations already rewrite VRAM tiles; the metatile table is read through the layout's tileset pointer, so an EWRAM-built `struct Tileset` with remapped tile indices (about 8 KB for 512 metatiles plus attributes) can stand in.
 
 Constraints to design around:
 
-- Palettes bind first: 6 primary and 7 secondary palettes of 15 colors each (color 0 is transparent). Kits and biome decorations get none of their own, so a build tool repaints them onto the role palettes; a kit needing a color no role has does not fit.
+- Palettes bind first: 13 map palettes (BG palettes 13-15 are the UI's) of 15 colors each (color 0 is transparent). Kits and decorations get none of their own, so a build tool repaints them onto the purpose/material palettes and reports any color no material covers.
+- A theme filling 13 x 15 colors by hand is a lot of authoring: derive pair members (dark wall from wall) and perhaps whole palettes from a few base colors per theme.
+- The tint must be applied to the unfaded palette buffer at load, so weather and fade effects still work on top of it.
 - 8x8 tiles bind before metatile slots: a metatile is 8 tiles (two layers of 2x2), and each tileset's 512 tiles must cover its 512 metatiles, so kits and decorations rely on heavy tile sharing; Emerald's and Kanto's per-town tile counts are not measured yet.
 - Fixed slot positions must keep fixed metatile behaviors (collision, doors, grass encounters), and door animations are keyed by metatile id, so a pattern's door slot should be the same id in every theme.
 - Animated tiles (water, flowers) live at fixed tile indices in `General`; moving them to the secondary's biome slots means moving their animations too.
-- Large landmarks (Silph Co., the Game Corner) will not fit 16 metatiles: give kits variable sizes from the 256-slot budget, or keep such places on their own maps.
+- Large landmarks will not fit 16 metatiles (Silph Co. is about 21 counting mirrored halves once, about 12 simplified): give kits variable sizes from the primary's free slots, simplify, or keep such places on their own maps. Mirroring saves 8x8 tiles (each tile in a metatile has its own flip bits) but not metatiles: a mirrored metatile is a separate entry.
 - FRLG tilesets use a 640/384 split and cannot pair with Emerald's `General`: Kanto themes and kits must be converted to Emerald's split.
 
 ## Open questions
@@ -281,7 +282,7 @@ Undecided points; none blocks the generator work in progress.
 - How the underground tunnels around Saffron (Underground Path) fit the region model; Red/Blue map reproducibility is a design check.
 - The 5x5 biome grid's axis values and which 12 biomes each 4x3 subset yields; the meaning of each 2-bit population level (0 = none, 1 = village, 2 = town, 3 = city) and how it relates to terrain and biome; whether the region is regenerated on demand or cached in RAM (cost of regeneration).
 - The three settlement generation algorithms (village, town, city): building footprints, path layout, mapping onto GBA map layouts and metatiles, and where gyms, Pokémon Centers and Marts go in each.
-- Layered city tilesets: which `General` metatiles are biome-neutral (how many primary slots kits get), the theme and biome slot patterns, kit sizes, and the palette role list; measure the 8x8 tile counts of the town tilesets first.
+- Layered city tilesets: which `General` metatiles are biome-neutral (how many primary slots kits get), the theme and biome slot patterns, kit sizes, and the palette purpose and material list; measure the 8x8 tile counts of the town tilesets first.
 - Biome art and terrain: which biomes share tilesets (palette variants) and which get unique sprites; the per-biome terrain placement algorithms (trees, grass types, dirt, water, rocks, hills); mapping the 25 biomes to type-affinity tables and to Emerald's existing tilesets for the hardcoded stage.
 - The geography generator: outer-ring mountain and ocean stretches, inland mountain and ocean extensions, island formation, and humidity and temperature gradients at region-tile granularity that guarantee a non-mountain desert-like biome.
 - How each landform and cave variant (see "Landforms and cave variants") biases tiles, encounters and layouts.
