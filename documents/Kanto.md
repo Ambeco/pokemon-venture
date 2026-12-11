@@ -49,6 +49,7 @@ From each town's `map.json` and layout: every town uses `gTileset_General_Frlg` 
 | TINY_ISLAND | SeviiIslands123 (One-Three), SeviiIslands45 (Four-Five), SeviiIslands67 (Six-Seven) | BEAUTY_FRLG, BIKER, BOY, BUG_CATCHER_FRLG, CLERK, COOLTRAINER_M, FAT_MAN_FRLG, FISHER, HIKER_FRLG, LITTLE_BOY_FRLG, LITTLE_GIRL_FRLG, MAN, OLD_MAN_1, OLD_WOMAN_FRLG, POKE_MANIAC_FRLG, SAILOR_FRLG, SCIENTIST, WOMAN_1_FRLG; DODUO, NIDORAN_F/M, PSYDUCK |
 
 - A town's secondary tileset holds its unique buildings and ground, so it is the theme's look; a generated town of the theme would need its building metatiles split from the town-specific landmarks (gym, Game Corner, Silph Co.), which is not done.
+- A layout has exactly one primary and one secondary tileset (`include/field/fieldmap.h`). FRLG primaries take 640 of the 1024 metatiles and tiles and 7 of the 13 BG palettes, leaving a secondary 384/384/6 (Emerald's split is 512/512/6 and 512/512/7, so FRLG and Emerald tilesets don't mix). Kanto town secondaries use 64 (Cinnabar) to 285 (Sevii 1-3) metatiles; tile and palette counts not checked.
 - TINY_ISLAND spans three Sevii tilesets: pick one per generated island (by seed), or settle on one.
 - The NPC lists are small samples (3 to 11 sprites); a theme's sprite set probably needs a shared Kanto base pool plus these as its bias.
 
