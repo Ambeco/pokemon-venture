@@ -54,7 +54,7 @@ static bool32 HasActorSlot(const struct Scene *scene, u32 slot)
     return TRUE;
 }
 
-u8 GetActorLocalId(const struct Scene *scene, u32 slot)
+SceneLocalId GetActorLocalId(const struct Scene *scene, u32 slot)
 {
     if (!HasActorSlot(scene, slot) || slot == SCENE_ACTOR_PLAYER)
         return LOCALID_PLAYER;
@@ -63,8 +63,8 @@ u8 GetActorLocalId(const struct Scene *scene, u32 slot)
 
 struct ObjectEvent *GetActorObject(const struct Scene *scene, u32 slot)
 {
-    u8 localId = GetActorLocalId(scene, slot);
-    u8 id = GetObjectEventIdByLocalId(localId);
+    SceneLocalId localId = GetActorLocalId(scene, slot);
+    u8 id =GetObjectEventIdByLocalId(localId);
 
     assertf(id < OBJECT_EVENTS_COUNT, "scene %s: actor slot %d (local id %d) is not on the map; did you mean to run the scene on the map that has it, or to place it first?", scene->name, slot, localId)
     {
@@ -309,7 +309,7 @@ bool32 StartHop(const struct Scene *scene, const struct SceneStep *step)
 
 void PlaceActor(const struct Scene *scene, const struct SceneStep *step)
 {
-    u8 localId = GetActorLocalId(scene, step->actor);
+    SceneLocalId localId = GetActorLocalId(scene, step->actor);
     u8 mapNum = gSaveBlock1Ptr->location.mapNum, mapGroup = gSaveBlock1Ptr->location.mapGroup;
     s16 x, y;
 

@@ -110,6 +110,7 @@ Moving files into folders broke path-keyed config in four places; after any furt
 - 2026-12-09 08:10: reviewed through `d0c008c7b5` (route-NPC hash split, no findings; no running session in the folder); no doc judged too big; tech_debt.md Kanto-theme width-check item paid off (the pool-fit test now loops every theme; `NpcTalk` tests pass, full check not run); remaining_work.md unchanged.
 - 2026-12-09 16:30: reviewed through `5c75825382` (from `d0c008c7b5`; only the last run's test refactor, so no review); no doc judged too big; tech_debt.md city_hinters.c test-split item narrowed (main-beat hint tests moved to `test/main_beat_hints.c`, `MainBeatHints:` and `CityHinters:` tests pass); remaining_work.md unchanged.
 - 2026-12-10 00:20: reviewed through `1b7f432316` (from `5c75825382`; route talk bindings, plain-route table, suburban glyph; no findings; no running session in the folder to announce to); no doc judged too big; tech_debt.md scene item replanned as 4 single-commit sub-steps (id typedefs, actor-field alias, `GetActorObject` fail, trigger-table decision); remaining_work.md unchanged.
+- 2026-12-10 16:10: reviewed through `00ef76984f` (from `1b7f432316`; Route 103 plain-route binding, no findings; no running session in the folder; `NpcTalk` tests pass); no doc judged too big; tech_debt.md scene item `SceneLocalId` typedef step paid off (`Scene` tests pass, full check not run); remaining_work.md unchanged.
 
 ## Vanilla state scan
 

@@ -192,10 +192,13 @@ struct SceneTrigger
 #define SCENE_ON_MAP(mapId) ((mapId) + 1)
 #define SCENE_MAP_ID(sceneMap) ((sceneMap) - 1) // the MAP_ value; not for SCENE_MAP_NONE
 
+// An object event's local id on the scene's map, as opposed to an actor slot (enum SceneActorSlot).
+typedef u8 SceneLocalId;
+
 struct Scene
 {
     const char *name; // for failure messages
-    u8 npcs[SCENE_MAX_NPCS];          // local ids of slots 1 and up (npcs[slot - 1])
+    SceneLocalId npcs[SCENE_MAX_NPCS]; // local ids of slots 1 and up (npcs[slot - 1])
     u8 numNpcs;                       // actors besides the player
     u16 map;                          // whose local ids `npcs` holds; SCENE_MAP_NONE for a player-only scene
     u16 stageVar;                     // advance writes here

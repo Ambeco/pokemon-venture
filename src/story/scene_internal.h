@@ -23,7 +23,7 @@ static inline s32 AbsDiff(s32 a, s32 b)
 }
 
 // The movement starters in scene_move.c, called by the interpreter in scene.c and by each other.
-u8 GetActorLocalId(const struct Scene *scene, u32 slot);
+SceneLocalId GetActorLocalId(const struct Scene *scene, u32 slot);
 struct ObjectEvent *GetActorObject(const struct Scene *scene, u32 slot);
 void GetTargetTile(const struct Scene *scene, const struct SceneTarget *target, s16 *x, s16 *y);
 bool32 StartWalks(const struct Scene *scene, const struct SceneStep *step, u32 stepIndex);
