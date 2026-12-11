@@ -454,6 +454,34 @@ TEST("CityHinters: Generic news has several distinct lines across counties")
     EXPECT(distinct > 3);
 }
 
+// Milestone 1's goal. The region is still hardcoded, so one identity covers it; sweep seeds once the generator reads one.
+// A list with nothing blocking is never the stored index (GetMainStoryIndex skips it), so it needs no news.
+TEST("CityHinters: Before the postgame, every city's news hints the current story state rather than the generic line")
+{
+    u32 index, county, generic = 0, checked = 0;
+
+    for (county = 0; county < NUM_COUNTIES; county++)
+    {
+        if (!DoesCountyHaveCity(county))
+            continue;
+        WritePokemonCenterNews(sGenericA, MAIN_STORY_INDEX_POSTGAME, county);
+        for (index = 0; index < MAIN_STORY_INDEX_POSTGAME; index++)
+        {
+            if (GetPlotListStage(index).blockingMask == 0)
+                continue;
+            checked++;
+            WritePokemonCenterNews(sGenericB, index, county);
+            if (StringCompare(sGenericA, sGenericB) == 0)
+            {
+                Test_MgbaPrintf("generic news at index %d in county %d", index, county);
+                generic++;
+            }
+        }
+    }
+    EXPECT(checked > 0);
+    EXPECT_EQ(generic, 0);
+}
+
 TEST("CityHinters: Postgame and host-less news is generic, fixed per county")
 {
     u32 county;
