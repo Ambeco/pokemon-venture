@@ -155,7 +155,6 @@
   - Extract the menu-logic NPCs (Fan Club, Name Rater, Rydel-like shops) and give the deferred roles' texts pools once their roles exist.
   - Give the nine Kanto themes (`CITY_THEME_EVERGREEN` to `CITY_THEME_FIERY`) requirements, sprite sets and gym types in the theme catalog (design_region.md, "City themes"), e.g. a water constraint for WATERSIDE; they have text only.
   - Add Cerulean's other slogans as WATERSIDE theme lines: gen 4 "The Floral Lagoon City", HGSS "A beautiful city with flowing water and blooming flowers." (its FR/LG NPCs say nothing of blue, flowers or water).
-  - Decide whether each Sevii island gets its own theme (they share TINY_ISLAND; their seven slogans are distinct).
 - Suburban route tiles (`design_region.md`, "Suburban route tiles"; `design_city_npcs.md`, "Suburban routes"):
   - Wire `GetRegionTileGrassPercent` into the generated route maps' grass, and make suburban tiles' NPCs non-battling (`TILE_SUBURBAN`; nothing reads either until route maps are generated, and the hardcoded Emerald maps keep their grass and trainers).
   - Bind the route NPCs of generated maps to `generic_route_npc_talk`; today only Route 117's woman and the Route 101 to 103 tutorial NPCs are bound, and `ShowRouteNpcTalk` finds its tile by the map's special-location MAPSEC or the `sEmeraldPlainRoutes` table (any other plain route, like Route 104, asserts).
